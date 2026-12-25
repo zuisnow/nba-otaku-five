@@ -1,0 +1,5 @@
+tools/raw/
+tools/build-log.txt
+tools/missing-kana.txt
+node_modules/
+.wrangler/
