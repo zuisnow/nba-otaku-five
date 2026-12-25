@@ -1,0 +1,4 @@
+{"_comment":"元データに受賞情報がまだ入っていない年だけ使う。元データに入ったら自動で無視される",
+ "2026":{"nba mvp":["Shai Gilgeous-Alexander"],"nba dpoy":["Victor Wembanyama"],"nba roy":["Cooper Flagg"],"nba smoy":["Keldon Johnson"],"nba mip":["Nickeil Alexander-Walker"],
+ "All-NBA":["Nikola Jokić","Shai Gilgeous-Alexander","Victor Wembanyama","Cade Cunningham","Luka Dončić","Jaylen Brown","Jalen Brunson","Kevin Durant","Kawhi Leonard","Donovan Mitchell","Jalen Duren","Chet Holmgren","Jalen Johnson","Tyrese Maxey","Jamal Murray"],
+ "All-Defense":["Victor Wembanyama","Chet Holmgren","Ausar Thompson","Rudy Gobert","Derrick White","Bam Adebayo","OG Anunoby","Scottie Barnes","Cason Wallace","Dyson Daniels"]}}
