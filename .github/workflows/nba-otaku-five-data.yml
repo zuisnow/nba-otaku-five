@@ -1,0 +1,55 @@
+name: NBA OTAKU FIVE データ自動更新
+
+on:
+  schedule:
+    - cron: "13 21 * * *"  # 日本時間 6:13
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-otaku-five-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nba-otaku-five
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 最新データを取得して players.json を作り直す
+        run: sh tools/update.sh
+
+      - name: 変更があればキャッシュ番号を上げてコミット
+        run: |
+          if git diff --quiet -- public/players.json; then
+            echo "データに変更なし。今日はコミットしない。"
+            exit 0
+          fi
+          sed -i "s/^const VERSION = '.*';/const VERSION = 'otaku5-$(date -u +%Y%m%d%H%M)';/" public/sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/players.json public/sw.js
+          git commit -m "NBA OTAKU FIVE: 選手データ自動更新 $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: 実行結果のまとめ
+        if: always()
+        run: |
+          {
+            echo "### NBA OTAKU FIVE データ更新"
+            head -n 2 tools/build-log.txt 2>/dev/null || true
+            if [ -s tools/missing-kana.txt ]; then
+              echo ""
+              echo "カタカナ名がまだない現役選手:"
+              sed 's/^/- /' tools/missing-kana.txt
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
