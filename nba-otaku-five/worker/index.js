@@ -30,7 +30,7 @@ export default {
   },
 };
 
-const validStart = s => s && s.v === 2 && typeof s === "object" && (s.type === "golf" || s.type === "draft")
+const validStart = s => s && s.v === 3 && typeof s === "object" && (s.type === "golf" || s.type === "draft")
   && Array.isArray(s.seq) && s.seq.length === 10 && s.seq.every(x => x === 0 || x === 1);
 
 export class Room extends DurableObject {
