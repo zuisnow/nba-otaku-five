@@ -67,3 +67,4 @@ Build watch paths（Include）を自分のフォルダだけにしておく。�
 
 ## 手元で動かす
 `npm install && npx wrangler dev` → http://localhost:8787
+
