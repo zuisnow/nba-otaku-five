@@ -24,11 +24,32 @@ export default {
       }
       return json({ error: "busy" }, 503);
     }
+    if (url.pathname === "/api/save" && req.method === "POST") return vault(req, env);
     const m = url.pathname.match(/^\/api\/rooms\/([^/]+)\/ws$/);
     if (m && CODE.test(m[1]) && req.headers.get("Upgrade") === "websocket") return env.ROOMS.getByName(m[1]).fetch(req);
     return json({ error: "not found" }, 404);
   },
 };
+
+/* ---------- カードと記録の自動保存 ----------
+   引き継ぎコード（16文字）を知っている人だけが読み書きできる。名前やメールは受け取らない */
+const SAVE = /^[A-HJ-NP-Z2-9]{16}$/, SAVE_MAX = 700000;
+async function vault(req, env) {
+  const raw = await req.text();
+  if (raw.length > SAVE_MAX) return json({ error: "too large" }, 413);
+  let m; try { m = JSON.parse(raw); } catch { return json({ error: "bad" }, 400); }
+  if (!m || !SAVE.test(m.code)) return json({ error: "bad code" }, 400);
+  const v = env.VAULTS.getByName(m.code);
+  if (m.op === "get") { const r = await v.read(); return r ? json(r) : json({ error: "not found" }, 404); }
+  if (m.op === "del") { await v.wipe(); return json({ ok: true }); }
+  if (m.op === "put") {
+    const d = m.d, ks = d && typeof d === "object" && !Array.isArray(d) ? Object.keys(d) : [];
+    if (!ks.length || ks.length > 40 || !ks.every(k => /^otaku5[a-z0-9]{1,20}$/.test(k) && typeof d[k] === "string")) return json({ error: "bad data" }, 400);
+    const r = await v.write(d, m.rev | 0, String(m.dev || "").slice(0, 40), !!m.force);
+    return json(r, r.conflict ? 409 : 200);
+  }
+  return json({ error: "bad op" }, 400);
+}
 
 const validStart = s => s && s.v === 3 && typeof s === "object" && (s.type === "golf" || s.type === "draft")
   && Array.isArray(s.seq) && s.seq.length === 10 && s.seq.every(x => x === 0 || x === 1);
@@ -132,4 +153,20 @@ export class Room extends DurableObject {
   async gone(ws) { if (await this.load()) this.cast({ t: "seats", seats: this.seatInfo(ws) }); }
   async webSocketClose(ws, code) { try { ws.close(code === 1005 || code === 1006 ? 1000 : code); } catch {} await this.gone(ws); }
   async webSocketError(ws) { await this.gone(ws); }
+}
+
+/* 1つのコード = Vault 1つ。最後の保存から400日で消える */
+export class Vault extends DurableObject {
+  async read() { const v = await this.ctx.storage.get("v"); return v ? { rev: v.rev, at: v.at, d: v.d } : null; }
+  async write(d, rev, dev, force) {
+    const c = await this.ctx.storage.get("v");
+    // ほかの端末が先に保存していたら上書きしない
+    if (c && c.rev !== rev && c.dev !== dev && !force) return { conflict: true, rev: c.rev, at: c.at };
+    const v = { rev: (c ? c.rev : 0) + 1, at: Date.now(), dev, d };
+    await this.ctx.storage.put("v", v);
+    await this.ctx.storage.setAlarm(Date.now() + 400 * DAY);
+    return { rev: v.rev, at: v.at };
+  }
+  async wipe() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async alarm() { await this.wipe(); }
 }
