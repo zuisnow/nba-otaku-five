@@ -740,7 +740,7 @@ const PODD=[72,21,5.5,1.1,.3,.07,.02,.01];
 const PK=load('otaku5draw',{n:0,day:'',c:{},all:0});let EMSG='';
 /* k=ゲーム n=枚数。1日の上限はなし */
 let PT=0;   // もらったら結果を見せてから自動でカードの画面へ
-function earn(k,n){if(!(n>0))return;PK.n+=n;delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚`;syncPack();clearTimeout(PT);PT=setTimeout(openPack,1000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+function earn(k,n,g){if(!(n>0))return;PK.n+=n;if(g)(PK.g=PK.g||[]).push(g);delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`;syncPack();clearTimeout(PT);PT=setTimeout(openPack,1000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* 弱いCPUには3勝ごとに1枚。k=ゲーム */
 const WK=load('otaku5weak',{});
 function weak(k){WK[k]=(WK[k]||0)+1;const r=3-WK[k];if(r<=0){WK[k]=0;earn(k,1)}else EMSG=`あと${r}勝でカード1枚`;store('otaku5weak',WK)}
@@ -749,8 +749,8 @@ function vsEarn(g,w,sp){if(g.net){if(w===g.net.seat)earn('vs',1)}else if(g.cpu){
 const eMsg=()=>{const m=EMSG;EMSG='';return m?`<div class="msg info">${m}</div>`:''};
 const dayPack=()=>{};
 function syncPack(){document.querySelectorAll('[data-pack]').forEach(b=>{b.textContent=`カードをめくる（${PK.n}）`;b.classList.toggle('hide',!PK.n)})}
-function pickCard(){const mine=own().filter(c=>tierOf(c)<10);if(mine.length>=12&&Math.random()<.08)return rnd(mine);
-  let r=Math.random()*100,t=0;while(t<7&&(r-=PODD[t])>0)t++;const l=CS.filter(c=>c.bt===t),j=l.filter(c=>c.p.hasJa);return rnd(Math.random()<.85&&j.length?j:l)}
+function pickCard(g=0){const mine=own().filter(c=>tierOf(c)<10);if(!g&&mine.length>=12&&Math.random()<.08)return rnd(mine);
+  let t=Math.min(7,g),r=Math.random()*PODD.slice(t).reduce((a,b)=>a+b,0);while(t<7&&(r-=PODD[t])>0)t++;const l=CS.filter(c=>c.bt===t),j=l.filter(c=>c.p.hasJa);return rnd(Math.random()<.85&&j.length?j:l)}
 const shortT=t=>tname(t).split('・').pop();
 /* 名前を知らない選手でも、どんな人か分かるように */
 const yrs=y=>{const r=[];y.forEach(v=>{const l=r[r.length-1];l&&v===l[1]+1?l[1]=v:r.push([v,v])});return r.map(([a,b])=>a===b?YL(a):YL(a)+'〜'+YL(b)).join('と')};
@@ -769,7 +769,7 @@ function setBonus(){const o=[];for(let go=1;go;){go=0;for(const t in TEAMS){cons
     let b=m[1],l=[];while(!l.length&&b>=0){l=CT[t].filter(c=>c.bt===b);b--}const f=l.filter(c=>!has(c)),r=grant(rnd(f.length?f:l));r.tag=`${shortT(t)} ${m[0]}枚達成`;SETS[t]=(SETS[t]||0)+1;o.push(r);go=1}}
   if(o.length)store('otaku5set',SETS);return o}
 /* もらった枚数ぶんを一度に引く。引いた時点で図鑑に入るので、途中で閉じてもなくならない */
-function openPack(){clearTimeout(PT);if(!PK.n)return;const n=Math.min(PK.n,12),l=[];PK.n-=n;store('otaku5draw',PK);for(let i=0;i<n;i++)l.push(grant(pickCard()));reveal([...l,...setBonus()])}
+function openPack(){clearTimeout(PT);if(!PK.n)return;const n=Math.min(PK.n,12),l=[];const G=(PK.g||[]).splice(0,n);PK.n-=n;store('otaku5draw',PK);const gs=shuffle([...G,...Array(n-G.length).fill(0)]);for(const g of gs)l.push(grant(pickCard(g)));reveal([...l,...setBonus()])}
 function reveal(l){const op=new Set(),n=l.length,cols=n===1?1:n===2||n===4?2:3;let cur=-1;
   const info=()=>{if(cur<0)return '';const o=l[cur],c=o.c,p=c.p;return `<p class="drt">${o.tag?o.tag+'　':''}${o.max?'最高ランク':o.own?`${GEM[o.from]} → ${GEM[o.t]}`:'NEW'}</p><b class="drn">${esc(p.ja)}</b><p class="drs">${c.t?tname(c.t)+'　':''}${GEM[o.t]}</p><ul>${bio(c).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button class="btn" data-card="${p.id}" data-keep>選手紹介</button></div>`};
   const foot=()=>{const z=op.size===n;$('rvF').innerHTML=(z?`<button class="btn main" id="pkc">${PK.n?`次のカード（${PK.n}）`:'閉じる'}</button>`:n>1?'<button class="btn" id="rvA">全部めくる</button>':'');if($('pkc'))$('pkc').onclick=()=>PK.n?openPack():$('pk').close();if($('rvA'))$('rvA').onclick=()=>l.forEach((_,i)=>flip(i))};
@@ -1195,7 +1195,12 @@ const MYL=[['ブロンズ選抜',300],['ブロンズ上位選抜',325],['シル�
  ['2003-04 ピストンズ',434,'DET','billuch01 hamilri01 princta01 wallara01 wallabe01'],['2015-16 キャバリアーズ',440,'CLE','irvinky01 smithjr01 jamesle01 loveke01 thomptr01'],['2023-24 セルティックス',446,'BOS','whitede01 brownja02 tatumja01 porzikr01 horfoal01'],
  ['1982-83 76ers',452,'PHI','cheekma01 toneyan01 ervinju01 jonesbo01 malonmo01'],['1986-87 レイカーズ',459,'LAL','johnsma02 scottby01 worthja01 greenac01 abdulka01'],['1985-86 セルティックス',466,'BOS','johnsde01 aingeda01 birdla01 mchalke01 parisro01'],
  ['2016-17 ウォリアーズ',475,'GSW','curryst01 thompkl01 duranke01 greendr01 pachuza01'],['1995-96 ブルズ',486,'CHI','harpero01 jordami01 pippesc01 rodmade01 longllu01']];
-const gift=i=>i===MYL.length-1?5:i>=13?2:1;
+/* 賞品は相手の合計で決まる。[合計, 枚数, そのうち1枚に保証するランク] */
+const PRZ=[[485,6,6],[470,5,5],[450,4,4],[430,3,3],[415,3,2],[390,2,2],[370,2,1],[340,1,1],[0,1,0]];
+const fSum=m=>myFoe(m).reduce((a,o)=>a+ovr(o.c,o.t),0);
+/* 今日の試合は毎日あるので控えめ */
+const gift=m=>{const [,n,g]=PRZ.find(x=>fSum(m)>=x[0]);return m.day?[Math.min(2,n),Math.max(0,g-2)]:[n,g]};
+const gTx=m=>{const [n,g]=gift(m);return `カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`};
 /* 相手の5人を合計wに合わせる */
 function fitO(l,w,mx){const o=l.map(c=>({c,t:c.bt})),s=()=>o.reduce((a,x)=>a+ovr(x.c,x.t),0);for(let k=0;s()<w&&k<60;k++){const x=o.filter(x=>x.t<(mx===undefined?10:mx)).sort((a,b)=>ovr(a.c,a.t)-ovr(b.c,b.t))[0];if(!x)break;x.t++}return o}
 function pickO(w,x,seed){const R=mulberry(seed),same=x&&x.same?Object.keys(TEAMS)[Math.floor(R()*30)]:'',l=[];
@@ -1217,11 +1222,11 @@ function dayM(){const x=MYC[Math.floor(Date.parse(dkey())/864e5)%MYC.length],b=b
 const myOpen=()=>{MF='mode';openM('my','マイチーム',{again:()=>myTop()});M.on=myOn;myTop()};
 function myTop(){M.m=null;const l=myTeam(),nx=MYL.findIndex((_,i)=>!MY.win['l'+i]),n=nx<0?MYL.length:nx;
   mB(`<div class="card"><h2>${l.every(Boolean)?`合計 ${sumO(l)}`:'自分のチーム'}</h2>${five(l,'sl')}<div class="acts"><button class="btn" data-a="au">おまかせで組む</button></div>${DEX.size<5?'<p class="hint">カードはソロや学習でもらえる</p>':''}</div>
-  <div class="card day"><button data-a="dy" ${mOut({day:1})?'disabled':''}>今日の試合<small>${dayM().x.n}</small><i>${MY.day===dkey()?'勝ち':mOut({day:1})?'負け':''}</i></button></div>
-  <h2 class="kh">勝ち抜き　${n} / ${MYL.length}</h2><div class="kg one">${MYL.map((x,i)=>i<=n?`<button data-a="ld" data-v="${i}" ${mOut({i})?'disabled':''}>${x[0]}<small>${i<n?'勝ち':mOut({i})?'負け　次は明日':`合計${myFoe({i}).reduce((a,o)=>a+ovr(o.c,o.t),0)}　カード${gift(i)}枚`}</small></button>`:'').reverse().join('')}</div>
-  <h2 class="kh">条件つきの試合</h2><div class="kg one">${MYC.map((x,i)=>`<button data-a="cd" data-v="${i}" ${mOut({x})?'disabled':''}>${x.n}<small>${MY.win['c'+x.k]?'勝ち':mOut({x})?'負け　次は明日':'カード1枚'}</small></button>`).join('')}</div>`)}
+  <div class="card day"><button data-a="dy" ${mOut({day:1})?'disabled':''}>今日の試合<small>${dayM().x.n}<br>${gTx(dayM())}</small><i>${MY.day===dkey()?'勝ち':mOut({day:1})?'負け':''}</i></button></div>
+  <h2 class="kh">勝ち抜き　${n} / ${MYL.length}</h2><div class="kg one">${MYL.map((x,i)=>i<=n?`<button data-a="ld" data-v="${i}" ${mOut({i})?'disabled':''}>${x[0]}<small>${i<n?'勝ち':mOut({i})?'負け　次は明日':`合計${fSum({i})}　${gTx({i})}`}</small></button>`:'').reverse().join('')}</div>
+  <h2 class="kh">条件つきの試合</h2><div class="kg one">${MYC.map((x,i)=>`<button data-a="cd" data-v="${i}" ${mOut({x})?'disabled':''}>${x.n}<small>${MY.win['c'+x.k]?'勝ち':mOut({x})?'負け　次は明日':`合計${fSum({x})}　${gTx({x})}`}</small></button>`).join('')}</div>`)}
 function myPrep(msg){const m=M.m,f=myFoe(m),bad=myBad(m.l,m.x),a=sumO(m.l),b=f.reduce((s,o)=>s+ovr(o.c,o.t),0);
-  mB(`<div class="card"><h2>${m.i!==undefined?MYL[m.i][0]:'相手'}　${b}</h2>${five(f)}</div><div class="card"><h2>自分　${a}</h2>${m.x?`<p class="hint" style="margin:0 0 8px">${m.x.n}</p>`:''}${five(m.l,'sl')}${msg||bad?`<div class="msg bad">${msg||bad}</div>`:''}${mWon(m)?'':'<p class="hint">挑めるのは1日1回。負けたら次は明日</p>'}<div class="acts"><button class="btn main" data-a="st" ${bad?'disabled':''}>試合開始</button><button class="btn" data-a="au">おまかせで組む</button><button class="btn sub" data-a="tp">戻る</button></div></div>`);window.scrollTo(0,0)}
+  mB(`<div class="card"><h2>${m.i!==undefined?MYL[m.i][0]:'相手'}　${b}</h2>${five(f)}</div><div class="card"><h2>自分　${a}</h2>${m.x?`<p class="hint" style="margin:0 0 8px">${m.x.n}</p>`:''}${five(m.l,'sl')}${msg||bad?`<div class="msg bad">${msg||bad}</div>`:''}${mWon(m)?'':`<p class="hint" style="margin-bottom:0">勝つと${gTx(m)}</p>`+'<p class="hint">挑めるのは1日1回。負けたら次は明日</p>'}<div class="acts"><button class="btn main" data-a="st" ${bad?'disabled':''}>試合開始</button><button class="btn" data-a="au">おまかせで組む</button><button class="btn sub" data-a="tp">戻る</button></div></div>`);window.scrollTo(0,0)}
 function mySlot(i,q){const x=M.m&&M.m.x,l=M.m?M.m.l:myTeam(),L=own().filter(c=>c.t&&c.p.ps>>i&1&&(!x||!x.f||x.f(c,tierOf(c)))).sort((a,b)=>oT(b)-oT(a)),f=s=>L.filter(c=>!s||c.p.nj.includes(s)||c.p.ne.includes(s)||c.p.nk.includes(s)).slice(0,45).map(c=>`<button data-a="pk" data-v="${c.n}" aria-label="${esc(c.p.ja)} ${c.t} ${oT(c)}">${cardH(c,tierOf(c))}<span>${esc(c.p.ja)}</span></button>`).join('')||'<span class="hint">いない</span>';
   M.si=i;mB(`<div class="card"><h2>${PN[i]}を選ぶ</h2><input type="text" id="mq" autocomplete="off" placeholder="選手名で絞り込む" aria-label="選手名で絞り込む"><div class="cg gap" id="mC">${f('')}</div><div class="acts">${l[i]?'<button class="btn sub" data-a="rm">外す</button>':''}<button class="btn sub" data-a="bk">戻る</button></div></div>`);window.scrollTo(0,0);
   $('mq').addEventListener('input',()=>$('mC').innerHTML=f(norm($('mq').value)))}
@@ -1234,8 +1239,10 @@ function myOn(a,v){
   if(a==='ld')return myGo({i:+v});if(a==='cd')return myGo({x:MYC[+v]});if(a==='dy')return myGo(dayM());
   if(a==='st')return myPlay();if(a==='sk')return M.fin&&M.fin()}
 /* 48分の試合。合計の差がそのまま得点の入りやすさになる */
-function simGame(A,B,d,rng){const T=[A,B],pt=[A.map(()=>0),B.map(()=>0)],q=[],s=[0,0],e=Math.max(-.15,Math.min(.15,d/500));
-  for(let k=0;k<4;k++){const z=[0,0];for(let n=0;n<44;n++){const i=n%2;if(rng()<.45+(i?-e:e)){const w=T[i].map(c=>c.ppg+2);let r=rng()*w.reduce((a,b)=>a+b),j=0;while(j<4&&(r-=w[j])>0)j++;const p=T[i][j].p,v=p.g&&rng()<Math.min(.5,p.tpm/p.g/4)?3:2;z[i]+=v;pt[i][j]+=v}}q.push(z);s[0]+=z[0];s[1]+=z[1]}
+function simGame(A,B,d,rng){const T=[A,B],pt=[A.map(()=>0),B.map(()=>0)],q=[],s=[0,0],e=Math.max(-.15,Math.min(.15,d/500)),q3=p=>p.g?Math.min(.5,p.tpm/p.g/4):0,
+   /* 3Pの多いチームは1本の点が高いぶん成功率を下げて、強さが合計だけで決まるようにする */
+   K=T.map(l=>{const a=l.map(c=>c.ppg+2),t=a.reduce((x,y)=>x+y);return 2.25/(2+l.reduce((x,c,j)=>x+a[j]/t*q3(c.p),0))});
+  for(let k=0;k<4;k++){const z=[0,0];for(let n=0;n<44;n++){const i=n%2;if(rng()<(.45+(i?-e:e))*K[i]){const w=T[i].map(c=>c.ppg+2);let r=rng()*w.reduce((a,b)=>a+b),j=0;while(j<4&&(r-=w[j])>0)j++;const p=T[i][j].p,v=rng()<q3(p)?3:2;z[i]+=v;pt[i][j]+=v}}q.push(z);s[0]+=z[0];s[1]+=z[1]}
   let o=null;if(s[0]===s[1]){o=overtime([A.map(c=>c.p),B.map(c=>c.p)],[d,0],rng);o.ev.forEach(x=>pt[x.i][T[x.i].findIndex(c=>c.p===x.p)]+=x.v);s[0]+=o.s[0];s[1]+=o.s[1]}
   return {q,s,pt,o,w:s[0]>s[1]?0:1}}
 function myPlay(){const m=M.m;if(mOut(m))return myTop();if(myBad(m.l,m.x))return myPrep();const re=mWon(m);const f=myFoe(m),B=f.map(o=>o.c),d=sumO(m.l)-f.reduce((a,o)=>a+ovr(o.c,o.t),0),g=simGame(m.l,B,d,Math.random),nm=m.i!==undefined?MYL[m.i][0]:'相手';let k=0,done=false,tm=0;const me=M;
@@ -1246,7 +1253,7 @@ function myPlay(){const m=M.m;if(mOut(m))return myTop();if(myBad(m.l,m.x))return
     const box=i=>`<ul class="lst">${(i?B:m.l).map((c,j)=>[c,g.pt[i][j]]).sort((a,b)=>b[1]-a[1]).map(([c,p])=>`<li><div>${lk(c.p)}</div><span><b>${p}点</b></span></li>`).join('')}</ul>`;
     mB(`<div class="card">${mEnd(g.w?'負け':'勝ち','',g.w?re?'もう一度':'戻る':'次へ',`${t}<div class="two"><div><h2 class="gap">自分</h2>${box(0)}</div><div><h2 class="gap">${esc(nm)}</h2>${box(1)}</div></div>`)}</div>`);M.again=()=>g.w&&re?myPrep():myTop()};
   const fin=()=>{if(done)return;done=true;clearInterval(tm);if(M!==me)return;k=4;
-    if(!g.w){let n=0;if(m.day){if(MY.day!==dkey()){MY.day=dkey();n=1}}else{const id=m.x?'c'+m.x.k:'l'+m.i;if(!MY.win[id]){MY.win[id]=1;n=m.x?1:gift(m.i)}}saveMy();if(n)earn('my',n)}draw(true)};
+    if(!g.w){let n=0;const pz=gift(m);if(m.day){if(MY.day!==dkey()){MY.day=dkey();n=1}}else{const id=m.x?'c'+m.x.k:'l'+m.i;if(!MY.win[id]){MY.win[id]=1;n=1}}saveMy();if(n)earn('my',...pz)}draw(true)};
   M.fin=fin;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return fin();
   draw();window.scrollTo(0,0);tm=setInterval(()=>{if(M!==me)return clearInterval(tm);if(k>=4)return fin();k++;if(k===4&&!g.o)return fin();draw()},900)}
 
