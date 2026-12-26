@@ -708,7 +708,7 @@ function paintWho(){
   $('wMsg').innerHTML=`<div class="win">${w?`${W.g.length}回で正解`:'残念'}</div>${eMsg()}<p style="margin:0">答えは ${lk(W.a)}。${W.a.pk>0?`${W.a.yr}年${W.a.pk}位指名`:'ドラフト外'}、${honors(W.a)||`平均${W.a.ppg.toFixed(1)}点`}。</p><div class="acts"><button class="btn main" data-card="${W.a.id}">経歴を見る</button>${W.day?'':'<button class="btn" id="wAgain">次の選手</button>'}<button class="btn sub" id="wCopy">結果をコピー</button></div>`;
   syncPack();if($('wAgain'))$('wAgain').onclick=()=>freeWho();
   $('wCopy').onclick=()=>navigator.clipboard.writeText(W.share).then(()=>$('wCopy').textContent='コピーした',()=>{$('wMsg').insertAdjacentHTML('beforeend',`<pre>${esc(W.share)}</pre>`)})}
-function whoDone(){const w=W.g.includes(W.a.id);if(w)earn('who',W.g.length<=3?2:1)
+function whoDone(){const w=W.g.includes(W.a.id);if(w)lvEarn('who',W.lv,W.g.length<=3);
   if(W.day){WR.day.over=true;WR.day.win=w;WR.streak=w?(WR.last===dkey(-1)?WR.streak+1:1):0;if(w)WR.last=dkey()}
   else{const r=WR.rec[W.lv]=WR.rec[W.lv]||[0,0];r[1]++;if(w)r[0]++}saveW()}
 sugg('wq','wsug',p=>{if(!W||W.over)return;if(W.g.includes(p.id)){$('wMsg').innerHTML='<div class="msg bad">もう答えた</div>';return}
@@ -723,7 +723,7 @@ $('whoDay').onclick=()=>{const k=dkey();
 const lvBtns=v=>LV.slice(1).map((n,i)=>`<button data-v="${i+1}" aria-pressed="${i+1===v}">${n}</button>`).join('');
 function syncWho(){const d=WR.day&&WR.day.key===dkey()?WR.day:null,r=WR.rec[WR.lv];
   $('whoDayS').textContent=d&&d.over?(d.win?`${d.g.length}回で正解`:'不正解'):d&&d.g.length?'途中':'';
-  $('wlvSeg').innerHTML=lvBtns(WR.lv);$('whoRec').textContent=(r?`${LV[WR.lv]}：${r[1]}回中${r[0]}回正解`:'')+(WR.streak>1&&(WR.last===dkey()||WR.last===dkey(-1))?`　今日の1人 ${WR.streak}日連続正解中`:'')}
+  $('wlvSeg').innerHTML=lvBtns(WR.lv);$('whoRec').textContent=lvTx(WR.lv,'3回以内')+(r?`　`:'')+(r?`${LV[WR.lv]}：${r[1]}回中${r[0]}回正解`:'')+(WR.streak>1&&(WR.last===dkey()||WR.last===dkey(-1))?`　今日の1人 ${WR.streak}日連続正解中`:'')}
 $('wlvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){WR.lv=+b.dataset.v;saveW();syncWho()}});
 
 /* ================= 推し ================= */
@@ -744,6 +744,7 @@ function earn(k,n,g){if(!(n>0))return;PK.n+=n;if(g)(PK.g=PK.g||[]).push(g);delet
 /* CPUに勝ったとき。強さごとに [何勝ごと, 枚数, 1枚に保証するランク]。すぐ終わるドボンは少なめ */
 const CPW={vs:[0,[3,1,0],[2,1,0],[1,1,0],[1,2,1],[1,3,2]],dobon:[0,[3,1,0],[2,1,0],[1,1,0],[1,1,1],[1,2,1]]};
 const WK=load('otaku5weak',{});
+const LVW=[0,[1,0],[1,0],[1,0],[2,1],[3,2]],lvTx=(v,x)=>{const [n,g]=LVW[v];return `正解でカード${n}枚${g?`、1枚は${GEM[g]}以上`:''}。${x}なら＋1枚`},lvEarn=(k,v,fast)=>earn(k,LVW[v][0]+(fast?1:0),LVW[v][1]);
 const cpTx=(k,v)=>{const [w,n,g]=CPW[k][v];return `${w>1?`${w}勝ごとに`:'勝つと'}カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`};
 function cpWin(k,v){const [w,n,g]=CPW[k][v],i=k+v;if(w>1){WK[i]=(WK[i]||0)+1;const r=w-WK[i];if(r>0)EMSG=`あと${r}勝でカード${n}枚`;else{WK[i]=0;earn(k,n,g)}store('otaku5weak',WK)}else earn(k,n,g)}
 /* 対戦のカード。sp=1台で2人のときの条件を満たしたか */
@@ -1075,7 +1076,7 @@ function ASK(raw,p){
   return {t:out.map(x=>x[0]).join('＋'),a:out.every(x=>x[1])}}
 const FAMS=new Set((STUDY.family||[]).map(([s])=>{const l=P.filter(p=>p.en===s).sort((a,b)=>b.fr-a.fr);return l[0]&&l[0].key}).filter(Boolean));
 const AEX=['レイカーズにいた？','200cm以上？','カリーより年上？','レブロンのチームメイト？','90年代にプレーしてた？','オールスター3回以上？','現役のガード？','平均20点以上？','ドラフト1位？','名前が「カ」で始まる？','デューク大学出身？','3Pが得意？'];
-GAME.aki=()=>{openM('aki','アキネーター',{again:GAME.aki});cfg.al=cfg.al||1;const pr=()=>mB(`<div class="card"><p style="margin-top:0">選手を1人決めました。質問して当ててください。20問まで。</p><div class="seg lv">${LV.map((n,i)=>i?`<button data-a="lv" data-v="${i}" aria-pressed="${cfg.al===i}">${n}</button>`:'').join('')}</div><button class="btn main wide gap" data-a="go">質問する</button></div>`);pr();
+GAME.aki=()=>{openM('aki','アキネーター',{again:GAME.aki});cfg.al=cfg.al||1;const pr=()=>mB(`<div class="card"><p style="margin-top:0">選手を1人決めました。質問して当ててください。20問まで。</p><div class="seg lv">${LV.map((n,i)=>i?`<button data-a="lv" data-v="${i}" aria-pressed="${cfg.al===i}">${n}</button>`:'').join('')}</div><p class="hint" style="margin:8px 0 0">${lvTx(cfg.al,'質問10回以内')}</p><button class="btn main wide gap" data-a="go">質問する</button></div>`);pr();
   M.on=(x,v,b)=>{if(x==='lv'){cfg.al=+v;readSetup();pr()}
     if(x==='go'){Object.assign(M,{a:rnd(NEW(FAME[cfg.al],cfg.al<3).filter(p=>p.hasJa)),log:[],left:20,ex:shuffle(AEX).slice(0,6)});askP()}
     if(x==='q')askQ($('mq').value);if(x==='ex')askQ(b.textContent);if(x==='gs')askG(P[+v]);if(x==='give')askEnd(false)}};
@@ -1084,7 +1085,7 @@ function askQ(t){t=t.trim();if(!t)return;const r=ASK(t,M.a);if(r.near)return ask
 function askG(p){if(p===M.a)return askEnd(true);M.log.push([p.ja,`${p.ja}`,false]);M.left--;if(M.left<=0)return askEnd(false);askP(`<div class="msg bad">${esc(p.ja)}ではない</div>`)}
 function askP(msg,keep){const z=M.left<=0;mB(`<div class="card"><p style="margin:0 0 8px"><b>${z?'質問はここまで。答えをどうぞ':`残り ${M.left}問`}</b></p><div class="askb"><input type="text" id="mq" autocomplete="off" enterkeyhint="send" placeholder="${z?'選手名':'質問か選手名を入力'}" aria-label="質問か選手名"><button class="btn main" data-a="q">${z?'答える':'聞く'}</button></div><div class="chips" id="mG"></div>${msg||''}${!M.log.length&&!z?`<div class="chips">${M.ex.map(x=>`<button data-a="ex">${x}</button>`).join('')}</div>`:''}${M.log.length?`<ul class="lst" style="margin-top:10px">${M.log.slice().reverse().map(x=>`<li><div>${esc(x[1])}</div><span><b class="${x[2]?'y':''}">${x[2]?'はい':'いいえ'}</b></span></li>`).join('')}</ul>`:''}</div><button class="btn sub" data-a="give">答えを見る</button>`);
   const i=$('mq');if(keep)i.value=keep;i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();M.on('q')}});i.addEventListener('input',()=>{const q=norm(i.value);$('mG').innerHTML=q.length>=2&&!/[?？以年代歳回点]/.test(i.value)?findP(q,i.value).slice(0,4).map(p=>`<button data-a="gs" data-v="${p.id}">答え：${esc(p.ja)}</button>`).join(''):''});if(M.log.length||msg)try{i.focus({preventScroll:true})}catch(e){}}
-function askEnd(w){const n=20-M.left;if(w)earn('aki',n<=10?2:1);mB(`<div class="card">${mEnd(w?`正解（質問${n}回）`:'不正解',`答えは ${lk(M.a)}。${line(M.a)}`,'もう一度',M.log.length?`<ul class="lst">${M.log.map(x=>`<li><div>${esc(x[1])}</div><span><b>${x[2]?'はい':'いいえ'}</b></span></li>`).join('')}</ul>`:'')}</div>`)}
+function askEnd(w){const n=20-M.left;if(w)lvEarn('aki',cfg.al,n<=10);mB(`<div class="card">${mEnd(w?`正解（質問${n}回）`:'不正解',`答えは ${lk(M.a)}。${line(M.a)}`,'もう一度',M.log.length?`<ul class="lst">${M.log.map(x=>`<li><div>${esc(x[1])}</div><span><b>${x[2]?'はい':'いいえ'}</b></span></li>`).join('')}</ul>`:'')}</div>`)}
 
 /* ---------- ランキング集（何のランキング？とTOP10で使う） ---------- */
 const RQ=(()=>{const o=[],c=comma,A=(n,v,f,flt,lo)=>o.push({n,v,f,lo:!!lo,l:()=>flt?P.filter(flt):P}),u=x=>v=>p=>x;
