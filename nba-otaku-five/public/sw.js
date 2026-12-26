@@ -1,6 +1,6 @@
 // NBA OTAKU FIVE service worker
 // 本体と選手データは「ネット優先、だめならキャッシュ」。電波がなくても遊べて、つながれば常に最新になる。
-const VERSION = 'otaku5-202612261615';
+const VERSION = 'otaku5-202612261810';
 const CORE = ['./', 'players.json', 'study.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('otaku5-202612261615') && k !== VERSION).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('otaku5-202612261810') && k !== VERSION).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {

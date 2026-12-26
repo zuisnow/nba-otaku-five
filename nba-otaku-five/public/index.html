@@ -176,7 +176,7 @@ p:empty,small:empty{display:none!important}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .rl{min-width:0;font-size:12px}.duo .rl b{font-size:42px}.qg{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:12px 0;min-height:46px;cursor:pointer}.qg::after{content:"＋"}.qg[aria-expanded=true]::after{content:"−"}
 .cg button>span{display:block;font-size:11.5px;font-weight:700;line-height:1.3;margin-top:4px;color:var(--ink)}
 .start{display:grid;gap:10px;align-content:end;min-height:calc(100svh - 130px)}#modeTab{min-height:calc(100svh - 240px)}.start>[data-go]{border:2px solid var(--line);border-radius:14px;min-height:62px;background:var(--panel);color:var(--ink);font:inherit;font-size:19px;font-weight:900;cursor:pointer}.start>[data-go]:focus-visible{outline:3px solid var(--p2);outline-offset:2px}.logo{align-self:center;text-align:center;font:400 72px/1.06 var(--nf);margin:20px 0 34px}
-.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}#kM button{font-size:14px}#pkPt details{border-top:0}
+.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}#rOt:not(:empty){margin-top:14px}.ots{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:12px;align-items:center;margin:4px 0 10px;font-size:14px}.ots span:last-child{text-align:right}.ots b{font:400 44px/1.1 var(--nf)}.ots i{font-style:normal}.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#kM button{font-size:14px}#pkPt details{border-top:0}
 .dr{position:relative;background:radial-gradient(circle at 50% 26%,#4a3a30,#14100e 62%);color:#fff;padding:26px 20px calc(26px + env(safe-area-inset-bottom))}.dr .x{color:#fff;z-index:2}.drc{width:min(64vw,260px);margin:0 auto}.drc .bk{width:100%;aspect-ratio:100/140;border:0;cursor:pointer;color:#e6bf8c;background:repeating-linear-gradient(45deg,#1d1714 0 12px,#2a211c 12px 24px);clip-path:polygon(9% 0,100% 0,100% 93.5%,91% 100%,0 100%,0 6.5%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 38px/1.05 var(--nf)}.drc .bk small{font:700 13px/1 "Zen Kaku Gothic New",sans-serif;color:#fff}.drc.op{animation:flp .45s}@keyframes flp{from{transform:perspective(700px) rotateY(90deg)}}.rare .drc.op{animation:flp .45s,glo 1.6s .45s infinite alternate}@keyframes glo{from{filter:drop-shadow(0 0 4px #ffd97a)}to{filter:drop-shadow(0 0 26px #ffd97a)}}@media(prefers-reduced-motion:reduce){.drc.op,.rare .drc.op{animation:none}}
 .drt{text-align:center;margin:12px 0 0;font-weight:900;color:#ffc72c}.drn{display:block;text-align:center;font-size:23px;font-weight:900}.dr ul{margin:12px 0 0;padding:0;list-style:none}.dr li{border-top:1px solid #ffffff2e;padding:7px 0;font-size:14.5px;line-height:1.5}.dr .btn:not(.main){color:#fff;border-color:#ffffffa0;background:none}
 .drc .no{aspect-ratio:100/140;display:flex;align-items:center;justify-content:center;background:#ffffff14;border-radius:10px;color:#e8dfd4}.dr .acts{justify-content:center}.dr label.btn{display:inline-flex;align-items:center;cursor:pointer}.vs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}.vs button{border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);padding:5px;cursor:pointer;font-family:inherit;min-height:44px}.dr .vs button{border-color:#ffffff40;color:#fff}.dr .vs button[aria-pressed=true]{border-color:#ffc72c}.vs small{display:block;font-size:10.5px;margin-top:2px}.drs{text-align:center;margin:2px 0 0;font-size:14px;color:#e8dfd4}.askb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lst li span b.y{color:var(--ok)}
@@ -313,7 +313,7 @@ p:empty,small:empty{display:none!important}
 
 <section id="result" class="hide">
   <p class="hint" id="rTopic" style="margin:0"></p><div class="win" id="rWin"></div><p id="rSub" style="margin:0"></p>
-  <div class="res" id="rBoxes"></div>
+  <div class="res" id="rBoxes"></div><div id="rOt"></div>
   <div class="card"><h2 id="rTblH"></h2><div class="scroll" id="rTable"></div></div>
   <div class="card"><h2 id="rExH"></h2><div id="rEx"></div></div>
   <div id="rE"></div><button class="btn wide" data-pack id="rPack"></button><div class="acts"><button class="btn main" id="againBtn">もう1試合</button><button class="btn" id="setBtn">戻る</button><button class="btn sub" id="copyBtn">結果をコピー</button></div><div id="copyMsg"></div>
@@ -1355,7 +1355,7 @@ function golfFinish(){
   let w;if(bust[0]&&!bust[1])w=1;else if(bust[1]&&!bust[0])w=0;else if(d[0]===d[1])w=-1;else w=d[0]<d[1]?0:1;
   const dtx=i=>t.dec?d[i].toFixed(1):d[i];
   addRec('golf',w);if(G.cpu?w===0&&G.lvl>=3:G.net&&w===G.net.seat)earn('vs',1);$('rE').innerHTML=eMsg();
-  $('rTopic').textContent=`ゴルフ（${LV[t.lv]}）　${t.name}の合計　目標 ${t.fmt(G.target)}${G.bust?'（バーストあり）':''}`;
+  $('rOt').innerHTML='';$('rTopic').textContent=`ゴルフ（${LV[t.lv]}）　${t.name}の合計　目標 ${t.fmt(G.target)}${G.bust?'（バーストあり）':''}`;
   $('rWin').textContent=w<0?'引き分け':`${G.names[w]}の勝ち`;
   $('rSub').textContent=d[0]===0||d[1]===0?'ホールインワン（誤差0）':'';
   $('rBoxes').innerHTML=[0,1].map(i=>`<div class="box${w===i?' w':''}"><div class="hint">${esc(G.names[i])}</div><div class="big" style="color:${i?'var(--p2)':'var(--p1)'}">${esc(t.fmt(gTotal(i)))}</div><div>${bust[i]?'<b style="color:var(--warn)">バースト</b>':`誤差 ${dtx(i)}`}</div><div class="hint">ファウル ${G.fouls[i]}回</div></div>`).join('');
@@ -1445,22 +1445,45 @@ function simSeason(R,rng){const p=winP(R);let w=0;for(let i=0;i<82;i++)if(rng()<
 /* 同じくらいの勝ち数だった実在のチーム */
 const SEASONS=[[73,'2015-16 ウォリアーズ（73勝9敗、史上最多勝）'],[72,'1995-96 ブルズ（72勝10敗で優勝）'],[69,'1996-97 ブルズ（69勝13敗で優勝）'],[68,'1966-67 76ers（68勝13敗で優勝）'],[67,'1985-86 セルティックス（67勝15敗で優勝）'],[66,'2007-08 セルティックス（66勝16敗で優勝）'],[65,'1986-87 レイカーズ（65勝17敗で優勝）'],[64,'2023-24 セルティックス（64勝18敗で優勝）'],[62,'2013-14 スパーズ（62勝20敗で優勝）'],[60,'2014-15 ホークス（60勝22敗）'],[58,'2010-11 ヒート（58勝24敗）'],[57,'2015-16 キャバリアーズ（57勝25敗で優勝）'],[54,'2003-04 ピストンズ（54勝28敗で優勝）'],[53,'2022-23 ナゲッツ（53勝29敗で優勝）'],[47,'1994-95 ロケッツ（47勝35敗から優勝）'],[44,'1977-78 ブレッツ（44勝38敗から優勝）'],[22,'2022-23 スパーズ（22勝60敗、翌年ウェンバンヤマが入団）'],[21,'2005-06 ブレイザーズ（21勝61敗）'],[17,'2015-16 レイカーズ（17勝65敗、コービーの引退年）'],[14,'2023-24 ピストンズ（14勝68敗、28連敗）'],[10,'2015-16 76ers（10勝72敗）'],[9,'1972-73 76ers（9勝73敗、82試合制で最少勝利）']];
 const blurb=w=>w===82?'82戦全勝。実際に達成したチームはない':w>73?'史上最多の73勝を超えた':w<9?'82試合制の最少記録（9勝）を下回った':(()=>{const x=SEASONS.slice().sort((a,b)=>Math.abs(a[0]-w)-Math.abs(b[0]-w))[0];return Math.abs(x[0]-w)<=2?x[1]+'に近い':w>=50?'上位シードでプレーオフ':w>=41?'プレーオフ争い':'プレーオフ圏外'})();
+/* 同じ勝ち数なら5分間の延長戦。決着がつくまで繰り返す（オンラインでも同じ結果になるよう seed の乱数だけを使う） */
+function overtime(T,R,rng){
+  const s=[0,0],ev=[];let n=0,w=-1;
+  const who=l=>{let t=rng()*l.reduce((a,p)=>a+p.ppg+1,0);for(const p of l)if((t-=p.ppg+1)<=0)return p;return l[l.length-1]};
+  while(w<0){n++;let t=300,i=rng()<.5?0:1;
+    while((t-=10+Math.floor(rng()*14))>0){
+      const e=Math.max(-.12,Math.min(.12,(R[i]-R[1-i])/500));
+      if(T[i].length&&rng()<.48+e){const p=who(T[i]),v=p.g&&rng()<Math.min(.5,p.tpm/p.g/4)?3:2;s[i]+=v;ev.push({n,t,i,p,v,s:s.slice()})}
+      i=1-i}
+    if(s[0]!==s[1])w=s[0]>s[1]?0:1;else if(n>=8)w=R[0]>=R[1]?0:1,s[w]++}
+  return {w,n,s,ev}}
+function showOt(o,g,rec,end){
+  let k=0,done=false,tm=0;
+  const ck=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+  const draw=()=>{const l=o.ev.slice(0,k),z=done?o.s:l.length?l[l.length-1].s:[0,0];
+    $('rOt').innerHTML=`<div class="card"><h2>延長戦${o.n>1&&l.length&&l[l.length-1].n>1?`（${l[l.length-1].n}度目）`:''}</h2><div class="ots"><span>${esc(g.names[0])}</span><b>${z[0]}</b><i>-</i><b>${z[1]}</b><span>${esc(g.names[1])}</span></div>${done?'':'<button class="btn sub" id="otS">結果まで飛ばす</button>'}<ul class="lst">${l.slice().reverse().map(e=>`<li><div><span class="otd" style="background:${e.i?'var(--p2)':'var(--p1)'}"></span>${done?lk(e.p):esc(e.p.ja)}${e.v===3?' 3P':''}</div><span>${e.n>1?e.n+'度目 ':''}残り${ck(e.t)}　<b>${e.s[0]}-${e.s[1]}</b></span></li>`).join('')}</ul></div>`;
+    if(!done)$('otS').onclick=fin};
+  const fin=()=>{if(done)return;done=true;clearInterval(tm);k=o.ev.length;rec();if(G===g){draw();end()}};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return fin();
+  draw();tm=setInterval(()=>{if(G!==g)return fin();if(k>=o.ev.length)return fin();k++;draw()},650)}
 function draftFinish(){
   const team=i=>G.picks[i].filter(x=>x.p).map(x=>x.p);
   const st=[0,1].map(i=>{const ps=team(i);const s={};CATS.forEach(([k])=>s[k]=r1(ps.reduce((a,p)=>a+p[k],0)));s.R=r1(ps.reduce((a,p)=>a+p.adj,0));s.n=ps.length;return s});
   const rng=mulberry(G.seed),W=st.map(s=>simSeason(s.R,rng));
   let a=0,b=0;const pa=1/(1+Math.exp(-(st[0].R-st[1].R)/10));while(a<4&&b<4){if(rng()<pa)a++;else b++}
-  let w,why;
+  let w,why,ot=null;
   if(G.loser>=0){w=1-G.loser;why=`${G.names[G.loser]}が「ン」で終わる選手を指名して即負け`}
   else if(W[0]!==W[1]){w=W[0]>W[1]?0:1;why='シーズン成績の差'}
-  else{w=a>b?0:1;why='同成績のため7戦シリーズで決着'}
-  addRec('draft',w);if(G.cpu?w===0&&G.lvl>=3:G.net&&w===G.net.seat)earn('vs',1);$('rE').innerHTML=eMsg();
+  else{ot=overtime([team(0),team(1)],[st[0].R,st[1].R],rng);w=ot.w;why=`${W[0]}勝で並び、${ot.n>1?ot.n+'度目の':''}延長 ${ot.s[w]}-${ot.s[1-w]}`}
+  const g=G,rec=()=>{addRec('draft',w);if(g.cpu?w===0&&g.lvl>=3:g.net&&w===g.net.seat)earn('vs',1);const m=eMsg();if(G===g)$('rE').innerHTML=m};
+  $('rE').innerHTML='';$('rOt').innerHTML='';if(!ot)rec();
   $('rTopic').textContent=`ドラフト　${G.poolName}`;
   $('rWin').textContent=`${G.names[w]}の勝ち`;$('rSub').textContent=why;
   $('rBoxes').innerHTML=[0,1].map(i=>`<div class="box${w===i?' w':''}"><div class="hint">${esc(G.names[i])}</div><div class="big" style="color:${i?'var(--p2)':'var(--p1)'}">${W[i]}-${82-W[i]}</div><div style="font-size:13px;line-height:1.5">${blurb(W[i])}</div><div class="hint">戦力 ${st[i].R.toFixed(1)}・ファウル ${G.fouls[i]}回</div></div>`).join('');
   const cell=x=>x.p?`${lk(x.p)}<br><span class="hint">${esc(x.p.cur?TEAMS[x.p.cur][0]:(x.p.to>=SEASON-1?'今季未出場':'引退'))}</span><br><span class="num" style="font-size:15px">${[x.p.ppg,x.p.rpg,x.p.apg,x.p.spg,x.p.bpg].map(v=>v.toFixed(1)).join('/')}</span>${x.p.est?'<span class="hint"> *推定含む</span>':''}<br><span class="hint">${x.p.g}試合・${x.n}番目に指名</span>`:'該当なし';
   let h=`<p class="hint" style="margin:0 0 6px">得点/リバ/アシスト/スティール/ブロック（通算平均）</p><table class="bx"><thead><tr><th>枠</th><th>${esc(G.names[0])}</th><th>${esc(G.names[1])}</th></tr></thead><tbody>`;
   for(let r=0;r<5;r++){const x=atPos(0,r),y=atPos(1,r);h+=`<tr><td class="num" style="text-align:center;font-size:20px">${PN[r]}</td><td>${x?cell(x):'—'}</td><td>${y?cell(y):'—'}</td></tr>`}
+  if(ot){$('rWin').textContent='延長戦';$('rSub').textContent=`${W[0]}勝${82-W[0]}敗で並んだ`;[...$('rBoxes').children].forEach(x=>x.classList.remove('w'));
+    showOt(ot,g,rec,()=>{$('rWin').textContent=`${g.names[w]}の勝ち`;$('rSub').textContent=why;$('rBoxes').children[w].classList.add('w')})}
   $('rTblH').textContent='指名結果';$('rTable').innerHTML=h+'</tbody></table>';
   const mx={};CATS.forEach(([k])=>mx[k]=Math.max(st[0][k],st[1][k],1));
   const best=i=>{const ps=team(i);return ps.length?ps.reduce((m,p)=>p.adj>m.adj?p:m):null};
