@@ -176,7 +176,7 @@ p:empty,small:empty{display:none!important}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .rl{min-width:0;font-size:12px}.duo .rl b{font-size:42px}.qg{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:12px 0;min-height:46px;cursor:pointer}.qg::after{content:"＋"}.qg[aria-expanded=true]::after{content:"−"}
 .cg button>span{display:block;font-size:11.5px;font-weight:700;line-height:1.3;margin-top:4px;color:var(--ink)}
 .start{display:grid;gap:10px;align-content:end;min-height:calc(100svh - 130px)}#modeTab{min-height:calc(100svh - 240px)}.start>[data-go]{border:2px solid var(--line);border-radius:14px;min-height:62px;background:var(--panel);color:var(--ink);font:inherit;font-size:19px;font-weight:900;cursor:pointer}.start>[data-go]:focus-visible{outline:3px solid var(--p2);outline-offset:2px}.logo{align-self:center;text-align:center;font:400 72px/1.06 var(--nf);margin:20px 0 34px}
-.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}.stk{margin:0 0 14px;text-align:center;font-weight:700}.stk b{font-size:52px;line-height:1.1;font-weight:400;margin-right:6px}#rOt:not(:empty){margin-top:14px}.ots{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:12px;align-items:center;margin:4px 0 10px;font-size:14px}.ots span:last-child{text-align:right}.ots b{font:400 44px/1.1 var(--nf)}.ots i{font-style:normal}.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#kM button{font-size:14px}#pkPt details{border-top:0}
+.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}.tms button,.tp,.s5 .on,.rl{outline:1px solid #00000026;outline-offset:-1px}.stk{margin:0 0 14px;text-align:center;font-weight:700}.stk b{font-size:52px;line-height:1.1;font-weight:400;margin-right:6px}#rOt:not(:empty){margin-top:14px}.ots{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:12px;align-items:center;margin:4px 0 10px;font-size:14px}.ots span:last-child{text-align:right}.ots b{font:400 44px/1.1 var(--nf)}.ots i{font-style:normal}.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#kM button{font-size:14px}#pkPt details{border-top:0}
 .dr{position:relative;background:radial-gradient(circle at 50% 26%,#4a3a30,#14100e 62%);color:#fff;padding:26px 20px calc(26px + env(safe-area-inset-bottom))}.dr .x{color:#fff;z-index:2}.drc{width:min(64vw,260px);margin:0 auto}.drc .bk{width:100%;aspect-ratio:100/140;border:0;cursor:pointer;color:#e6bf8c;background:repeating-linear-gradient(45deg,#1d1714 0 12px,#2a211c 12px 24px);clip-path:polygon(9% 0,100% 0,100% 93.5%,91% 100%,0 100%,0 6.5%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 38px/1.05 var(--nf)}.drc .bk small{font:700 13px/1 "Zen Kaku Gothic New",sans-serif;color:#fff}.drc.op{animation:flp .45s}@keyframes flp{from{transform:perspective(700px) rotateY(90deg)}}.rare .drc.op{animation:flp .45s,glo 1.6s .45s infinite alternate}@keyframes glo{from{filter:drop-shadow(0 0 4px #ffd97a)}to{filter:drop-shadow(0 0 26px #ffd97a)}}@media(prefers-reduced-motion:reduce){.drc.op,.rare .drc.op{animation:none}}
 .drt{text-align:center;margin:12px 0 0;font-weight:900;color:#ffc72c}.drn{display:block;text-align:center;font-size:23px;font-weight:900}.dr ul{margin:12px 0 0;padding:0;list-style:none}.dr li{border-top:1px solid #ffffff2e;padding:7px 0;font-size:14.5px;line-height:1.5}.dr .btn:not(.main){color:#fff;border-color:#ffffffa0;background:none}
 .drc .no{aspect-ratio:100/140;display:flex;align-items:center;justify-content:center;background:#ffffff14;border-radius:10px;color:#e8dfd4}.dr .acts{justify-content:center}.dr label.btn{display:inline-flex;align-items:center;cursor:pointer}.vs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}.vs button{border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);padding:5px;cursor:pointer;font-family:inherit;min-height:44px}.dr .vs button{border-color:#ffffff40;color:#fff}.dr .vs button[aria-pressed=true]{border-color:#ffc72c}.vs small{display:block;font-size:10.5px;margin-top:2px}.drs{text-align:center;margin:2px 0 0;font-size:14px;color:#e8dfd4}.askb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lst li span b.y{color:var(--ok)}
@@ -329,36 +329,38 @@ p:empty,small:empty{display:none!important}
 <script>
 {
 const TEAMS={
-ATL:["アトランタ・ホークス","#C8102E","#C1D32F","セントルイス時代を含む"],
+ATL:["アトランタ・ホークス","#C8102E","#FDB927","セントルイス時代を含む"],
 BOS:["ボストン・セルティックス","#007A33","#BA9653",""],
 BKN:["ブルックリン・ネッツ","#111111","#8a8d8f","ニュージャージー時代を含む"],
-CHA:["シャーロット・ホーネッツ","#00788C","#1D1160","初代ホーネッツ・ボブキャッツ時代を含む"],
-CHI:["シカゴ・ブルズ","#CE1141","#000000",""],
+CHA:["シャーロット・ホーネッツ","#1E96C9","#FFFFFF","初代ホーネッツ・ボブキャッツ時代を含む"],
+CHI:["シカゴ・ブルズ","#CE1141","#FFFFFF",""],
 CLE:["クリーブランド・キャバリアーズ","#860038","#FDBB30",""],
 DAL:["ダラス・マーベリックス","#00538C","#B8C4CA",""],
-DEN:["デンバー・ナゲッツ","#0E2240","#FEC524","NBA加盟後のみ"],
-DET:["デトロイト・ピストンズ","#C8102E","#1D42BA",""],
-GSW:["ゴールデンステイト・ウォリアーズ","#1D428A","#FFC72C","フィラデルフィア／サンフランシスコ時代を含む"],
-HOU:["ヒューストン・ロケッツ","#CE1141","#C4CED4","サンディエゴ時代を含む"],
-IND:["インディアナ・ペイサーズ","#002D62","#FDBB30","NBA加盟後のみ"],
-LAC:["LAクリッパーズ","#C8102E","#1D428A","バッファロー・ブレーブス／サンディエゴ時代を含む"],
-LAL:["ロサンゼルス・レイカーズ","#552583","#FDB927","ミネアポリス時代を含む"],
+DEN:["デンバー・ナゲッツ","#5091CD","#FEC524","NBA加盟後のみ"],
+DET:["デトロイト・ピストンズ","#FA5F83","#362CF5",""],
+GSW:["ゴールデンステイト・ウォリアーズ","#6652FF","#FFD51A","フィラデルフィア／サンフランシスコ時代を含む"],
+HOU:["ヒューストン・ロケッツ","#CE1141","#FF0000","サンディエゴ時代を含む"],
+IND:["インディアナ・ペイサーズ","#FDBB30","#002D62","NBA加盟後のみ"],
+LAC:["LAクリッパーズ","#FFFFFF","#12188C","バッファロー・ブレーブス／サンディエゴ時代を含む"],
+LAL:["ロサンゼルス・レイカーズ","#6F14C9","#FDB927","ミネアポリス時代を含む"],
 MEM:["メンフィス・グリズリーズ","#5D76A9","#12173F","バンクーバー時代を含む"],
-MIA:["マイアミ・ヒート","#98002E","#F9A01B",""],
+MIA:["マイアミ・ヒート","#98002E","#FFFFFF",""],
 MIL:["ミルウォーキー・バックス","#00471B","#EEE1C6",""],
 MIN:["ミネソタ・ティンバーウルブズ","#0C2340","#78BE20",""],
-NOP:["ニューオーリンズ・ペリカンズ","#0C2340","#C8102E","ニューオーリンズ・ホーネッツ時代を含む"],
-NYK:["ニューヨーク・ニックス","#006BB6","#F58426",""],
+NOP:["ニューオーリンズ・ペリカンズ","#0C2340","#FFFF00","ニューオーリンズ・ホーネッツ時代を含む"],
+NYK:["ニューヨーク・ニックス","#0FBA9E","#F58426",""],
 OKC:["オクラホマシティ・サンダー","#007AC1","#EF3B24","シアトル・スーパーソニックス時代を含む"],
-ORL:["オーランド・マジック","#0077C0","#C4CED4",""],
-PHI:["フィラデルフィア・76ers","#006BB6","#ED174C","シラキュース時代を含む"],
+ORL:["オーランド・マジック","#0077C0","#2785E3",""],
+PHI:["フィラデルフィア・76ers","#6794DB","#F20000","シラキュース時代を含む"],
 PHX:["フェニックス・サンズ","#1D1160","#E56020",""],
-POR:["ポートランド・トレイルブレイザーズ","#E03A3E","#000000",""],
+POR:["ポートランド・トレイルブレイザーズ","#000000","#E03A3E",""],
 SAC:["サクラメント・キングス","#5A2D81","#63727A","ロイヤルズ／カンザスシティ時代を含む"],
 SAS:["サンアントニオ・スパーズ","#1b1b1b","#C4CED4","NBA加盟後のみ"],
-TOR:["トロント・ラプターズ","#CE1141","#000000",""],
-UTA:["ユタ・ジャズ","#3E2680","#F9A01B","ニューオーリンズ・ジャズ時代を含む"],
+TOR:["トロント・ラプターズ","#753BBD","#CE1141",""],
+UTA:["ユタ・ジャズ","#4E008E","#79A3DC","ニューオーリンズ・ジャズ時代を含む"],
 WAS:["ワシントン・ウィザーズ","#002B5C","#E31837","ブレッツ時代を含む"]};
+/* 背景色の上に置く文字の色。白で読めなければ黒 */
+function onC(h){const v=[1,3,5].map(i=>{const c=parseInt((h.length<5?'#'+h.slice(1).replace(/./g,'$&$&'):h).substr(i,2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4}),l=v[0]*.2126+v[1]*.7152+v[2]*.0722;return 1.05/(l+.05)>=3?'#fff':'#16110d'}
 const DIVS={ATLANTIC:["アトランティック",["BOS","BKN","NYK","PHI","TOR"],"#0b3d91"],CENTRAL:["セントラル",["CHI","CLE","DET","IND","MIL"],"#7a1730"],
 SOUTHEAST:["サウスイースト",["ATL","CHA","MIA","ORL","WAS"],"#a8321e"],NORTHWEST:["ノースウェスト",["DEN","MIN","OKC","POR","UTA"],"#1f5b4a"],
 PACIFIC:["パシフィック",["GSW","LAC","LAL","PHX","SAC"],"#4b2a7a"],SOUTHWEST:["サウスウェスト",["DAL","HOU","MEM","NOP","SAS"],"#8a5a12"]};
@@ -586,7 +588,7 @@ function openCard(p){
   const rk=Object.keys(RK).filter(k=>p[k]>0).map(k=>[k,rankOf(p,k)]).filter(x=>x[1]<=100).sort((a,b)=>a[1]-b[1]);
   const st=[['試合',comma(p.g)],['得点',p.ppg.toFixed(1)],['リバ',p.rpg.toFixed(1)],['アシ',p.apg.toFixed(1)],['STL',p.spg.toFixed(1)+(p.est?'*':'')],['BLK',p.bpg.toFixed(1)+(p.est?'*':'')],['3P%',p.tpp?p.tpp.toFixed(1):'–'],['FT%',p.ftp?p.ftp.toFixed(1):'–']];
   const q=encodeURIComponent(p.en+' highlights');
-  $('pc').innerHTML=`<div class="pch" style="--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b>${p.hasJa?esc(p.en):''}<button class="x" id="pcx" aria-label="閉じる">×</button></div><div class="pcb">
+  $('pc').innerHTML=`<div class="pch" style="color:${onC(t[1])};--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b>${p.hasJa?esc(p.en):''}<button class="x" id="pcx" aria-label="閉じる">×</button></div><div class="pcb">
    <p>${posNames(p.ps)}　${p.cm}cm${p.kg?` ${p.kg}kg`:''}${p.hof?'　<b>殿堂入り</b>':''}<br>${born(p)}${born(p)?`生まれ${age}`:''}${p.col?`　${esc(p.col)}大`:''}<br>${p.pk>0?`${p.yr}年 ${p.pk}位指名${p.dt?`（${p.dt}）`:''}`:p.pk?`${p.yr}年ドラフト`:'ドラフト外'}　${p.fr-1}〜${p.cur?'現役':p.to+'年'}</p>
    <div class="pst">${st.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>${p.est?'<p class="hint">*は推定</p>':''}
    <h2>球団</h2><p>${chn(p).map(x=>esc(tname(x))).join(' → ')}</p>
@@ -668,7 +670,7 @@ function syncDex(){
   const ks=Object.keys(TEAMS);if(cfg.oshi)ks.sort((a,b)=>(b===cfg.oshi)-(a===cfg.oshi));
   const o=own(),rk=(a,b)=>tierOf(b)-tierOf(a)||b.sc-a.sc,ct=GEM.map((_,i)=>o.filter(c=>tierOf(c)===i).length);
   $('dexR').innerHTML=GEM.map((n,i)=>ct[i]?`<li><span class="gd g${i}"></span>${n}<b>${ct[i]}</b></li>`:'').reverse().join('');
-  $('dexT').innerHTML=ks.map(t=>`<button data-t="${t}" style="background:${TEAMS[t][1]}" aria-label="${tname(t)}">${t}<small>${CT[t].filter(has).length}/${CT[t].length}</small></button>`).join('');
+  $('dexT').innerHTML=ks.map(t=>`<button data-t="${t}" style="background:${TEAMS[t][1]};color:${onC(TEAMS[t][1])}" aria-label="${tname(t)}">${t}<small>${CT[t].filter(has).length}/${CT[t].length}</small></button>`).join('');
   $('dexTop').innerHTML=o.length?cg(o.sort(rk).slice(0,9)):'<p class="hint" style="margin:0">まだ1枚もない</p>';
   $('dexL').classList.toggle('hide',!dexTeam);if(!dexTeam)return;
   const got=CT[dexTeam].filter(has).sort(rk),no=CT[dexTeam].filter(c=>!has(c)).sort((a,b)=>b.sc-a.sc);
@@ -721,7 +723,7 @@ $('wlvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 
 /* ================= 推し ================= */
 $('oshi').innerHTML='<option value="">なし</option>'+Object.keys(TEAMS).map(t=>`<option value="${t}">${tname(t)}</option>`).join('');
-function paintOshi(){const t=TEAMS[cfg.oshi],lum=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000};let c=t?t[1]:'#d2452c';if(t&&lum(c)<28)c=lum(t[2])>28?t[2]:c;
+function paintOshi(){const t=TEAMS[cfg.oshi],lum=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000};let c=t?t[1]:'#d2452c';if(t&&lum(c)<28)c=lum(t[2])>28?t[2]:c;if(t&&lum(c)>235)c=t[2];
   document.documentElement.style.setProperty('--ac',c);document.documentElement.style.setProperty('--onac',lum(c)>150?'#111':'#fff');$('oshi').value=cfg.oshi||''}
 $('oshi').addEventListener('change',()=>{cfg.oshi=$('oshi').value;readSetup();paintOshi();syncDex();syncStudy()});
 const backTo=t=>{cfg.tab=t;syncSetup();show('setup')};
@@ -776,7 +778,7 @@ const DU=load('otaku5duel',{best:0});let D=null;
 function duelQ(){const t=D.n<5?0:D.n<12?1:2,F=FAME[t+1];
   for(let k=0;k<300;k++){const [q,v,f,g,ok]=rnd(DQ);if(q===D.lq&&k<200)continue;const [a,b]=shuffle(F).slice(0,2);if(ok&&!(ok(a)&&ok(b))||Math.abs(v(a)-v(b))<g[t]||D.seen.includes(a.id+'-'+b.id))continue;D.lq=q;D.seen.push(a.id+'-'+b.id);D.c={q,f,p:[a,b],w:v(a)>v(b)?0:1};break}
   $('dNo').textContent=`${D.n}連勝中`;$('dQ').textContent=D.c.q;$('dEx').innerHTML='';$('dNext').classList.add('hide');
-  $('dA').innerHTML=D.c.p.map((p,i)=>{const t=TEAMS[p.last]||['','#444','#777'];return `<button data-i="${i}" style="background:${t[1]};--t2:${t[2]}"><span class="ab">${p.last||"旧"}</span>${esc(p.ja)}<small>${PN[p.pp]}・${p.cur?'現役':p.to+'年まで'}</small><span class="vl"></span></button>`}).join('');D.done=false}
+  $('dA').innerHTML=D.c.p.map((p,i)=>{const t=TEAMS[p.last]||['','#444','#777'];return `<button data-i="${i}" style="background:${t[1]};color:${onC(t[1])};--t2:${t[2]}"><span class="ab">${p.last||"旧"}</span>${esc(p.ja)}<small>${PN[p.pp]}・${p.cur?'現役':p.to+'年まで'}</small><span class="vl"></span></button>`}).join('');D.done=false}
 $('dA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||D.done)return;D.done=true;const i=+b.dataset.i,ok=i===D.c.w,w=D.c.p[D.c.w];
   [...$('dA').children].forEach((x,k)=>{x.disabled=true;x.lastChild.textContent=D.c.f(D.c.p[k]);if(k!==D.c.w)x.classList.add('lose')});
   let got='';if(ok){D.n++;collect(w);if(D.n%10===0){earn('duel',1);got='　'+EMSG;EMSG=''}if(D.n>DU.best){DU.best=D.n;store('otaku5duel',DU)}}
@@ -796,7 +798,7 @@ $('sQuit').onclick=()=>backTo('dex');
 function syncHome(){
   syncPack();const _b=DU.best?`最高 ${DU.best}連勝`:'';
   const p=BYKEY.get(cfg.op),t=p&&(TEAMS[p.last]||['','#222','#777']),sd=STUDY.shindan&&`<button class="btn" id="shGo">推し診断${p?'をやり直す':''}</button>`;
-  $('oshiCard').innerHTML=p?`<h2>推し選手</h2><div class="osh" style="--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b><br>${p.last}・${PN[p.pp]}・${p.cm}cm<br><span style="font-size:14px">${esc((STUDY.shindan&&(STUDY.shindan.p.find(x=>x[0]===p.key)||[])[2])||STUDY.notes[p.en]||line(p))}</span><div class="acts"><button class="btn" data-card="${p.id}">経歴</button><a class="btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.en+' highlights')}">動画を見る</a></div></div><div class="acts">${sd||''}</div>`
+  $('oshiCard').innerHTML=p?`<h2>推し選手</h2><div class="osh" style="color:${onC(t[1])};--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b><br>${p.last}・${PN[p.pp]}・${p.cm}cm<br><span style="font-size:14px">${esc((STUDY.shindan&&(STUDY.shindan.p.find(x=>x[0]===p.key)||[])[2])||STUDY.notes[p.en]||line(p))}</span><div class="acts"><button class="btn" data-card="${p.id}">経歴</button><a class="btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.en+' highlights')}">動画を見る</a></div></div><div class="acts">${sd||''}</div>`
    :`<h2>推し選手</h2>${sd||''}`;
   if($('shGo'))$('shGo').onclick=()=>{SH={i:0,t:{}};show('shin');shinQ()};
   const n=new Date();$('tdH').textContent=`今日（${n.getMonth()+1}月${n.getDate()}日）生まれ`;$('tdL').innerHTML=bdList(n.getMonth()+1,n.getDate());
@@ -813,7 +815,7 @@ const TY={};P.forEach(p=>{for(const t in p.st)for(const y of p.st[t].y)(TY[t+y]=
 const mate=(a,b)=>{for(const t in a.st)if(b.st[t])for(const y of a.st[t].y)if(b.st[t].y.includes(y))return [t,y];return null};
 const matesOf=p=>{const s=new Set();for(const t in p.st)for(const y of p.st[t].y)TY[t+y].forEach(x=>s.add(x));s.delete(p);return [...s]};
 const famous=(a,b)=>b.as-a.as||(b.hasJa-a.hasJa)||b.g-a.g;
-const plate=(t,sm)=>`<span class="tp" style="background:${(TEAMS[t]||['','#444'])[1]};box-shadow:inset 0 -4px 0 ${(TEAMS[t]||['','','#777'])[2]}">${t||'旧'}</span>`;
+const plate=(t,sm)=>`<span class="tp" style="background:${(TEAMS[t]||['','#444'])[1]};color:${onC((TEAMS[t]||['','#444'])[1])};box-shadow:inset 0 -4px 0 ${(TEAMS[t]||['','','#777'])[2]}">${t||'旧'}</span>`;
 /* ---- ルーレットの題目 ---- */
 const PREG=[
 ['得点',[['ppg',100,'平均得点100'],['ppg',120,'平均得点120'],['ppg',75,'平均得点75'],['hi',125,'自己最高の平均得点125'],['hi',150,'自己最高の平均得点150'],['hi',130,'ブラックジャック130',1],['kpt',50,'通算5万得点'],['kpt',100,'通算10万得点'],['kpt',140,'通算14万得点'],['pra',150,'得点＋リバウンド＋アシスト150'],['gap',40,'最高と通算の平均得点の差40']]],
@@ -880,9 +882,9 @@ function solo(x,day){
   if(day){const R=mulberry([...dkey()].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)),l=teams.slice();teams=[];while(teams.length<5)teams.push(l.splice(Math.floor(R()*l.length),1)[0])}else teams=shuffle(teams).slice(0,6);
   openM('solo',x.name,{x,t,teams,r:0,ps:[],re:day?0:1,day,again:()=>solo(x)});M.on=soloOn;soloSpin()}
 const soloTot=()=>{const s=M.ps.reduce((a,q)=>a+q.v,0);return M.t.dec?r1(s):s};
-const soloSlots=()=>`<div class="s5">${PI.map(i=>{const q=M.ps.find(q=>q.pos===i);return `<div class="${q?'on':''}" ${q?`style="background:${TEAMS[q.tm][1]}"`:''}><b>${PN[i]}</b><span>${q?esc(q.p.ja.split('・').pop()):''}</span><i>${q?esc(M.t.fmt(q.v)):''}</i></div>`}).join('')}</div>`;
+const soloSlots=()=>`<div class="s5">${PI.map(i=>{const q=M.ps.find(q=>q.pos===i);return `<div class="${q?'on':''}" ${q?`style="background:${TEAMS[q.tm][1]};color:${onC(TEAMS[q.tm][1])}"`:''}><b>${PN[i]}</b><span>${q?esc(q.p.ja.split('・').pop()):''}</span><i>${q?esc(M.t.fmt(q.v)):''}</i></div>`}).join('')}</div>`;
 const soloHead=()=>{const d=M.x.target-soloTot();return `<div class="big2"><span>${esc(M.t.fmt(soloTot()))}</span><small>目標 ${esc(M.t.fmt(M.x.target))}${M.ps.length?`　${d<0?'超過':'あと'} ${M.t.dec?Math.abs(r1(d)).toFixed(1):comma(Math.abs(d))}`:''}</small></div>`};
-function rouletteTo(el,team,cb){const ks=Object.keys(TEAMS);let n=0;const m=M,fast=matchMedia('(prefers-reduced-motion: reduce)').matches,set=t=>{const T=TEAMS[t];el.style.background=T[1];el.style.boxShadow=`inset 0 -10px 0 ${T[2]}`;el.innerHTML=`<b>${t}</b><span>${T[0]}</span>`};
+function rouletteTo(el,team,cb){const ks=Object.keys(TEAMS);let n=0;const m=M,fast=matchMedia('(prefers-reduced-motion: reduce)').matches,set=t=>{const T=TEAMS[t];el.style.background=T[1];el.style.color=onC(T[1]);el.style.boxShadow=`inset 0 -10px 0 ${T[2]}`;el.innerHTML=`<b>${t}</b><span>${T[0]}</span>`};
   const f=()=>{if(M!==m||!el.isConnected)return;if(fast||n>13){set(team);el.classList.add('hit');setTimeout(()=>{if(M===m)cb()},fast?0:280);return}set(rnd(ks));n++;setTimeout(f,45+n*n*1.1)};f()}
 function soloSpin(){
   const used=M.ps.reduce((a,q)=>a|1<<q.pos,0);M.used=used;M.p=null;
@@ -1165,7 +1167,7 @@ let G=null;
 /* ---------- shared game ---------- */
 function show(id){for(const s of ['setup','quiz','who','duel','shin','mini','game','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
 const cur=()=>G.seq[G.k];
-function paintBand(big,name,note,c1,c2,rd){const b=$('band');b.style.setProperty('--team',c1);b.style.setProperty('--team2',c2);
+function paintBand(big,name,note,c1,c2,rd){const b=$('band');b.style.setProperty('--team',c1);b.style.color=onC(c1);b.style.setProperty('--team2',c2);
   $('bAbbr').textContent=big;$('bName').textContent=name;$('bNote').textContent=note||'';$('bRd').textContent=rd||''}
 function mulberry(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
 /* くじ引きの結果を全部ここで決める。オンラインではこれを相手にも送り、2台で同じ試合にする */
@@ -1267,7 +1269,7 @@ $('copyBtn').addEventListener('click',()=>{navigator.clipboard.writeText(G.share
 $('startBtn').addEventListener('click',startGame);
 function slotHtml(x,valTxt){
   const tag=x.tag,col=TEAMS[tag]?TEAMS[tag][1]:'#555';
-  return `<div class="slot${x.fresh?' pop':''}"><div class="ps">${PN[x.pos]}</div><div class="tb" style="background:${col}">${esc(tag)}</div><div class="pn">${esc(x.p?x.p.ja:'該当なし')}${x.p&&x.p.hasJa?`<small>${esc(x.p.en)}</small>`:''}${x.protest?'<span class="flag">異議ありで有効</span>':''}${x.rand?'<span class="flag">おまかせ</span>':''}</div><div class="v">${valTxt}</div></div>`}
+  return `<div class="slot${x.fresh?' pop':''}"><div class="ps">${PN[x.pos]}</div><div class="tb" style="background:${col};color:${onC(col)}">${esc(tag)}</div><div class="pn">${esc(x.p?x.p.ja:'該当なし')}${x.p&&x.p.hasJa?`<small>${esc(x.p.en)}</small>`:''}${x.protest?'<span class="flag">異議ありで有効</span>':''}${x.rand?'<span class="flag">おまかせ</span>':''}</div><div class="v">${valTxt}</div></div>`}
 function renderLineups(valFn,rounds){
   for(const i of [0,1]){let h='';
     for(let r=0;r<5;r++){const x=atPos(i,r);
@@ -1370,7 +1372,7 @@ function golfFinish(){
   $('rBoxes').innerHTML=[0,1].map(i=>`<div class="box${w===i?' w':''}"><div class="hint">${esc(G.names[i])}</div><div class="big" style="color:${i?'var(--p2)':'var(--p1)'}">${esc(t.fmt(gTotal(i)))}</div><div>${bust[i]?'<b style="color:var(--warn)">バースト</b>':`誤差 ${dtx(i)}`}</div><div class="hint">ファウル ${G.fouls[i]}回</div></div>`).join('');
   const cell=x=>`<b>${PN[x.pos]}</b> ${x.p?lk(x.p):'該当なし'}<br><b class="num" style="font-size:18px">${esc(t.fmt(x.v))}</b>${x.p&&t.sub?`<br><span class="hint">${esc(t.sub(x.p))}</span>`:''}`;
   let h=`<table class="bx"><thead><tr><th>球団</th><th>${esc(G.names[0])}</th><th>${esc(G.names[1])}</th></tr></thead><tbody>`;
-  for(let r=0;r<5;r++)h+=`<tr><td style="background:${TEAMS[G.teams[r]][1]};color:#fff;font-family:Anton,sans-serif">${G.teams[r]}</td><td>${cell(G.picks[0][r])}</td><td>${cell(G.picks[1][r])}</td></tr>`;
+  for(let r=0;r<5;r++)h+=`<tr><td style="background:${TEAMS[G.teams[r]][1]};color:${onC(TEAMS[G.teams[r]][1])};font-family:Anton,sans-serif">${G.teams[r]}</td><td>${cell(G.picks[0][r])}</td><td>${cell(G.picks[1][r])}</td></tr>`;
   $('rTblH').textContent='スコアカード';$('rTable').innerHTML=h+'</tbody></table>';
   const g=godLineup();$('rExH').textContent='いちばん近づけた5人';
   $('rEx').innerHTML=g?`<p style="margin:0 0 8px">合計 <b>${esc(t.fmt(g.tot))}</b>、誤差 ${t.dec?r1(g.df).toFixed(1):g.df}</p><table><tbody>${g.ps.map((p,i)=>`<tr><td><b>${G.teams[i]}</b></td><td><b>${PN[g.pos[i]]}</b> ${lk(p)}</td><td class="r">${esc(t.fmt(t.val(p,G.teams[i])))}</td></tr>`).join('')}</tbody></table>`:'<p>なし</p>';
