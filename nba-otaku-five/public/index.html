@@ -258,7 +258,6 @@ p:empty,small:empty{display:none!important}
   </div>
 
   <div id="dexTab" class="hide"><button class="btn main wide" data-pack style="margin-bottom:12px"></button>
-    <div class="card dl" id="pkPt"><details><summary>カードのもらい方</summary><p>ルーレット　誤差わずかで1枚、ぴったりで2枚<br>アキネーター　正解で1枚、10問以内で2枚<br>選手当て　正解で1枚、3回以内で2枚<br>何のランキング？　10問中8問で1枚、全問で2枚<br>チームメイトリレー　成功で1枚、一発成功で3枚<br>選手比較　10連勝ごとに1枚<br>ブラインドランキング　5人とも正しければ1枚<br>TOP10　8人で1枚、10人で2枚<br>5秒以内スタメン　5人で1枚、名前入力なら2枚<br>対戦　プロ以上のCPUかフレンドに勝って1枚<br>ドボンゲーム　セミプロ以上のCPUに勝って1枚<br>学習　今日の10問で8問正解すると1枚<br>1つのゲームで1日3枚、全部で1日10枚まで</p></details></div>
     <div class="card">
     <input type="text" id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="選手名" aria-label="調べる選手名"><ul class="sug" id="dsug"></ul>
 <span id="dexAll" class="hide"></span></div>
@@ -639,15 +638,13 @@ const has=c=>c.id in CARD,own=()=>Object.keys(CARD).map(k=>CB.get(k)),DEX={get s
 const tierOf=c=>Math.min(10,c.bt+(CARD[c.id]||1)-1),ovr=(c,t)=>Math.round(GR[t][0]+(GR[t][1]-GR[t][0])*c.bf);
 const collect=()=>{};                                  // カードはゲームのクリアだけで増える
 function grant(c){const o=has(c),a=o?tierOf(c):-1;if(o&&a>=10)return {c,max:1,own:o,from:10,t:10};CARD[c.id]=(CARD[c.id]||0)+1;store('otaku5cards',CARD);return {c,own:o,from:a,t:tierOf(c)}}
-const PHK=p=>'otaku5ph:'+p.key,photo=p=>{try{return localStorage.getItem(PHK(p))}catch(e){return null}};
-function setPhoto(p,file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=300,h=420,k=Math.max(w/im.width,h/im.height),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,(w-im.width*k)/2,Math.min(0,(h-im.height*k)*.2),im.width*k,im.height*k);try{localStorage.setItem(PHK(p),c.toDataURL('image/jpeg',.78));cb(true)}catch(e){cb(false)}};im.onerror=()=>cb(false);im.src=r.result};r.readAsDataURL(file)}
 /* ---- カードの絵柄 ---- */
 const EN2=p=>{const w=p.en.normalize('NFKD').replace(/[^A-Za-z0-9 .'-]/g,'').replace(/ (Jr\.|Sr\.|II|III|IV)$/,'').split(' ');return [w.slice(0,-1).join(' ').toUpperCase(),w[w.length-1].toUpperCase()]};
 const hx=h=>{const v=h.length<5?h.slice(1).replace(/./g,'$&$&'):h.slice(1);return [0,2,4].map(i=>parseInt(v.substr(i,2),16))},mixc=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join(''),lumc=h=>{const [r,g,b]=hx(h);return (r*299+g*587+b*114)/1000};
 let CIX=0;
 /* 絵柄は、チームカラーのボール・大きな総合値・名前・成績だけ。枠と数字の金属色が階級 */
 const MET=[['#5b3114','#d99a63','#8a5128','#f4c9a0'],['#5f676e','#e9eef2','#89929a','#ffffff'],['#7a5406','#ffdf70','#b98a12','#fff6cf'],['#02542f','#3fe39a','#068a4e','#d3ffe9'],['#0a2c8c','#5fa4ff','#1550c4','#dcebff'],['#7a0417','#ff5a70','#b80d28','#ffd9de'],['#430f86','#bf7bff','#6d22bd','#f0dcff'],['#4aa4c4','#f2fdff','#8fd6ec','#ffffff'],['#bd2c80','#ffd0ea','#f06cb4','#ffffff'],['#ff86cf','#fff3a6','#7fe9ff','#ffffff'],['#1a0736','#a45cff','#2e0d5c','#f3e4ff']];
-function cardH(q,t,big){const p=q.p,c=TEAMS[q.t]||['','#4a4540','#c9b79c'],[fn,ln]=EN2(p),ph=photo(p),id='c'+(++CIX),m=MET[t],n=ln.length,
+function cardH(q,t,big){const p=q.p,c=TEAMS[q.t]||['','#4a4540','#c9b79c'],[fn,ln]=EN2(p),ph='',id='c'+(++CIX),m=MET[t],n=ln.length,
   dk=mixc(c[1],'#000000',.78),md=lumc(c[1])<34?mixc(c[1],'#ffffff',.13):c[1],hi=mixc(md,'#ffffff',.42),c2=lumc(c[2])<105?mixc(c[2],'#ffffff',.55):c[2],fs=Math.min(23,150/Math.max(n,5)),bx=66,by=50,r=47;
   const st=[[q.ppg,'PTS'],[q.rpg,'REB'],[q.apg,'AST']];
   return `<div class="cd g${t}${big?' big':''}"><div class="ci"><svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
@@ -762,10 +759,10 @@ function openPack(){if(!PK.n)return;PK.n--;store('otaku5draw',PK);const o=grant(
   $('drb').onclick=()=>{$('drc').innerHTML=cardH(c,o.t);$('drc').classList.add('op');$('dri').classList.remove('hide');syncPack()};
   $('pkx').onclick=$('pkc').onclick=()=>$('pk').close();if(!$('pk').open)$('pk').showModal();$('pk').scrollTop=0;syncPack();if(cfg.tab==='dex')syncDex()}
 
-/* 図鑑のカードを大きく見る。写真もここで入れる */
-function openCV(c){const p=c.p,o=CP[p.key],t=tierOf(c),re=()=>{openCV(c);if(cfg.tab==='dex')syncDex()};
-  $('pk').innerHTML=`<div class="dr"><button class="x" id="pkx" aria-label="閉じる">×</button><div class="drc">${has(c)?cardH(c,t):'<div class="no">未所持</div>'}</div><b class="drn">${esc(p.ja)}</b><p class="drs">${c.t?tname(c.t):''}${has(c)?`　${GEM[t]}`:''}</p>${has(c)&&t<10?`<p class="drs">もう1枚で${GEM[t+1]}</p>`:''}${o.length>1?`<div class="vs">${o.map(x=>`<button data-cv="${x.n}" aria-pressed="${x===c}">${plate(x.t)}<small>${has(x)?GEM[tierOf(x)]:'なし'}</small></button>`).join('')}</div>`:''}<div class="acts"><button class="btn" data-card="${p.id}">選手紹介</button>${has(c)?'<label class="btn">写真を入れる<input type="file" accept="image/*" id="phIn" hidden></label>':''}${photo(p)?'<button class="btn" id="phX">写真を外す</button>':''}</div><p class="drs" id="phM"></p></div>`;
-  $('pkx').onclick=()=>$('pk').close();if($('phIn'))$('phIn').onchange=e=>{const f=e.target.files[0];if(f)setPhoto(p,f,ok=>{ok?re():$('phM').textContent='入れられなかった'})};if($('phX'))$('phX').onclick=()=>{try{localStorage.removeItem(PHK(p))}catch(x){}re()};
+/* 図鑑のカードを大きく見る */
+function openCV(c){const p=c.p,o=CP[p.key],t=tierOf(c);
+  $('pk').innerHTML=`<div class="dr"><button class="x" id="pkx" aria-label="閉じる">×</button><div class="drc">${has(c)?cardH(c,t):'<div class="no">未所持</div>'}</div><b class="drn">${esc(p.ja)}</b><p class="drs">${c.t?tname(c.t):''}${has(c)?`　${GEM[t]}`:''}</p>${has(c)&&t<10?`<p class="drs">もう1枚で${GEM[t+1]}</p>`:''}${o.length>1?`<div class="vs">${o.map(x=>`<button data-cv="${x.n}" aria-pressed="${x===c}">${plate(x.t)}<small>${has(x)?GEM[tierOf(x)]:'なし'}</small></button>`).join('')}</div>`:''}<div class="acts"><button class="btn" data-card="${p.id}">選手紹介</button></div></div>`;
+  $('pkx').onclick=()=>$('pk').close();
   if(!$('pk').open)$('pk').showModal();$('pk').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(b)openCV(CS[+b.dataset.cv])});
 const line=p=>{const h=honors(p,true);return p.as?`オールスター${p.as}回${h?`、${h}`:''}`:h||(p.rg?`優勝${p.rg}回`:p.g<=10?`NBAに出たのは${p.g}試合だけ`:p.hi>=15?`最高で平均${p.hi.toFixed(1)}点のシーズンがある`:`${p.cm}cm、${comma(p.g)}試合、平均${p.ppg.toFixed(1)}点`)};
