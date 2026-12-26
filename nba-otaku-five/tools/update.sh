@@ -4,7 +4,7 @@
 set -e
 RAW=tools/raw; mkdir -p "$RAW"
 BASE=https://raw.githubusercontent.com/sumitrodatta/bball-reference-datasets/master/Data
-for f in "Player Totals.csv" "Player Play By Play.csv" "Player Career Info.csv" "All-Star Selections.csv" "Draft Pick History.csv" "Player Award Shares.csv" "Player Shooting.csv" "End of Season Teams.csv"; do
+for f in "Player Totals.csv" "Player Play By Play.csv" "Player Career Info.csv" "All-Star Selections.csv" "Draft Pick History.csv" "Player Award Shares.csv" "Player Shooting.csv" "Team Summaries.csv" "End of Season Teams.csv"; do
   curl -fsSL --retry 3 -o "$RAW/$f" "$BASE/$(echo "$f" | sed 's/ /%20/g')"
 done
 python3 tools/build.py "$RAW" tools/curated.txt tools/kana_extra.txt public/players.json 2> tools/build-log.txt || { cat tools/build-log.txt; exit 1; }

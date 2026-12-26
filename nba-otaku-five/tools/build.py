@@ -115,12 +115,23 @@ def yrs(l):  # [1997,1998,2004] -> 1997-1998+2004
 SEASON = max(y for ss in seasons.values() for y in ss)  # いま進行中（または直近）のシーズン
 players = []
 byname = collections.defaultdict(list)
+import os as _os
+MOVES = {}
+for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'moves.txt'), encoding='utf-8'):
+    if '|' in l and not l.startswith('#'): a, b, c = l.strip().split('|'); MOVES[a] = (b, int(c))
+# シーズンごとの実績点（球団別カードのランク用）
+SPT = collections.Counter()
+for r in rd('All-Star Selections.csv'):
+    if r['lg'] in ('NBA', 'BAA'): SPT[(r['player_id'], int(r['season']))] += 3
+for r in R1: SPT[(r['player_id'], int(r['season']))] += {'nba mvp': 12, 'nba dpoy': 4, 'nba roy': 2, 'nba smoy': 2}.get(r['award'], 0)
+for r in R2:
+    if r['type'] == 'All-NBA': SPT[(r['player_id'], int(r['season']))] += 2
 for pid, ss in seasons.items():
     ci = info.get(pid, {})
     name = ci.get('player') or next(iter(ss.values()))[0]['player']
     G = {k: 0.0 for k in ('g','pts','trb','ast','stl','blk')}; gw = {k: 0.0 for k in ('trb','ast','stl','blk')}
     teams, rings, est = [], 0, False
-    X = collections.Counter(); best = 0.0; last_tm = ''; stint = {}; now = 0
+    X = collections.Counter(); best = 0.0; last_tm = ''; stint = {}; now = 0; sz = 0
     for y in sorted(ss):
         rows = ss[y]
         agg = [r for r in rows if r['team'].endswith('TM') or r['team'] == 'TOT']
@@ -138,9 +149,13 @@ for pid, ss in seasons.items():
         tms = [r['team'] for r in rows if not (r['team'].endswith('TM') or r['team'] == 'TOT')]
         if tms: last_tm = FR.get(tms[-1], '')
         if y == SEASON and g >= 3: now = round((num(use['pts']) or 0) / g, 1)
+        if y == SEASON and g >= 1: sz = [int(g)] + [int(num(use[k]) or 0) for k in ('pts','trb','ast','stl','blk','x3p','ft','fta','tov','mp')]
         for r in rows:
             f = FR.get(r['team'])
-            if f: q = stint.setdefault(f, [[], 0]); q[0].append(y); q[1] += int(num(r['g']) or 0)
+            if f:
+                q = stint.setdefault(f, [[], 0, 0, 0, 0, 0]); q[0].append(y)
+                for i, k in enumerate(('g', 'pts', 'trb', 'ast')): q[i+1] += int(num(r[k]) or 0)
+                if r is rows[-1] or len(rows) == 1: q[5] += SPT[(pid, y)]
         for t in tms:
             f = FR.get(t)
             if f and f not in teams: teams.append(f)
@@ -154,6 +169,11 @@ for pid, ss in seasons.items():
         spg = {'G': 1.2, 'F': 0.9, 'C': 0.7}.get(pos, 0.9); bpg = {'G': 0.15, 'F': 0.5, 'C': 1.5}.get(pos, 0.5)
     last = max(ss); lastrows = [r for r in ss[last] if not (r['team'].endswith('TM') or r['team'] == 'TOT')]
     cur = FR.get(lastrows[-1]['team'], '') if last == SEASON and lastrows else ''
+    mv = MOVES.get(pid)
+    if mv and mv[1] == SEASON and mv[0] == '' and cur: cur = ''          # 解雇されて所属なし
+    elif mv and mv[1] == SEASON and mv[0] and mv[0] != cur and SEASON not in stint.get(mv[0], [[]])[0]:
+        cur = last_tm = mv[0]; stint.setdefault(cur, [[], 0, 0, 0, 0, 0])[0].append(SEASON)
+        if cur not in teams: teams.append(cur)
     ht = ci.get('ht_in_in'); ht = int(float(ht)) if ht not in (None, '', 'NA') else 78
     pk, dy, dt = draft.get(pid, (0, None, ''))
     first = min(ss)
@@ -167,7 +187,7 @@ for pid, ss in seasons.items():
       pts=int(G['pts']), reb=int(G['trb']), ast=int(G['ast']), tpm=int(X['x3p']), td=int(X['trp_dbl']),
       ftp=round(X['ft']/X['fta']*100, 1) if X['fta'] >= 100 else 0, tpp=round(X['x3p']/X['x3pa']*100, 1) if X['x3pa'] >= 100 else 0,
       miss=int(X['fga']-X['fg']), mft=int(X['fta']-X['ft']), pf=int(X['pf']), hi=round(best, 1), ns=len(ss),
-      mvp=A['nba mvp'], fmvp=0, dpoy=A['nba dpoy'], roy=A['nba roy'], smoy=A['nba smoy'], mip=A['nba mip'], an=A['All-NBA'], ad=A['All-Defense'], last=last_tm, dt=dt, dk=dunks[pid], a1=first1[pid], np=now, sn='|'.join(f'{t}:{yrs(l)}:{n}' for t, (l, n) in stint.items()))
+      mvp=A['nba mvp'], fmvp=0, dpoy=A['nba dpoy'], roy=A['nba roy'], smoy=A['nba smoy'], mip=A['nba mip'], an=A['All-NBA'], ad=A['All-Defense'], last=last_tm, dt=dt, dk=dunks[pid], a1=first1[pid], np=now, sz=sz, sn='|'.join(f'{t}:{yrs(l[0])}:' + ':'.join(map(str, l[1:])) for t, l in stint.items()))
     players.append(p); byname[key(name)].append(p)
 
 def star(name): return max(byname[key(name)], key=lambda p: (p['as'], p['g']))
@@ -222,6 +242,6 @@ active = sum(1 for p in players if p['cur'])
 if len(players) < 5100 or active < 350:
     sys.exit(f'データが少なすぎるので中止: 全{len(players)}人 / 現役{active}人')
 players.sort(key=lambda p: (-p['g'], p['id']))
-FIELDS = ['en','ja','ht','ppg','rpg','apg','spg','bpg','est','rg','as','pk','yr','tm','cur','g','from','to','id','ps','pp','wt','bd','col','hof','pts','reb','ast','tpm','td','ftp','tpp','miss','mft','pf','hi','ns','mvp','fmvp','dpoy','roy','smoy','mip','an','ad','last','dt','dk','a1','np','sn']
+FIELDS = ['en','ja','ht','ppg','rpg','apg','spg','bpg','est','rg','as','pk','yr','tm','cur','g','from','to','id','ps','pp','wt','bd','col','hof','pts','reb','ast','tpm','td','ftp','tpp','miss','mft','pf','hi','ns','mvp','fmvp','dpoy','roy','smoy','mip','an','ad','last','dt','dk','a1','np','sn','sz']
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('[\n' + ',\n'.join(json.dumps([p[k] if k != 'tm' else ','.join(p['tm']) for k in FIELDS], ensure_ascii=False) for p in players) + '\n]\n')

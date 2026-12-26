@@ -1,0 +1,18 @@
+# 元データにまだ入っていない今季の移籍。 選手ID|新しい球団|シーズン　（元データに入ったら自動で無視される）
+hachiru01|DEN|2027
+dunnkr01|DEN|2027
+jonesde02|DEN|2027
+gordoaa01|LAC|2027
+nnajize01|LAC|2027
+murphtr02|BKN|2027
+poolejo01|BKN|2027
+portemi01|NOP|2027
+mannte01|NOP|2027
+greenja05|NOP|2027
+murrade01|PHX|2027
+weslebl01|IND|2027
+trentga02|POR|2027
+thomaca02|UTA|2027
+plumlma01||2027
+beekmre01||2027
+mccullke01||2027
