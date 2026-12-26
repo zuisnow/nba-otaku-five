@@ -130,7 +130,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 :root{--ac:#d2452c;--onac:#fff;--nf:Anton,Impact,sans-serif;--soft:color-mix(in srgb,var(--line) 28%,var(--panel))}
 .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ttl h1{font-size:clamp(25px,7.6vw,46px);white-space:nowrap;margin:0}
 .ttl label{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}.ttl select{width:auto;max-width:112px;min-height:44px;padding:4px 8px;text-overflow:ellipsis}
-.nav{display:flex;gap:3px;background:var(--sb);border-radius:14px;padding:4px;margin-bottom:14px}.nav button{flex:1;border:0;background:none;color:#d8cfc4;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;min-height:44px;padding:4px 0;border-radius:10px;cursor:pointer}.nav button[aria-pressed=true]{background:var(--ac);color:var(--onac)}
+.nav{display:flex;gap:3px;background:var(--sb);border-radius:14px;padding:4px;margin-bottom:14px}.nav button{flex:1;border:0;background:none;color:#d8cfc4;font-weight:700;font-size:clamp(12.5px,3.5vw,14px);line-height:1.2;font-family:inherit;min-height:44px;padding:4px 0;border-radius:10px;cursor:pointer}.nav button[aria-pressed=true]{background:var(--ac);color:var(--onac)}
 .btn.main{background:var(--ac);border-color:var(--ac);color:var(--onac)}.btn.wide{width:100%}.btn:disabled{opacity:.5;cursor:default}.gap{margin-top:16px}
 .seg.lv{gap:4px;flex-wrap:nowrap}.seg.lv button{flex:auto;padding:9px 1px;font-size:clamp(11.5px,3.3vw,15px);white-space:nowrap;border-width:1.5px}
 .slot{grid-template-columns:26px 48px minmax(0,1fr) auto}
@@ -151,17 +151,28 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
 .home2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.home2 .btn{min-height:64px}
 .bd{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 #homeTab .btn,.btn{font-weight:700}#homeTab details{border-top:1px solid var(--line)}#homeTab summary{display:flex;justify-content:space-between;list-style:none;padding:11px 0;cursor:pointer;font-weight:700}#homeTab summary::-webkit-details-marker{display:none}#homeTab summary::after{content:"＋"}#homeTab details[open] summary::after{content:"−"}#homeTab details p{margin:0 0 12px}
+.kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kg button{border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;line-height:1.35;text-align:left;padding:10px 12px;min-height:58px;cursor:pointer}.kg small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);line-height:1.45}.kg.one{grid-template-columns:1fr}@media(min-width:640px){.kg.one{grid-template-columns:1fr 1fr}}
+.kg button:focus-visible,.g8 button:focus-visible,.rk button:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.rl{border-radius:14px;color:#fff;text-align:center;padding:14px 10px 22px;margin:10px 0;min-height:112px}.rl b{display:block;font:400 54px/1 var(--nf)}.rl span{font-weight:700}.rl.hit{animation:rlh .28s}@keyframes rlh{50%{transform:scale(1.04)}}@media(prefers-reduced-motion:reduce){.rl.hit{animation:none}}
+.big2{background:var(--sb);color:#fff;border-radius:14px;text-align:center;padding:10px;margin-bottom:8px}.big2 span{display:block;font:400 42px/1.1 var(--nf)}.big2 small{font-size:14px;color:#e8dfd4}
+.s5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.s5 div{border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:10px;text-align:center;min-height:66px;padding:5px 2px;overflow:hidden}.s5 .on{border:0;color:#fff;padding:7px 4px}.s5 b{display:block;font:400 15px/1.2 var(--nf)}.s5 span{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s5 i{font:400 16px/1.2 var(--nf)}
+.kg button,.ans button,.qq{word-break:auto-phrase}#mB summary::after{content:"　＋"}#mB h2{margin-top:16px}#mB .card>h2:first-child{margin-top:0}.tp,.lst li .tp{display:inline-block;color:#fff;font:400 16px/1 var(--nf);padding:6px 8px 9px;border-radius:7px;min-width:44px;text-align:center}
+.rk{display:grid;gap:7px}.rk>*{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:50px;padding:6px 12px;border-radius:12px;background:var(--panel);border:2px solid var(--line);color:var(--ink);font-family:inherit;font-size:16px;text-align:left}.rk button{border-style:dashed;cursor:pointer}.rk button span{color:var(--mute)}.rk b{font:400 24px/1 var(--nf)}.rk i{font:400 16px/1 var(--nf)}.rk .ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}.rk .ng{border-color:var(--warn)}
+.tb{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;margin-bottom:12px}.tb i{display:block;height:100%;width:100%;background:var(--ac)}
+.g8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g8 button{min-height:62px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer;padding:6px}.g8 small{display:block;font:400 17px/1.2 var(--nf)}.g8 .op{opacity:.6}.g8 .ng{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,var(--panel))}
+.chips.pr [aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 #netBar{top:0;margin:0 0 10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="ttl"><h1>NBA OTAKU FIVE</h1><label>推し球団<select id="oshi" aria-label="推し球団"></select></label></div>
-<nav class="nav" id="tabSeg"><button data-v="home">ホーム</button><button data-v="play">対戦</button><button data-v="who">誰だ</button><button data-v="study">勉強</button><button data-v="dex">図鑑</button></nav></header>
+<nav class="nav" id="tabSeg"><button data-v="home">ホーム</button><button data-v="kik">企画</button><button data-v="play">対戦</button><button data-v="who">誰だ</button><button data-v="study">勉強</button><button data-v="dex">図鑑</button></nav></header>
 
 <section id="setup">
   <div id="homeTab">
     <div class="card"><h2>どっち？</h2><p style="margin:0 0 10px">2人の選手を見て、背が高いのはどっち？ 点を取ったのはどっち？ 知らなくても勘で遊べる。</p><button class="btn main wide" id="duGo">始める</button><p class="hint" id="duBest" style="margin:8px 0 0"></p></div>
+    <button class="btn wide" id="toKik" style="margin-bottom:12px;background:var(--panel)">ルーレット、アキネーター、ドボンなど企画を見る</button>
     <div class="card"><h2>カードパック</h2><p style="margin:0 0 10px" id="pkTx"></p><button class="btn main wide" data-pack>開ける</button></div>
     <div class="card" id="oshiCard"></div>
     <div class="card"><h2 id="tdH"></h2><p id="tdL" style="margin:0"></p>
@@ -185,6 +196,7 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
     <circle cx="320" cy="20" r="11" fill="none" stroke="#e25b1f" stroke-width="4"/>
     <g font-family="Anton,sans-serif" font-size="18" text-anchor="middle" id="pos"></g>
   </svg>
+    <div class="card hide" id="psBox"><h2 id="psN"></h2><p class="hint" id="psH" style="margin:0 0 8px"></p><button class="btn sub" id="psX">企画をやめて普通に対戦する</button></div>
     <div class="card" id="typeSegBox"><h2>ゲーム</h2><div class="seg big" id="typeSeg"><button data-v="golf" aria-pressed="true">ゴルフ</button><button data-v="draft" aria-pressed="false">ドラフト</button></div><p class="hint" id="typeHint" style="margin:8px 0 0"></p></div>
 
     <div class="card">
@@ -200,7 +212,7 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
     </div>
 
     <div id="rules">
-      <div class="card">
+      <div id="tierCard" class="card">
         <h2>お題の難しさ</h2>
         <div class="seg lv" id="tierSeg"></div>
         <div id="golfBox" class="gap"><select id="topicSel" aria-label="お題"></select><p class="hint" id="topicHint" style="margin:8px 0 0"></p></div>
@@ -217,6 +229,12 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
     <button class="btn main wide" id="startBtn">ティップオフ</button>
   </div>
 
+  <div id="kikTab" class="hide">
+    <div class="card"><h2>今日のルーレット</h2><p style="margin:0"><b id="kDayT"></b></p><p class="hint" id="kDayS" style="margin:2px 0 10px"></p><button class="btn main wide" id="kDay">挑戦する</button></div>
+    <div class="card"><h2>ルーレットで目標ぴったり</h2><p class="hint" style="margin:0 0 10px">ルーレットで出た球団から1人ずつ選び、5人の合計を目標に合わせる。</p><div class="seg two" id="kSeg" style="margin-bottom:10px"><button data-v="0">1人で挑戦</button><button data-v="1">対戦する</button></div><div class="kg" id="kG"></div></div>
+    <div class="card"><h2>みんなで遊べる企画</h2><div class="kg one" id="kM"></div></div>
+    <div class="card"><h2>しばりドラフト</h2><p class="hint" style="margin:0 0 10px">条件に合う選手だけを交互に指名する対戦。</p><div class="kg" id="kD"></div></div>
+  </div>
   <div id="whoTab" class="hide"><div class="card">
     <p style="margin:0 0 14px">隠れている選手を8回以内に当てる。答えるたびに、球団・身長・入団年などがどれだけ近いか分かる。</p>
     <button class="btn main wide" id="whoDay"></button></div>
@@ -251,6 +269,8 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
   <div class="qtop"><b id="dNo"></b><span style="flex:1"></span><button class="btn sub" id="dQuit">終わる</button></div>
   <div class="card"><div class="qq" id="dQ" style="text-align:center"></div><div class="duel" id="dA"></div><div id="dEx" aria-live="polite"></div><button class="btn main wide hide gap" id="dNext"></button></div>
 </section>
+
+<section id="mini" class="hide"><div class="qtop"><b id="mTi" style="font-size:19px"></b><span style="flex:1"></span><button class="btn sub" id="mQuit">終わる</button></div><div id="mB" aria-live="polite"></div></section>
 
 <section id="shin" class="hide"><div class="qtop"><b id="sNo"></b><span style="flex:1"></span><button class="btn sub" id="sQuit">やめる</button></div><div class="card"><div class="qq" id="sQ"></div><div class="ans" id="sA"></div></div></section>
 
@@ -288,6 +308,7 @@ dialog{border:0;padding:0;width:min(560px,100vw);max-width:100vw;max-height:92dv
 </section>
 
 <footer><details><summary>データについて</summary>
+<p>「企画」の遊び方は、YouTubeのニコラス武さんとSTARTING 5IVEの動画企画を参考にした、非公式のファンメイド。細かいルールはこのアプリ独自。</p>
 <p id="dbInfo"></p>
 <p>成績はBasketball-Referenceを元にした公開データ（sumitrodatta/bball-reference-datasets）から作成。レギュラーシーズンのみで、今季の途中経過を含む。ABAの成績と表彰は含まない。1973-74より前のスティールとブロックは推定値。3Pは1979-80に導入された。</p>
 <p>球団は移転前の時代も含む（OKCならソニックス、MEMならバンクーバーも可）。優勝回数は、そのシーズン最後の所属球団が優勝した回数。</p>
@@ -345,9 +366,9 @@ const norm=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normali
 const KANJI={"Rui Hachimura":"ハチムラルイ","Yuta Watanabe":"ワタナベユウタ","Yuki Kawamura":"カワムラユウキ","Yuta Tabuse":"タブセユウタ"};
 const LET={A:'エー',B:'ビー',C:'シー',D:'ディー',E:'イー',F:'エフ',G:'ジー',H:'エイチ',I:'アイ',J:'ジェイ',K:'ケー',L:'エル',M:'エム',N:'エヌ',O:'オー',P:'ピー',Q:'キュー',R:'アール',S:'エス',T:'ティー',U:'ユー',V:'ブイ',W:'ダブリュー',X:'エックス',Y:'ワイ',Z:'ゼット'};
 function boot(rows,ver,STUDY){
-const COL='en,ja,inch,ppg,rpg,apg,spg,bpg,est,rg,as,pk,yr,tm,cur,g,fr,to,key,ps,pp,wt,bd,col,hof,pts,reb,ast,tpm,td,ftp,tpp,miss,mft,pf,hi,ns,mvp,fmvp,dpoy,roy,smoy,mip,an,ad,last,dt'.split(',');
+const COL='en,ja,inch,ppg,rpg,apg,spg,bpg,est,rg,as,pk,yr,tm,cur,g,fr,to,key,ps,pp,wt,bd,col,hof,pts,reb,ast,tpm,td,ftp,tpp,miss,mft,pf,hi,ns,mvp,fmvp,dpoy,roy,smoy,mip,an,ad,last,dt,dk,a1,np,sn'.split(',');
 const P=rows.map((a,i)=>{const p={id:i};COL.forEach((k,j)=>p[k]=a[j]);const {en,ja,ppg,rpg,apg,spg,bpg,g}=p;
-  p.hasJa=!!ja;p.ja=ja||en;p.est=!!p.est;p.tm=p.tm?p.tm.split(','):[];p.cm=Math.round(p.inch*2.54);p.kg=Math.round(p.wt*.4536);if(!p.last)p.last=p.tm[p.tm.length-1]||'';
+  p.st={};(p.sn||'').split('|').forEach(x=>{if(!x)return;const [t,y,n]=x.split(':'),l=[];y.split('+').forEach(k=>{const [a,b]=k.split('-').map(Number);for(let i=a;i<=(b||a);i++)l.push(i)});p.st[t]={y:l,g:+n}});p.dk=p.dk||0;p.a1=p.a1||0;p.np=p.np||0;p.hasJa=!!ja;p.ja=ja||en;p.est=!!p.est;p.tm=p.tm?p.tm.split(','):[];p.cm=Math.round(p.inch*2.54);p.kg=Math.round(p.wt*.4536);if(!p.last)p.last=p.tm[p.tm.length-1]||'';
   p.kana=ja?(KANJI[en]||ja.replace(/（.*?）/g,'').replace(/Jr\.?/g,'ジュニア').replace(/III/g,'ザサード').replace(/II/g,'ザセカンド').replace(/[A-Z]/g,c=>LET[c])).replace(/[^ァ-ヶー]/g,''):'';
   p.pow=r1(ppg+rpg+apg+spg+bpg);p.adj=r1((p.pow*g+14*40)/(g+40));return p});
 const BYKEY=new Map(P.map(p=>[p.key,p]));
@@ -374,6 +395,8 @@ const dow=p=>new Date(p.bd+'T00:00:00Z').getUTCDay();
 const ZOD=[['山羊座',119],['水瓶座',218],['魚座',320],['牡羊座',419],['牡牛座',520],['双子座',621],['蟹座',722],['獅子座',822],['乙女座',922],['天秤座',1023],['蠍座',1122],['射手座',1221],['山羊座',1231]];
 const zod=p=>{const n=mm(p)*100+dd(p);return ZOD.find(z=>n<=z[1])[0]};
 const SEA={春:[3,4,5],夏:[6,7,8],秋:[9,10,11],冬:[12,1,2]};
+const EUSET=new Set(STUDY.euro||[]);
+const LBMATE=(()=>{const L=P.find(p=>p.en==='LeBron James'),s=new Set();P.forEach(p=>{if(p!==L)for(const t in L.st)if(p.st[t]&&p.st[t].y.some(y=>L.st[t].y.includes(y)))s.add(p.key)});return s})();
 /* ---------- ゴルフのお題 ---------- */
 const TOPICS=[
  {k:'cm',lv:1,name:'身長',val:p=>p.cm,step:5,unit:'cm',sub:p=>`${Math.floor(p.inch/12)}フィート${p.inch%12}`,hint:'NBAの登録身長。5人で1000cmくらい。'},
@@ -399,6 +422,13 @@ const TOPICS=[
  {k:'pfg',lv:4,name:'1試合のファウル数',val:p=>r1(p.pf/p.g),dec:1,step:.5,unit:'回',hint:'6回で退場。'},
  {k:'mxd',lv:5,name:'誕生日の「月×日」',val:p=>mm(p)*dd(p),step:5,unit:'',sub:p=>`${mm(p)}×${dd(p)}`,ok:HASB,hint:'12月31日なら372。'},
  {k:'gap',lv:5,name:'最高シーズンと通算の平均得点の差',val:p=>r1(Math.max(0,p.hi-p.ppg)),dec:1,step:1,unit:'点',sub:p=>`最高${p.hi.toFixed(1)} 通算${p.ppg.toFixed(1)}`,hint:'一瞬だけ輝いた選手ほど大きい。'},
+ {k:'nowp',lv:1,name:'今年の平均得点',val:p=>p.np,dec:1,step:5,unit:'点',ok:p=>p.np>0,hint:'今シーズン3試合以上出た現役選手だけ。数字は毎日変わる。'},
+ {k:'nowas',lv:2,name:'現役選手のオールスター',val:p=>p.as,step:1,unit:'回',rng:[5,40],ok:p=>!!p.cur,hint:'現役選手だけ。'},
+ {k:'mvp',lv:2,name:'MVPの回数',val:p=>p.mvp,step:1,unit:'回',rng:[1,12],hint:'最多はカリームの6回。'},
+ {k:'dk',lv:2,name:'ダンクの数',val:p=>p.dk,step:100,unit:'本',ok:p=>p.fr>=1997,rng:[500,7000],hint:'1996-97以降にデビューした選手だけ。'},
+ {k:'nowk',lv:3,name:'現役選手の通算得点（千点）',val:p=>k1(p.pts),dec:1,step:5,unit:'千点',sub:p=>comma(p.pts)+'点',ok:p=>!!p.cur,hint:'現役選手だけ。'},
+ {k:'a1',lv:3,name:'オールNBA 1stチーム',val:p=>p.a1,step:1,unit:'回',rng:[3,30],hint:'レブロンは13回。'},
+ {k:'tg',lv:3,name:'そのチームでの試合数',val:(p,t)=>typeof t==='string'?(p.st[t]?p.st[t].g:0):p.tm.length&&p.st[p.tm[0]]?p.st[p.tm[0]].g:0,step:100,unit:'試合',hint:'抽選された球団での出場だけを数える。'},
  {k:'tms',lv:2,name:'在籍した球団の数',val:p=>p.tm.length,step:1,unit:'球団',sub:p=>p.tm.join(' '),hint:'移転前後は同じ球団。最多クラスは10球団を超える。'},
  {k:'pk',lv:2,name:'ドラフト順位',val:p=>p.pk>0?p.pk:61,step:5,unit:'',sub:p=>p.pk>0?`${p.pk}位`:p.pk?'順位不明（61）':'ドラフト外（61）',hint:'ドラフト外は61として数える。'},
  {k:'ns',lv:2,name:'プレーしたシーズン数',val:p=>p.ns,step:1,unit:'季',sub:p=>`${p.fr-1}〜${p.to}`,hint:'最長はレブロンの24シーズン（更新中）。'},
@@ -430,7 +460,7 @@ const TOPICS=[
  {k:'bmi',lv:5,name:'BMI',val:bmi,dec:1,step:1,unit:'',ok:p=>p.wt>0,sub:p=>`${p.cm}cm ${p.kg}kg`,hint:'登録の身長と体重から計算。'},
  {k:'ini',lv:5,name:'名のイニシャル',val:p=>ini(p).charCodeAt(0)-64,step:1,unit:'',sub:p=>`${ini(p)}＝${ini(p).charCodeAt(0)-64}番目`,hint:'A＝1、Z＝26。レブロンはLで12。'},
  {k:'pow',lv:5,name:'主要5部門の合計',val:p=>p.pow,dec:1,step:5,unit:'',hint:'得点・リバウンド・アシスト・スティール・ブロックの通算平均を全部足す。'}];
-TOPICS.forEach(t=>{const vs=(t.ok?REF.filter(t.ok):REF).map(t.val);t.mu=vs.reduce((a,b)=>a+b,0)/vs.length;t.sd=Math.sqrt(vs.reduce((a,b)=>a+(b-t.mu)**2,0)/vs.length);
+TOPICS.forEach(t=>{const vs=(t.ok?REF.filter(t.ok):REF).map(p=>t.val(p));t.mu=vs.reduce((a,b)=>a+b,0)/vs.length;t.sd=Math.sqrt(vs.reduce((a,b)=>a+(b-t.mu)**2,0)/vs.length);
   t.fmt=v=>(t.dec?r1(v).toFixed(1):comma(Math.round(v)).replace(t.k==='yr'?/,/g:/$^/,''))+t.unit});
 const mkTarget=t=>{let v=t.rng?t.rng[0]+Math.random()*(t.rng[1]-t.rng[0]):5*t.mu+(Math.random()*2-1)*1.3*t.sd*Math.sqrt(5);return Math.max(t.step,Math.round(v/t.step)*t.step)};
 
@@ -462,6 +492,14 @@ const POOLS=[
  {k:'noc',lv:4,name:'アメリカの大学を出ていない',short:'NO COLLEGE',col:'#16335a',f:p=>!p.col&&p.yr>=1995,hint:'1995年以降。高校から直接入った選手と、海外から来た選手。'},
  {k:'vet',lv:4,name:'18シーズン以上プレー',short:'IRON MEN',col:'#444',f:p=>p.ns>=18,hint:'20年近く続けた鉄人たち。'},
  {k:'once',lv:5,name:'1シーズンだけで消えた',short:'ONE YEAR',col:'#222',f:p=>p.ns===1&&!p.cur&&p.to<=2025,hint:'NBAにいたのは1年だけ。'},
+ {k:'color',lv:1,name:'名前に色がつく',short:'COLORS',col:'#7a2a10',f:p=>p.kana&&p.ja.replace(/Jr\.|I+$/g,'').split('・').some(w=>/^(グリーン|ブラウン|ホワイト|ブラック|グレイ|レッド|ブルー|シルバー|ゴールド|ゴールデン)$/.test(w)),hint:'グリーン、ブラウン、ホワイト、グレイ、ブラック…'},
+ {k:'euro',lv:1,name:'ヨーロッパ出身',short:'EUROPE',col:'#16335a',f:p=>EUSET.has(p.en),hint:'ヨキッチ、ドンチッチ、ヤニスほか。主な選手だけ登録している。'},
+ {k:'dunk',lv:1,name:'現役のダンカー',short:'DUNKERS',col:'#7a1730',f:p=>!!p.cur&&p.dk>=150,hint:'通算150本以上ダンクを決めている現役選手。'},
+ {k:'duke',lv:2,name:'デューク大学出身',short:'DUKE',col:'#00267a',f:p=>p.col==='Duke',hint:'カイリー、テイタム、グラント・ヒルなど。'},
+ {k:'ucla',lv:2,name:'UCLA出身',short:'UCLA',col:'#2774ae',f:p=>p.col==='UCLA',hint:'カリーム、レジー・ミラー、ウェストブルックなど。'},
+ {k:'lbjt',lv:2,name:'レブロンのチームメイト',short:'WITH LEBRON',col:'#5a3b10',f:p=>LBMATE.has(p.key),hint:'同じシーズンに同じ球団にいた選手。'},
+ {k:'avg',lv:3,name:'平均的な選手',short:'AVERAGE',col:'#444',f:p=>p.g>=300&&!p.as&&p.ppg>=7&&p.ppg<=10&&p.hi<15,hint:'平均7〜10点、オールスターなし、300試合以上。'},
+ {k:'bosw',lv:4,name:'「え、セルティックスにいたの？」',short:'WAIT, BOSTON?',col:'#007A33',f:p=>!!p.st.BOS&&p.st.BOS.g<=82&&p.g>=400&&p.st.BOS.g<p.g*.2,hint:'セルティックスでの出場が82試合以下。シャックもその1人。'},
  {k:'div-rand',lv:2,name:'現役・ディヴィジョン（抽選）',hint:'6つのうち1つを抽選。',args:()=>Object.keys(DIVS),f:(p,a)=>DIVS[a][1].includes(p.cur),nm:a=>`現役・${DIVS[a][0]}`,sh:a=>a,cl:a=>['',DIVS[a][2],'#fff'],nt:a=>DIVS[a][1].join('・')},
  ...Object.entries(DIVS).map(([k,d])=>({k:'div-'+k,lv:2,name:`現役・${d[0]}`,short:k,col:d[2],f:p=>d[1].includes(p.cur),hint:d[1].join('・')})),
  {k:'champ',lv:2,name:'優勝経験者',short:'RINGS',col:'#7a5b00',f:p=>p.rg>0,hint:'選手として1回以上優勝。'},
@@ -638,7 +676,7 @@ $('dA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||D
   $('dEx').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?'正解':`不正解。${D.n}連勝で終了`}${got}</div><p style="margin:10px 0 0">${esc(w.ja)}：${STUDY.notes[w.en]?esc(STUDY.notes[w.en]):line(w)}</p><p style="margin:8px 0 0">経歴：${D.c.p.map(lk).join('、')}</p>`;
   $('dNo').textContent=`${D.n}連勝${ok?'中':''}`;D.lost=!ok;$('dNext').textContent=ok?'次へ':'もう一度';$('dNext').classList.remove('hide');$('dNext').focus({preventScroll:true})});
 const duelGo=()=>{D={n:0,seen:[]};show('duel');duelQ()};
-$('duGo').onclick=duelGo;$('dNext').onclick=()=>D.lost?duelGo():duelQ();$('dQuit').onclick=()=>{D=null;backTo('home')};
+$('toKik').onclick=()=>{cfg.tab='kik';readSetup();syncSetup();window.scrollTo(0,0)};$('duGo').onclick=duelGo;$('dNext').onclick=()=>D.lost?duelGo():duelQ();$('dQuit').onclick=()=>{D=null;backTo('home')};
 
 /* ================= 推し選手・診断・誕生日 ================= */
 function setOshi(p){cfg.op=p.key;if(!cfg.oshi&&p.last)cfg.oshi=p.last;collect(p);readSetup();paintOshi();syncHome()}
@@ -661,9 +699,195 @@ const bdList=(m,d)=>{const l=P.filter(p=>HASB(p)&&mm(p)===+m&&dd(p)===+d).sort((
 $('bGo').onclick=()=>{cfg.bday=[$('bm').value,$('bdd').value];readSetup();syncHome()};
 /* 戦術の図 */
 const figSvg=f=>`<svg class="fig2" viewBox="0 0 200 130" role="img" aria-label="動きの図"><defs><marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1c120a"/></marker></defs><rect width="200" height="130" fill="#e6bf8c"/><g fill="none" stroke="#fff" stroke-width="1.6"><path d="M78 0V46H122V0"/><path d="M78 46A22 22 0 0 0 122 46"/><path d="M22 0V24A84 84 0 0 0 178 24V0"/></g><circle cx="100" cy="9" r="4" fill="none" stroke="#e25b1f" stroke-width="2"/>${(f.m||[]).map(m=>`<path d="M${m[0]} ${m[1]}L${m[2]} ${m[3]}" stroke="#1c120a" stroke-width="2" fill="none" ${m[4]==='p'?'stroke-dasharray="4 3"':''} marker-end="url(#ar)"/>`).join('')}${(f.d||[]).map(d=>`<path d="M${d[0]-4} ${d[1]-4}l8 8m0-8l-8 8" stroke="#2a63c9" stroke-width="2.6"/>`).join('')}${(f.o||[]).map(o=>`<circle cx="${o[0]}" cy="${o[1]}" r="7.5" fill="#d2452c"/><text x="${o[0]}" y="${o[1]+3.4}" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">${o[2]}</text>`).join('')}</svg><p class="hint" style="margin:0 0 10px;text-align:center">赤＝攻め、青の×＝守り、実線＝動き、点線＝パス</p>`;
+/* ================= 企画 ================= */
+const YL=y=>`${y-1}-${String(y).slice(2)}`;
+const TY={};P.forEach(p=>{for(const t in p.st)for(const y of p.st[t].y)(TY[t+y]=TY[t+y]||[]).push(p)});
+const mate=(a,b)=>{for(const t in a.st)if(b.st[t])for(const y of a.st[t].y)if(b.st[t].y.includes(y))return [t,y];return null};
+const matesOf=p=>{const s=new Set();for(const t in p.st)for(const y of p.st[t].y)TY[t+y].forEach(x=>s.add(x));s.delete(p);return [...s]};
+const famous=(a,b)=>b.as-a.as||(b.hasJa-a.hasJa)||b.g-a.g;
+const plate=(t,sm)=>`<span class="tp" style="background:${(TEAMS[t]||['','#444'])[1]};box-shadow:inset 0 -4px 0 ${(TEAMS[t]||['','','#777'])[2]}">${t||'旧'}</span>`;
+/* 目標は動画と同じ数字。t=お題 v=目標 */
+const PRE=[
+ ['cm',1000,'身長ぴったり10メートル'],['ppg',100,'平均得点ちょうど100'],['ppg',120,'平均得点ちょうど120'],['nowp',50,'今年の平均得点ちょうど50'],['nowp',100,'今年の平均得点ちょうど100'],
+ ['hi',125,'単年平均得点ちょうど125'],['hi',130,'NBAブラックジャック',1,'自己最高シーズンの平均得点を足す。130を超えたら負け。'],['rg',15,'優勝回数ちょうど15'],['mvp',5,'MVPちょうど5回'],['as',60,'オールスター60回'],['nowas',30,'現役だけでオールスター30回'],
+ ['a1',20,'オールNBA 1stチーム20回'],['rpg',40,'平均リバウンド40'],['kpt',100,'通算10万得点'],['kpt',140,'通算14万得点'],['nowk',70,'現役だけで通算7万得点'],['tg',3000,'そのチームでの試合数3000'],['len',70,'名前の文字数70'],['len',50,'名前の文字数50以下',1,'5人の名前を合わせて50文字まで。']
+].map(([k,v,n,bust,h])=>({type:'golf',topic:k,target:v,name:n,bust:!!bust,hint:h}));
+const PRD=[['euro',null,'ヨーロッパ出身だけ'],['dunk',null,'現役のダンカー'],['color',null,'名前に色がつく選手'],['duke',null,'デューク大学出身'],['ucla',null,'UCLA出身'],['class','2020','2020年ドラフト組'],['class','2021','2021年ドラフト組'],['lbjt',null,'レブロンのチームメイト'],['bosw',null,'「え、セルティックスにいたの？」'],['avg',null,'平均的な選手'],['team','MIN','ウルブズ'],['team','DAL','マブス'],['shiri',null,'しりとり']].map(([k,a,n])=>({type:'draft',pool:k,arg:a,name:n}));
+let PS=null,M=null;                                   // PS=対戦で使う企画、M=いま遊んでいる企画
+const KR=load('otaku5kikaku',{});                     // 記録
+const KIK=[['aki','アキネーター','思い浮かべた選手を、アプリが質問で当てる。'],['ask','質問して当てろ','アプリが選んだ選手を、あなたが質問で当てる。'],['blind','次に誰が来るか分からないランキング','1人ずつ出てくる選手を、先を知らないまま1〜5位に置く。'],
+ ['five','5秒以内スタメン','ルーレットの球団とブルズ、両方にいた選手を5秒で選ぶ。'],['chain','チームメイトつながり','前の選手と一緒にプレーした選手をつないで5人。'],['link','チームメイトでたどり着け','2人の選手を、チームメイトの線でつなぐ。'],['fuse','フュージョンドラフト','2人を合体させた選手で5人組。CPUと勝負。'],
+ ['dobon','ドボンゲーム','交互に選手を選ぶ。1位を選んだらドボン。'],['papa','誰のパパ？','親子でNBA選手だった2人を当てる。'],['ita','え、いたの？','あのスターが意外な球団にいた話。'],['top','TOP10を当てろ','歴代ランキングの10人を全部言えるか。']];
+function openM(k,title,o){M={k,...o};$('mTi').textContent=title;show('mini')}
+const later=(f,ms)=>{const m=M;setTimeout(()=>{if(M===m&&m)f()},ms)};
+const mEnd=(t,sub,again,extra)=>`<div class="win">${t}</div>${sub?`<p>${sub}</p>`:''}${extra||''}<div class="acts"><button class="btn main" data-a="again">${again||'もう一度'}</button><button class="btn" data-a="quit">企画一覧</button>${PK.n?'<button class="btn" data-pack></button>':''}</div>`;
+const mB=h=>{$('mB').innerHTML=h;syncPack()};
+const best=(k,v)=>{const b=KR[k];if(b===undefined||v>b){KR[k]=v;store('otaku5kikaku',KR)}};
+function syncKik(){
+  for(const b of $('kSeg').children)b.setAttribute('aria-pressed',(b.dataset.v==='1')===!!cfg.kvs);
+  const d=dayPre();$('kDayT').textContent=d.name;const r=KR['day'+dkey()];$('kDayS').innerHTML=(r!==undefined?`今日の結果：${r===0?'ぴったり':'誤差 '+r}`:'5球団は全員同じ。1日1回だけ。');$('kDay').disabled=r!==undefined;$('kDay').textContent=r!==undefined?'また明日':'挑戦する';
+  $('kG').innerHTML=PRE.map((x,i)=>`<button data-g="${i}">${esc(x.name)}<small>${KR['g'+i]!==undefined?(KR['g'+i]===0?'達成':'最小誤差 '+-KR['g'+i]):''}</small></button>`).join('');
+  $('kD').innerHTML=PRD.map((x,i)=>`<button data-d="${i}">${esc(x.name)}</button>`).join('');
+  $('kM').innerHTML=KIK.map(x=>`<button data-m="${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></button>`).join('')}
+const dayPre=()=>{const n=Math.floor(new Date(dkey()+'T00:00:00Z')/864e5);const L=PRE.filter(x=>!x.bust);return L[(n*5)%L.length]};
+$('kSeg').onclick=e=>{const b=e.target.closest('button');if(b){cfg.kvs=b.dataset.v==='1';readSetup();syncKik()}};
+$('kDay').onclick=()=>solo(dayPre(),true);
+$('kG').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=PRE[+b.dataset.g];cfg.kvs?vsPre(x):solo(x)};
+$('kD').onclick=e=>{const b=e.target.closest('button');if(b)vsPre(PRD[+b.dataset.d])};
+$('kM').onclick=e=>{const b=e.target.closest('button');if(b)GAME[b.dataset.m]()};
+/* 対戦画面に企画を載せる。相手は対戦タブの設定を使う */
+function vsPre(x){PS=x;cfg.type=x.type;cfg.tab='play';syncSetup();show('setup')}
+$('psX').onclick=()=>{PS=null;syncSetup()};
+$('mQuit').onclick=()=>{M=null;backTo('kik')};
+$('mB').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!M||b.disabled)return;const a=b.dataset.a;if(a==='quit'){M=null;backTo('kik');return}if(a==='again'){M.again();return}M.on&&M.on(a,b.dataset.v,b)});
+
+/* ---------- 1人でルーレット ---------- */
+function solo(x,day){
+  const t=TOPICS.find(q=>q.k===x.topic);let teams=Object.keys(TEAMS);
+  if(day){const R=mulberry([...dkey()].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)),l=teams.slice();teams=[];while(teams.length<5)teams.push(l.splice(Math.floor(R()*l.length),1)[0])}else teams=shuffle(teams).slice(0,6);
+  openM('solo',x.name,{x,t,teams,r:0,ps:[],re:day?0:1,day,again:()=>solo(x)});M.on=soloOn;soloSpin()}
+const soloTot=()=>{const s=M.ps.reduce((a,q)=>a+q.v,0);return M.t.dec?r1(s):s};
+const soloSlots=()=>`<div class="s5">${PI.map(i=>{const q=M.ps.find(q=>q.pos===i);return `<div class="${q?'on':''}" ${q?`style="background:${TEAMS[q.tm][1]}"`:''}><b>${PN[i]}</b><span>${q?esc(q.p.ja.split('・').pop()):''}</span><i>${q?esc(M.t.fmt(q.v)):''}</i></div>`}).join('')}</div>`;
+const soloHead=()=>{const d=M.x.target-soloTot();return `<div class="big2"><span>${esc(M.t.fmt(soloTot()))}</span><small>目標 ${esc(M.t.fmt(M.x.target))}${M.ps.length?`　${d<0?'超過':'あと'} ${M.t.dec?Math.abs(r1(d)).toFixed(1):comma(Math.abs(d))}`:''}</small></div>`};
+function rouletteTo(el,team,cb){const ks=Object.keys(TEAMS);let n=0;const m=M,fast=matchMedia('(prefers-reduced-motion: reduce)').matches,set=t=>{const T=TEAMS[t];el.style.background=T[1];el.style.boxShadow=`inset 0 -10px 0 ${T[2]}`;el.innerHTML=`<b>${t}</b><span>${T[0]}</span>`};
+  const f=()=>{if(M!==m||!el.isConnected)return;if(fast||n>13){set(team);el.classList.add('hit');setTimeout(()=>{if(M===m)cb()},fast?0:280);return}set(rnd(ks));n++;setTimeout(f,45+n*n*1.1)};f()}
+function soloSpin(){
+  const used=M.ps.reduce((a,q)=>a|1<<q.pos,0);M.used=used;M.p=null;
+  mB(`${soloHead()}${soloSlots()}<div class="rl" id="rl"></div><div class="card" id="mP"></div>`);
+  const ok=()=>POOL[M.teams[M.r]].some(p=>(!M.t.ok||M.t.ok(p))&&p.ps&~used&&!M.ps.some(q=>q.p===p));
+  while(!M.day&&!ok()&&M.teams.length<30)M.teams[M.r]=rnd(Object.keys(TEAMS).filter(t=>!M.teams.includes(t)));
+  rouletteTo($('rl'),M.teams[M.r],soloPick)}
+const soloC=()=>POOL[M.teams[M.r]].filter(p=>(!M.t.ok||M.t.ok(p))&&!M.ps.some(q=>q.p===p)&&p.ps&~M.used);
+function soloPick(){
+  const c=soloC().sort(famous),h=q=>c.filter(p=>!q||p.nj.includes(q)||p.ne.includes(q)||p.nk.includes(q)).slice(0,40).map(p=>`<button data-a="p" data-v="${p.id}">${esc(p.ja)} <small>${PI.filter(i=>p.ps&~M.used&1<<i).map(i=>PN[i]).join('/')}</small></button>`).join('')||'<span class="hint">この球団にはいない</span>';
+  if(!c.length){$('mP').innerHTML='<p>この球団には、空いている枠に置ける選手がいない。</p><button class="btn main" data-a="skip">次へ</button>';return}
+  $('mP').innerHTML=`<input type="text" id="mq" autocomplete="off" placeholder="名前で絞り込む" aria-label="名前で絞り込む"><div class="chips" id="mC">${h('')}</div><div class="acts">${M.re&&!M.day?'<button class="btn sub" data-a="re">球団を引き直す（1回だけ）</button>':''}${M.x.bust&&M.x.topic==='hi'&&M.ps.length>1?'<button class="btn" data-a="stop">ここで止める</button>':''}</div>`;
+  $('mq').addEventListener('input',()=>$('mC').innerHTML=h(norm($('mq').value)))}
+function soloOn(a,v){
+  if(a==='re'){M.re=0;M.teams[M.r]=M.teams[5];return soloSpin()}
+  if(a==='skip'){M.miss=1;return soloNext()}if(a==='stop')return soloEnd();
+  if(a==='p'){const p=P[+v],s=PI.filter(i=>p.ps&~M.used&1<<i);if(s.length>1){M.p=p;$('mP').innerHTML=`<b>${esc(p.ja)}</b>をどこに置く？<div class="acts">${s.map(i=>`<button class="btn" data-a="pos" data-v="${i}">${PN[i]}</button>`).join('')}<button class="btn sub" data-a="back">選び直す</button></div>`;return}return soloPut(p,s[0])}
+  if(a==='pos')return soloPut(M.p,+v);if(a==='back')return soloPick()}
+function soloPut(p,pos){const tm=M.teams[M.r];M.ps.push({p,pos,tm,v:M.t.val(p,tm)});collect(p);soloNext()}
+function soloNext(){if(++M.r>4)soloEnd();else soloSpin()}
+function soloEnd(){
+  const x=M.x,t=M.t,tot=soloTot(),d=t.dec?r1(x.target-tot):x.target-tot,ad=Math.abs(d),i=PRE.indexOf(x),full=M.ps.length===5,over=x.bust&&d<0,under=x.topic==='len'&&x.bust,good=under?!over&&full:ad===0;
+  if(full&&!over&&(!under||good)&&!M.day)best('g'+i,-(under?0:ad));if(M.day){KR['day'+dkey()]=ad;for(const k in KR)if(/^day/.test(k)&&k!=='day'+dkey())delete KR[k];store('otaku5kikaku',KR)}earn(good?2:1);
+  const near=ad<=5*t.step*(t.dec?.4:.5);
+  const sv=G;let g=null;if(full&&!under&&M.x.topic!=='tg')try{G={topic:t,target:x.target,teams:M.teams.slice(0,5),bust:!!x.bust};g=godLineup()}catch(e){}G=sv;
+  mB(`${soloHead()}${soloSlots()}<div class="card">${mEnd(over?'オーバー':good?(under?'達成':'ちょうど'):near?`惜しい。誤差 ${t.dec?ad.toFixed(1):comma(ad)}`:`誤差 ${t.dec?ad.toFixed(1):comma(ad)}`,'','もう一度',`<ul class="lst">${M.ps.map(q=>`<li><div>${plate(q.tm)} ${lk(q.p)}</div><span>${esc(t.fmt(q.v))}${t.sub?`<br>${esc(t.sub(q.p,q.tm))}`:''}</span></li>`).join('')}</ul>${g?`<p class="hint">この5球団でいちばん近い組み合わせ（誤差 ${t.dec?r1(g.df).toFixed(1):g.df}）：${g.ps.map(lk).join('、')}</p>`:''}`)}</div>`);
+  if(M.day){const b=$('mB').querySelector('[data-a=again]');b.textContent='結果をコピー';b.dataset.a='cp';const s=`NBA OTAKU FIVE 今日のルーレット\n${x.name}\n${M.ps.map(q=>`${q.tm} ${q.p.ja} ${t.fmt(q.v)}`).join('\n')}\n合計 ${t.fmt(tot)}（${ad?'誤差 '+ad:'ちょうど'}）`;M.on=(a,v,el)=>{if(a==='cp')navigator.clipboard.writeText(s).then(()=>el.textContent='コピーした',()=>el.textContent='コピーできなかった')}}}
+
+const GAME={},NEW=(l,on)=>on?l.filter(p=>p.to>=1998):l;
+/* ---------- アキネーター ---------- */
+const EUS=new Set(STUDY.euro||[]);
+const AQ=[['現役',p=>!!p.cur],['210cm以上',p=>p.cm>=210],['200cm以上',p=>p.cm>=200],['190cm以下',p=>p.cm<=190],['オールスターに選ばれたことがある',p=>p.as>0],['オールスター5回以上',p=>p.as>=5],['優勝したことがある',p=>p.rg>0],['2回以上優勝した',p=>p.rg>1],['シーズンMVPを獲った',p=>p.mvp>0],['ファイナルMVPを獲った',p=>p.fmvp>0],['新人王',p=>p.roy>0],['最優秀守備選手賞を獲った',p=>p.dpoy>0],['シックスマン賞を獲った',p=>p.smoy>0],['殿堂入りしている',p=>!!p.hof],
+ ['全体1位指名',p=>p.pk===1],['ドラフト10位以内',p=>p.pk>0&&p.pk<=10],['ドラフト31位以下かドラフト外',p=>p.pk>30||p.pk<=0],['ガード',p=>p.pp<2],['センター',p=>p.pp===4],['フォワード',p=>p.pp===2||p.pp===3],['ヨーロッパ出身',p=>EUS.has(p.en)],['1990年より前にデビューした',p=>p.fr<=1990],['2000年代にデビューした',p=>p.fr>2000&&p.fr<=2010],['2015年より後にデビューした',p=>p.fr>2015],['1球団だけでプレーした',p=>p.tm.length===1],['5球団以上でプレーした',p=>p.tm.length>=5],
+ ['平均20点以上とったシーズンがある',p=>p.hi>=20],['平均27点以上とったシーズンがある',p=>p.hi>=27],['3Pが得意（通算1000本以上）',p=>p.tpm>=1000],['3Pをほとんど打たない（通算50本未満）',p=>p.tpm<50],['ダンクが多い（通算500本以上）',p=>p.dk>=500],['フリースローが苦手（65%未満）',p=>p.ftp>0&&p.ftp<65],['トリプルダブルを10回以上した',p=>p.td>=10],['アメリカの大学を出ていない',p=>!p.col],['名前にJr.やIIIがつく',p=>/ (Jr\.|II|III|IV)$/.test(p.en)],
+ ...Object.keys(TEAMS).map(t=>[`${tname(t)}でプレーした`,p=>p.tm.includes(t)])];
+const AP=P.filter(p=>p.hasJa&&(p.as||p.g>=350||p.cur));
+GAME.aki=()=>{openM('aki','アキネーター',{w:AP.map(p=>1+p.as*1.5+(p.cur?2:0)+p.ppg/8+(p.g>700?1:0)),log:[],tries:0,no:new Set(),n:0,again:GAME.aki});
+  M.on=(a,v)=>{if(a==='go')return akiQ();if(a==='ans'){const k=+v,q=AQ[M.q];M.log.push([M.q,k]);AP.forEach((p,i)=>M.w[i]*=q[1](p)?[.97,.75,.5,.25,.04][k]:[.04,.25,.5,.75,.97][k]);M.n++;return akiQ()}
+    if(a==='yes'){earn(1);collect(M.g);mB(`<div class="card">${mEnd('当てた',`${M.n}問で ${lk(M.g)} にたどり着いた。`)}</div>`);return}
+    if(a==='no'){M.no.add(M.g.id);M.w[AP.indexOf(M.g)]=0;M.tries++;if(M.tries>=3||M.n>=28)return akiLose();M.lim=M.n+4;return akiQ(true)}};
+  mB('<div class="card"><p style="margin-top:0">NBA選手を1人、頭に浮かべる。質問に正直に答えると、アプリが当てる。</p><p class="hint">分からない質問は「わからない」で大丈夫。日本語名のある'+comma(AP.length)+'人が対象。</p><button class="btn main wide" data-a="go">浮かべた</button></div>')};
+function akiQ(force){
+  const S0=M.w.reduce((a,b)=>a+b,0);let bi=0;M.w.forEach((x,i)=>{if(x>M.w[bi])bi=i});const top=M.w[bi]/S0,lim=M.lim||20;
+  if(!force&&(top>.72||M.n>=lim)){M.g=AP[bi];return mB(`<div class="card" style="text-align:center"><p class="hint">${M.n}問目まで聞いて</p><div class="qq">${lk(M.g)} ？</div><p>${line(M.g)}</p><div class="acts" style="justify-content:center"><button class="btn main" data-a="yes">正解</button><button class="btn" data-a="no">ちがう</button></div></div>`)}
+  const done=new Set(M.log.map(x=>x[0])),sc=AQ.map((q,i)=>{if(done.has(i))return [-1,i];let y=0;AP.forEach((p,j)=>{if(q[1](p))y+=M.w[j]});const r=y/S0;return [Math.min(r,1-r),i]}).sort((a,b)=>b[0]-a[0]);
+  M.q=sc[M.n<3?Math.floor(Math.random()*4):0][1];
+  mB(`<div class="card"><p class="hint" style="margin:0">質問 ${M.n+1}</p><div class="qq">その選手は…「${esc(AQ[M.q][0])}」？</div><div class="ans">${['はい','たぶんそう','わからない','たぶん違う','いいえ'].map((x,i)=>`<button data-a="ans" data-v="${i}">${x}</button>`).join('')}</div></div>`)}
+function akiLose(){mB(`<div class="card"><div class="win">降参</div><p>誰だった？</p><input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul><div id="mR"></div><div class="acts"><button class="btn main" data-a="again">もう一度</button><button class="btn" data-a="quit">企画一覧</button></div></div>`);
+  sugg('mq','msug',p=>{collect(p);const bad=M.log.filter(([q,k])=>k!==2&&(k<2)!==AQ[q][1](p));$('mR').innerHTML=`<div class="msg info">${lk(p)}${!AP.includes(p)?'は対象に入っていなかった。':bad.length?`<br>答えとデータが違った質問：${bad.map(([q])=>`「${esc(AQ[q][0])}」は${AQ[q][1](p)?'はい':'いいえ'}`).join('、')}`:'<br>答えは全部合っていた。アプリの負け。'}</div>`})}
+/* 質問する側 */
+GAME.ask=()=>{const a=rnd(NEW(FAME[Math.min(3,cfg.lvl)],cfg.lvl<3));openM('ask','質問して当てろ',{a,log:[],left:12,again:GAME.ask});
+  M.on=(x,v)=>{if(x==='q'){M.log.push(+v);M.left--;askP()}if(x==='give')askEnd(false)};askP()};
+function askP(){const G1=[0,1,2,3,17,19,18,4,5,6,8,9,10,11,13,14,15,16,20,21,22,23,24,25,26,28,30,31,33],T=AQ.map((q,i)=>i).slice(35),bt=l=>l.filter(i=>!M.log.includes(i)).map(i=>`<button data-a="q" data-v="${i}">${esc(AQ[i][0].replace('でプレーした',''))}</button>`).join('');
+  mB(`<div class="card"><p style="margin:0 0 6px"><b>残り ${M.left}問</b></p>${M.log.length?`<ul class="lst">${M.log.map(i=>`<li>${esc(AQ[i][0])}<span><b>${AQ[i][1](M.a)?'はい':'いいえ'}</b></span></li>`).join('')}</ul>`:'<p class="hint">下から質問を選ぶ。分かったら名前を答える。</p>'}<input type="text" id="mq" class="gap" autocomplete="off" placeholder="分かったら選手名" aria-label="答える選手名"><ul class="sug" id="msug"></ul><div id="mR"></div></div>${M.left>0?`<div class="card"><h2>質問する</h2><div class="chips">${bt(G1)}</div><details><summary>球団を聞く</summary><div class="chips">${bt(T)}</div></details></div>`:''}<button class="btn sub" data-a="give">答えを見る</button>`);
+  sugg('mq','msug',p=>{if(p===M.a)return askEnd(true);M.left=Math.max(0,M.left-1);$('mR').innerHTML=`<div class="msg bad">${esc(p.ja)}ではない。質問が1つ減った。</div>`;if(!M.left)later(()=>askEnd(false),900)})}
+function askEnd(w){if(w){collect(M.a);earn(1)}mB(`<div class="card">${mEnd(w?'正解':'不正解',`答えは ${lk(M.a)}。${line(M.a)}`)}</div>`)}
+
+/* ---------- ブラインドランキング ---------- */
+const BR=[['背が高い順',p=>p.cm,p=>p.cm+'cm'],['通算得点が多い順',p=>p.pts,p=>comma(p.pts)+'点'],['平均得点が高い順',p=>p.ppg,p=>p.ppg.toFixed(1)+'点'],['オールスターが多い順',p=>p.as,p=>p.as+'回'],['優勝が多い順',p=>p.rg,p=>p.rg+'回'],['3Pを多く決めた順',p=>p.tpm,p=>comma(p.tpm)+'本'],['ダンクが多い順（1996年から）',p=>p.dk,p=>comma(p.dk)+'本'],['年上の順',p=>-p.bd.replace(/-/g,''),born],['かわいい順'],['かっこいい順'],['一緒にごはんに行きたい順'],['好きな順']];
+GAME.blind=()=>{openM('blind','ブラインドランキング',{again:GAME.blind});M.on=(a,v)=>{if(a==='th')blindGo(+v);if(a==='put'){M.s[+v]=M.q[M.i];M.i++;collect(M.s[+v]);blindP()}};
+  mB(`<div class="card"><p style="margin-top:0">5人が1人ずつ出てくる。次に誰が来るかは分からない。置いたら動かせない。</p><h2>数字で答え合わせ</h2><div class="chips">${BR.map((b,i)=>b[1]?`<button data-a="th" data-v="${i}">${b[0]}</button>`:'').join('')}</div><h2>正解なし。自分の好みで</h2><div class="chips">${BR.map((b,i)=>b[1]?'':`<button data-a="th" data-v="${i}">${b[0]}</button>`).join('')}</div></div>`)};
+function blindGo(i){const b=BR[i];let q;for(let n=0;n<400;n++){q=shuffle(b[1]?NEW(FAME[2],1):FAME[1].filter(p=>p.cur||p.to>=2008)).slice(0,5);if(!b[1]||new Set(q.map(b[1])).size===5)break}
+  M={...M,b,q,i:0,s:[null,null,null,null,null]};$('mTi').textContent=b[0];blindP()}
+function blindP(){const p=M.q[M.i],done=M.i>4,b=M.b;let rt=null;if(done&&b[1])rt=M.q.slice().sort((x,y)=>b[1](y)-b[1](x));const ok=rt?M.s.filter((x,i)=>x===rt[i]).length:0;
+  if(done){earn(1)}
+  mB(`${done?'':`<div class="card" style="text-align:center"><p class="hint" style="margin:0">${M.i+1}人目</p>${plate(p.last)}<div class="qq" style="margin:6px 0 0">${esc(p.ja)}</div><p class="hint" style="margin:0">${PN[p.pp]}・${p.cur?'現役':p.to+'年まで'}</p></div>`}<div class="rk">${M.s.map((x,i)=>x?`<div class="${rt?(x===rt[i]?'ok':'ng'):'on'}"><b>${i+1}</b><span>${done?lk(x):esc(x.ja)}</span><i>${rt?esc(b[2](x)):''}</i></div>`:`<button data-a="put" data-v="${i}"><b>${i+1}</b><span>ここに置く</span></button>`).join('')}</div>${done?`<div class="card">${mEnd(rt?`${ok} / 5`:'決定',rt?`正しい順番：${rt.map(lk).join(' → ')}`:'スクショして、友だちの順位と見比べてみて。')}</div>`:''}`)}
+
+/* ---------- 5秒以内スタメン ---------- */
+const LBJ=P.find(p=>p.en==='LeBron James'),LM=new Set(matesOf(LBJ));
+GAME.five=()=>{openM('five','5秒以内スタメン',{again:GAME.five});const o=[['CHI','ブルズ'],['LAL','レイカーズ'],['BOS','セルティックス'],...(cfg.oshi&&!['CHI','LAL','BOS'].includes(cfg.oshi)?[[cfg.oshi,'推し球団（'+cfg.oshi+'）']]:[]),['LBJ','レブロンの元チームメイト']];
+  M.w='CHI';M.sec=5;M.ty=0;const pr=()=>mB(`<div class="card"><p style="margin-top:0">ルーレットで出た球団と、下で選んだ相手の両方に当てはまる選手を答える。5回でスタメン完成。</p><h2>相手</h2><div class="chips pr">${o.map(x=>`<button data-a="w" data-v="${x[0]}" aria-pressed="${M.w===x[0]}">${x[1]}</button>`).join('')}</div><h2>制限時間</h2><div class="chips pr">${[[5,'5秒'],[10,'10秒'],[20,'20秒']].map(x=>`<button data-a="s" data-v="${x[0]}" aria-pressed="${M.sec===x[0]}">${x[1]}</button>`).join('')}</div><h2>答え方</h2><div class="chips pr"><button data-a="t" data-v="0" aria-pressed="${!M.ty}">4人から選ぶ</button><button data-a="t" data-v="1" aria-pressed="${!!M.ty}">名前を入力</button></div><button class="btn main wide gap" data-a="go">始める</button></div>`);pr();
+  M.on=(a,v,b)=>{if(a==='w'){M.w=v;pr()}if(a==='s'){M.sec=+v;pr()}if(a==='t'){M.ty=+v;pr()}if(a==='go'){M.r=0;M.ps=[];M.B=M.w==='LBJ'?p=>LM.has(p):p=>p.tm.includes(M.w);M.ts=shuffle(Object.keys(TEAMS).filter(t=>t!==M.w&&POOL[t].filter(p=>M.B(p)&&p.hasJa&&p.g>=100).length>=2)).slice(0,5);fiveQ()}if(a==='p')fiveA(P[+v]);if(a==='nx'){M.r++;M.r>4?fiveEnd():fiveQ()}}};
+function fiveQ(){const t=M.ts[M.r],who=M.w==='LBJ'?'レブロンと一緒にプレーした':tname(M.w)+'にもいた';M.live=false;
+  mB(`<div class="qtop" style="margin:0"><b>${M.r+1} / 5</b></div><div class="rl" id="rl"></div><div class="tb"><i id="tb"></i></div><div class="card" id="mP"><div class="qq">${who}選手は？</div></div>`);
+  rouletteTo($('rl'),t,()=>{const good=POOL[t].filter(p=>M.B(p)&&!M.ps.includes(p));M.live=true;M.end=performance.now()+M.sec*1000;
+    if(M.ty){$('mP').insertAdjacentHTML('beforeend','<input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul>');sugg('mq','msug',fiveA);try{$('mq').focus()}catch(e){}}
+    else{const a=rnd(good.filter(p=>p.hasJa&&p.g>=100).sort((a,b)=>b.as*200+b.g-a.as*200-a.g).slice(0,6)),bad=shuffle(POOL[t].filter(p=>!M.B(p)&&p.hasJa&&p!==LBJ&&p.g>=300).sort(famous).slice(0,40)).slice(0,3);$('mP').insertAdjacentHTML('beforeend',`<div class="ans">${shuffle([a,...bad]).map(p=>`<button data-a="p" data-v="${p.id}">${esc(p.ja)}</button>`).join('')}</div>`)}
+    const m=M,rr=M.r,tick=()=>{if(M!==m||!m.live||m.r!==rr)return;const l=m.end-performance.now();if($('tb'))$('tb').style.width=Math.max(0,l/m.sec/10)+'%';if(l<=0)return fiveA(null);requestAnimationFrame(tick)};tick()})}
+function fiveA(p){if(!M.live)return;M.live=false;const t=M.ts[M.r],ok=p&&p.tm.includes(t)&&M.B(p)&&!M.ps.includes(p),ex=POOL[t].filter(M.B).sort(famous).slice(0,5);M.ps.push(ok?p:null);if(ok)collect(p);
+  $('mP').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?`${esc(p.ja)}、正解`:p?`${esc(p.ja)}は違う`:'時間切れ'}</div><p>当てはまる選手：${ex.map(lk).join('、')}</p><button class="btn main wide" data-a="nx">${M.r<4?'次の球団':'結果'}</button>`}
+function fiveEnd(){const n=M.ps.filter(Boolean).length;if(n>=3)earn(n===5?2:1);mB(`<div class="card">${mEnd(n===5?'スタメン完成':`${n}人そろった`,'','もう一度',`<ul class="lst">${M.ps.map((p,i)=>`<li>${plate(M.ts[i])}<span>${p?lk(p):'空き'}</span></li>`).join('')}</ul>`)}</div>`)}
+
+/* ---------- チームメイトつながり ---------- */
+const lnk=(a,b)=>{const m=mate(a,b);return `${YL(m[1])} ${tname(m[0])}`};
+GAME.chain=()=>{openM('chain','チームメイトつながり',{c:[rnd(NEW(FAME[1],1).filter(p=>matesOf(p).length>30))],hint:3,again:GAME.chain});M.on=(a)=>{if(a==='h'){M.hint--;M.sh=1;chP()}if(a==='giv')chEnd()};chP()};
+const chOpen=()=>{/* 5人をPG〜Cに重複なく並べられるか */const f=(l,m)=>{if(!l.length)return true;for(const i of PI)if(l[0].ps>>i&1&&!(m>>i&1)&&f(l.slice(1),m|1<<i))return true;return false};return p=>f([...M.c,p],0)};
+function chP(msg){const l=M.c[M.c.length-1],can=chOpen(),op=matesOf(l).filter(p=>!M.c.includes(p)&&can(p));if(!op.length||M.c.length===5)return chEnd();
+  mB(`<div class="card"><p class="hint" style="margin-top:0">次の選手は、直前の選手と同じ年に同じ球団にいた人。5人でPGからCまで埋まるように選ぶ。</p>${chL()}<div class="qq" style="margin-top:12px">${esc(l.ja)}のチームメイトは？</div><input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul>${msg||''}${M.sh?`<div class="chips">${op.filter(p=>p.hasJa).sort(famous).slice(0,6).map(p=>`<span class="hint">${esc(p.ja)}</span>`).join('　')}</div>`:''}<div class="acts">${M.hint&&!M.sh?`<button class="btn" data-a="h">6人見せて（残り${M.hint}回）</button>`:''}<button class="btn sub" data-a="giv">ここまで</button></div></div>`);
+  sugg('mq','msug',p=>{if(M.c.includes(p))return chP('<div class="msg bad">もう使った選手。</div>');if(!mate(l,p))return chP(`<div class="msg bad">${esc(p.ja)}は、${esc(l.ja)}と同じ年に同じ球団にいたことがない。</div>`);if(!can(p))return chP(`<div class="msg bad">${esc(p.ja)}を入れるとポジションが埋まらない。</div>`);M.c.push(p);M.sh=0;collect(p);chP()})}
+const chL=()=>`<ul class="lst">${M.c.map((p,i)=>`<li><div>${lk(p)}</div><span>${i?lnk(M.c[i-1],p):'スタート'}</span></li>`).join('')}</ul>`;
+function chEnd(){const n=M.c.length;if(n===5)earn(2);best('chain',n);mB(`<div class="card">${mEnd(n===5?'5人つながった':`${n}人で終了`,'','もう一度',chL())}</div>`)}
+/* 最短の道を探す */
+function pathTo(a,b){const pv=new Map([[a,null]]);let q=[a];while(q.length&&!pv.has(b)){const n=[];for(const x of q)for(const y of matesOf(x).sort((s,t)=>t.g-s.g))if(!pv.has(y)){pv.set(y,x);n.push(y)}q=n}if(!pv.has(b))return null;const r=[];for(let x=b;x;x=pv.get(x))r.unshift(x);return r}
+GAME.link=()=>{let a,b,pth;for(let i=0;i<60;i++){[a,b]=shuffle(NEW(FAME[1],1)).slice(0,2);pth=pathTo(a,b);if(pth&&pth.length>=3&&pth.length<=5)break}openM('link','チームメイトでたどり着け',{c:[a],b,pth,again:GAME.link});M.on=x=>{if(x==='giv')lkEnd(false);if(x==='bk'){M.c.pop();lkP()}};lkP()};
+function lkP(msg){const l=M.c[M.c.length-1];mB(`<div class="card"><div class="qq">${esc(M.c[0].ja)} → ${esc(M.b.ja)}</div><p class="hint">一緒にプレーした選手をたどって、ゴールまでつなぐ。最短は間に${M.pth.length-2}人。</p>${chL()}<div class="qq" style="margin-top:12px">${esc(l.ja)}のチームメイトは？</div><input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul>${msg||''}<div class="acts">${M.c.length>1?'<button class="btn" data-a="bk">1人戻る</button>':''}<button class="btn sub" data-a="giv">答えを見る</button></div></div>`);
+  sugg('mq','msug',p=>{if(M.c.includes(p))return lkP('<div class="msg bad">もう使った選手。</div>');if(!mate(l,p))return lkP(`<div class="msg bad">${esc(p.ja)}は、${esc(l.ja)}と同じ年に同じ球団にいたことがない。</div>`);M.c.push(p);collect(p);if(p===M.b)return lkEnd(true);if(mate(p,M.b)&&p!==M.b){M.c.push(M.b);collect(M.b);return lkEnd(true)}lkP()})}
+function lkEnd(w){const n=M.c.length-2,m=M.pth.length-2;if(w)earn(n===m?2:1);const c=M.c;M.c=M.pth;const sp=chL();M.c=c;mB(`<div class="card">${mEnd(w?(n===m?'最短でつながった':`間に${n}人でつながった`):'答え',w&&n===m?'':`最短の例（間に${m}人）`,'もう一度',(w?chL():'')+(w&&n===m?'':sp))}</div>`)}
+
+/* ---------- フュージョンドラフト ---------- */
+const fus=(a,b)=>({a,b,ja:a.ja.split('・')[0]+'・'+b.ja.split('・').pop(),ppg:a.ppg,apg:a.apg,rpg:b.rpg,spg:b.spg,bpg:b.bpg,cm:b.cm,s:r1(a.ppg+a.apg+b.rpg+b.spg+b.bpg)});
+GAME.fuse=()=>{openM('fuse','フュージョンドラフト',{r:0,me:[],cp:[],again:GAME.fuse});M.on=(a,v)=>{if(a==='f'){const o=M.o,c=o.splice(+v,1)[0];M.me.push(c);collect(c.a);collect(c.b);o.sort((x,y)=>y.s-x.s);M.cp.push(cfg.lvl<=1?rnd(o):o[Math.random()<cfg.lvl*.2?0:1]);M.r++;M.r>4?fuEnd():fuP()}};fuP()};
+function fuP(){const F=FAME[3].filter(p=>p.ps>>M.r&1&&p.ja.includes('・')&&!/Jr|（/.test(p.ja)),X=FAME[2].filter(p=>p.ja.includes('・')&&!/Jr|（/.test(p.ja));M.o=[0,1,2].map(()=>{const a=rnd(F);let b;do b=rnd(Math.random()<.5?X:F);while(b===a);return fus(a,b)});
+  mB(`<div class="card"><p class="hint" style="margin-top:0">左の選手の得点とアシスト、右の選手のリバウンドと守備と身長を合体。1人選ぶと、CPUが残りから1人取る。</p><div class="qq">${PN[M.r]}を選ぶ</div><div class="ans">${M.o.map((f,i)=>`<button data-a="f" data-v="${i}"><span><b style="font-size:19px">${esc(f.ja)}</b><br><small class="hint">${esc(f.a.ja)} ＋ ${esc(f.b.ja)}・${f.cm}cm</small></span></button>`).join('')}</div>${M.me.length?`<p style="margin-bottom:0">いまの5人：${M.me.map((f,i)=>PN[i]+' '+esc(f.ja)).join('、')}</p>`:''}</div>`)}
+function fuEnd(){const sum=l=>r1(l.reduce((a,f)=>a+f.s*.95+2.6,0)),R=[sum(M.me),sum(M.cp)],rg=mulberry(Math.random()*4e9|0),W=R.map(x=>simSeason(x,rg)),w=W[0]===W[1]?R[0]>=R[1]:W[0]>W[1];if(w)earn(1);
+  mB(`<div class="card">${mEnd(w?'あなたの勝ち':'CPUの勝ち',`${W[0]}勝${82-W[0]}敗 対 ${W[1]}勝${82-W[1]}敗`,'もう一度',`<table class="bx"><thead><tr><th></th><th>あなた</th><th>CPU</th></tr></thead><tbody>${PI.map(i=>`<tr><td>${PN[i]}</td>${[M.me[i],M.cp[i]].map(f=>`<td><b>${esc(f.ja)}</b><br><span class="hint">${lk(f.a)}＋${lk(f.b)}</span><br><span class="num" style="font-size:15px">${[f.ppg,f.rpg,f.apg].map(v=>v.toFixed(1)).join('/')}</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="hint">数字は得点/リバウンド/アシスト。</p>`)}</div>`)}
+
+/* ---------- ドボンゲーム ---------- */
+const DB=[['ダンクの数（1996年から）',p=>p.dk,p=>comma(p.dk)+'本'],['身長',p=>p.cm,p=>p.cm+'cm'],['体重',p=>p.kg,p=>p.kg+'kg'],['通算得点',p=>p.pts,p=>comma(p.pts)+'点'],['3Pの成功数',p=>p.tpm,p=>comma(p.tpm)+'本'],['通算ファウル',p=>p.pf,p=>comma(p.pf)+'回'],['在籍した球団の数',p=>p.tm.length,p=>p.tm.length+'球団'],['オールスターの回数',p=>p.as,p=>p.as+'回'],['外したフリースロー',p=>p.mft,p=>comma(p.mft)+'本']];
+GAME.dobon=()=>{openM('dobon','ドボンゲーム',{again:GAME.dobon});mB(`<div class="card"><p style="margin-top:0">8人の選手が並ぶ。交互に1人ずつ選んで、お題の<b>1位を選んだ人がドボン</b>で負け。1位っぽい選手を避け続ける。</p><div class="acts"><button class="btn main" data-a="go" data-v="0">CPUと</button><button class="btn" data-a="go" data-v="1">この端末で2人</button></div></div>`);
+  M.on=(a,v)=>{if(a==='go'){let d,q;for(let i=0;i<300;i++){d=rnd(DB);q=shuffle(NEW(FAME[Math.min(3,cfg.lvl+1)],cfg.lvl<3)).slice(0,8);const s=q.map(d[1]).sort((x,y)=>y-x);if(s[0]>s[1])break}M.d=d;M.q=q;M.two=+v;M.out=[];M.turn=0;M.t1=q.slice().sort((x,y)=>d[1](y)-d[1](x))[0];dbP()}if(a==='x'&&!M.busy)dbX(M.q[+v])}};
+const dbN=i=>M.two?`プレイヤー${i+1}`:i?'CPU':'あなた';
+function dbP(){const end=M.lose!==undefined&&M.lose!==null;mB(`<div class="card"><p class="hint" style="margin:0">お題</p><div class="qq">${M.d[0]}</div>${end?'':`<p style="margin-top:0"><b>${dbN(M.turn)}の番</b>　1位だと思う選手は避ける</p>`}<div class="g8">${M.q.map((p,i)=>{const o=M.out.includes(p);return `<button data-a="x" data-v="${i}" ${o||end?'disabled':''} class="${o||end?(p===M.t1?'ng':'op'):''}">${esc(p.ja)}<small>${o||end?M.d[2](p):''}</small></button>`}).join('')}</div>${end?mEnd(`${dbN(M.lose)}がドボン`,`1位は ${lk(M.t1)}（${M.d[2](M.t1)}）。`):''}</div>`)}
+function dbX(p){M.out.push(p);if(!M.turn||M.two)collect(p);if(p===M.t1){M.lose=M.turn;if(M.lose&&!M.two)earn(1);return dbP()}
+  if(M.out.length===7){M.turn=1-M.turn;M.lose=M.turn;if(M.lose&&!M.two)earn(1);M.out.push(M.t1);return dbP()}
+  M.turn=1-M.turn;dbP();if(!M.two&&M.turn){M.busy=1;later(()=>{M.busy=0;const l=M.q.filter(x=>!M.out.includes(x)),nz=[0,.9,.6,.4,.22,.08][cfg.lvl],mx=Math.max(...l.map(M.d[1]))||1;dbX(l.map(x=>[M.d[1](x)/mx+(Math.random()*2-1)*nz,x]).sort((a,b)=>a[0]-b[0])[0][1])},900)}}
+
+/* ---------- 親子・意外な在籍（4択10問） ---------- */
+function quizM(k,title,mk4){openM(k,title,{i:0,ok:0,seen:new Set(),again:GAME[k]});const nx=()=>{if(M.i>=10){if(M.ok>=6)earn(M.ok===10?2:1);best(k,M.ok);return mB(`<div class="card">${mEnd(`${M.ok} / 10`)}</div>`)}M.c=mk4();M.i++;M.dn=0;mB(`<p style="margin:0 0 8px"><b>${M.i} / 10</b></p><div class="card">${M.c.top||''}<div class="qq">${M.c.q}</div><div class="ans">${M.c.o.map((x,i)=>`<button data-a="an" data-v="${i}">${esc(x)}</button>`).join('')}</div><div id="mR"></div></div>`)};
+  M.on=(a,v,b)=>{if(a==='nx')return nx();if(a==='an'&&!M.dn){M.dn=1;const w=+v===M.c.a;if(w)M.ok++;[...b.parentNode.children].forEach((x,i)=>{x.disabled=true;if(i===M.c.a)x.classList.add('ok');else if(x===b)x.classList.add('ng')});(M.c.col||[]).forEach(p=>w&&collect(p));$('mR').innerHTML=`<div class="msg ${w?'good':'bad'}">${w?'正解':'不正解'}</div><p>${M.c.ex}</p><button class="btn main wide" data-a="nx">${M.i<10?'次へ':'結果'}</button>`}};nx()}
+const ENM=new Map();P.forEach(p=>{const k=norm(p.en);(ENM.get(k)||ENM.set(k,[]).get(k)).push(p)});
+const who=(n,old)=>(ENM.get(norm(n))||[]).slice().sort((a,b)=>old?a.fr-b.fr:b.fr-a.fr)[0];
+const FAM=(STUDY.family||[]).map(([s,f,x])=>[who(s),who(f,true),x]).filter(a=>a[0]&&a[1]&&a[0]!==a[1]);
+GAME.papa=()=>{const l=shuffle(FAM);let i=0;quizM('papa','誰のパパ？',()=>{const [s,f,x]=l[i++%l.length],up=Math.random()<.5,T=up?s:f,D=up?f:s,pool=shuffle(FAM.filter(a=>a[0]!==s&&a[1]!==f)).map(a=>up?a[0]:a[1]).filter((p,j,a)=>a.indexOf(p)===j).sort((a,b)=>Math.abs(a.fr-T.fr)-Math.abs(b.fr-T.fr)).slice(0,6),o=shuffle([T,...shuffle(pool).slice(0,3)]);
+  return {top:`<div style="text-align:center">${plate(D.last)}</div>`,q:up?`${esc(D.ja)}は誰のパパ？`:`${esc(D.ja)}のパパは？`,o:o.map(p=>p.ja),a:o.indexOf(T),col:[s,f],ex:`${lk(f)}（${YL(f.fr)}〜${YL(f.to)}）と、息子の${lk(s)}。${x?esc(x):''}`}})};
+const ITA=[];P.forEach(p=>{if(p.as>=3&&p.hasJa)for(const t in p.st)if(p.st[t].g<=65&&p.g>=500&&!(p.cur===t))ITA.push([p,t])});
+GAME.ita=()=>{const l=shuffle(ITA);let i=0;quizM('ita','え、いたの？',()=>{const [p,t]=l[i++%l.length],o=shuffle([p,...shuffle(FAME[1].filter(x=>!x.tm.includes(t)&&x!==p&&Math.abs(x.fr-p.fr)<14)).slice(0,3)]);
+  return {top:`<div style="text-align:center">${plate(t)}</div>`,q:`${tname(t)}にいたことがあるのは？`,o:o.map(x=>x.ja),a:o.indexOf(p),col:[p],ex:`${lk(p)}は${YL(p.st[t].y[0])}シーズンに在籍。この球団での出場は${p.st[t].g}試合だけ。`}})};
+
+/* ---------- TOP10を当てろ ---------- */
+const TT=[['通算得点',p=>p.pts,p=>comma(p.pts)+'点'],['通算アシスト',p=>p.ast,p=>comma(p.ast)+'本'],['通算リバウンド',p=>p.reb,p=>comma(p.reb)+'本'],['3P成功数',p=>p.tpm,p=>comma(p.tpm)+'本'],['出場試合数',p=>p.g,p=>comma(p.g)+'試合'],['トリプルダブル',p=>p.td,p=>p.td+'回'],['ダンクの数（1996年から）',p=>p.dk,p=>comma(p.dk)+'本'],['外したフリースロー',p=>p.mft,p=>comma(p.mft)+'本'],['通算ファウル',p=>p.pf,p=>comma(p.pf)+'回'],['現役選手の通算得点',p=>p.cur?p.pts:0,p=>comma(p.pts)+'点'],['現役選手の3P成功数',p=>p.cur?p.tpm:0,p=>comma(p.tpm)+'本']];
+GAME.top=()=>{openM('top','TOP10を当てろ',{again:GAME.top});mB(`<div class="card"><p style="margin-top:0">ランキングの10人を答える。3回間違えたら終わり。</p><div class="chips">${TT.map((t,i)=>`<button data-a="t" data-v="${i}">${t[0]}</button>`).join('')}${Object.keys(TEAMS).includes(cfg.oshi)?`<button data-a="t" data-v="o">${cfg.oshi}での試合数</button>`:''}</div></div>`);
+  M.on=(a,v)=>{if(a==='t'){const o=cfg.oshi;M.d=v==='o'?[`${tname(o)}での試合数`,p=>p.st[o]?p.st[o].g:0,p=>comma(p.st[o].g)+'試合']:TT[+v];M.l=P.slice().sort((x,y)=>M.d[1](y)-M.d[1](x)).slice(0,10);M.hit=new Set();M.x=0;tpP()}if(a==='giv'){M.x=3;tpP()}}};
+function tpP(msg){const end=M.x>=3||M.hit.size===10,n=M.hit.size;if(end&&!M.fin){M.fin=1;if(n>=5)earn(n===10?2:1)}
+  mB(`<div class="card"><div class="qq">${M.d[0]} 歴代TOP10</div>${end?'':`<input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul><p class="hint" style="margin:8px 0 0">ミス ${M.x} / 3</p>`}${msg||''}<div class="rk gap">${M.l.map((p,i)=>`<div class="${M.hit.has(p)?'ok':end?'ng':''}"><b>${i+1}</b><span>${M.hit.has(p)||end?lk(p):`${plate(p.last)} ${PN[p.pp]}`}</span><i>${M.d[2](p)}</i></div>`).join('')}</div>${end?mEnd(`${n} / 10`):'<button class="btn sub" data-a="giv">答えを見る</button>'}</div>`);
+  if(!end)sugg('mq','msug',p=>{if(M.l.includes(p)){M.hit.add(p);collect(p);tpP(`<div class="msg good">${esc(p.ja)}、${M.l.indexOf(p)+1}位</div>`)}else{M.x++;const r=1+P.reduce((c,q)=>c+(M.d[1](q)>M.d[1](p)?1:0),0);tpP(`<div class="msg bad">${esc(p.ja)}は${M.d[1](p)?`${comma(r)}位（${M.d[2](p)}）`:'圏外'}</div>`)}})}
 
 /* ---------- setup ---------- */
-const cfg={tab:'home',oshi:'',op:'',bday:null,tier:1,type:'golf',mode:'cpu',lvl:1,topic:'rand',hide:false,bust:false,list:true,pool:'rand',nrule:true,hideD:true,n1:'プレイヤー1',n2:'プレイヤー2'};
+const cfg={tab:'home',oshi:'',op:'',bday:null,kvs:false,tier:1,type:'golf',mode:'cpu',lvl:1,topic:'rand',hide:false,bust:false,list:true,pool:'rand',nrule:true,hideD:true,n1:'プレイヤー1',n2:'プレイヤー2'};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('otaku5cfg4')||'{}'))}catch(e){}
 $('dbInfo').textContent=`BAA・NBAでプレーした全${comma(P.length)}人。${SNAME}の現役は${P.filter(p=>p.cur).length}人。カタカナ名があるのは${REF.length}人で、ほかは英語名。`;
 
@@ -672,9 +896,11 @@ const REC=load('otaku5rec',{});
 function addRec(t,w){if(!G.cpu)return;const k=t+G.lvl,x=REC[k]=REC[k]||[0,0,0];x[w<0?2:w]++;store('otaku5rec',REC)}
 function syncSetup(){
   for(const b of $('tabSeg').children)b.setAttribute('aria-pressed',b.dataset.v===cfg.tab);
-  for(const t of ['home','play','who','study','dex'])$(t+'Tab').classList.toggle('hide',cfg.tab!==t);
-  if(cfg.tab==='home')syncHome();if(cfg.tab==='who')syncWho();if(cfg.tab==='dex')syncDex();if(cfg.tab==='study')syncStudy();
-  const golf=cfg.type==='golf';
+  for(const t of ['home','kik','play','who','study','dex'])$(t+'Tab').classList.toggle('hide',cfg.tab!==t);
+  if(cfg.tab==='home')syncHome();if(cfg.tab==='kik')syncKik();$('psBox').classList.toggle('hide',!PS);$('typeSegBox').classList.toggle('hide',!!PS);if(PS){$('psN').textContent=PS.name;$('psH').textContent=PS.type==='golf'?`目標 ${TOPICS.find(t=>t.k===PS.topic).fmt(PS.target)}。${PS.bust?'超えたら負け。':'近いほうが勝ち。'}`:POOLS.find(t=>t.k===PS.pool).hint;}
+  document.querySelectorAll('[data-nops]').forEach(x=>x.classList.toggle('hide',!!PS));
+  if(cfg.tab==='who')syncWho();if(cfg.tab==='dex')syncDex();if(cfg.tab==='study')syncStudy();
+  if(PS)cfg.type=PS.type;const golf=cfg.type==='golf';
   for(const b of $('typeSeg').children)b.setAttribute('aria-pressed',b.dataset.v===cfg.type);
   for(const b of $('modeSeg').children)b.setAttribute('aria-pressed',b.dataset.v===cfg.mode);
   $('typeHint').textContent=golf?'抽選された球団から1人ずつ選び、5人の合計を目標の数字に近づける。':'お題に合う選手を交互に指名して、強いチームを作る。';
@@ -704,13 +930,16 @@ const N={ok:null,code:'',ws:null,seat:-1,seats:[null,null],up:false,tries:0,time
 let G=null;
 
 /* ---------- shared game ---------- */
-function show(id){for(const s of ['setup','quiz','who','duel','shin','game','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+function show(id){for(const s of ['setup','quiz','who','duel','shin','mini','game','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
 const cur=()=>G.seq[G.k];
 function paintBand(big,name,note,c1,c2,rd){const b=$('band');b.style.setProperty('--team',c1);b.style.setProperty('--team2',c2);
   $('bAbbr').textContent=big;$('bName').textContent=name;$('bNote').textContent=note||'';$('bRd').textContent=rd||''}
 function mulberry(a){return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
 /* くじ引きの結果を全部ここで決める。オンラインではこれを相手にも送り、2台で同じ試合にする */
 function makeSpec(){
+  if(PS){const b={v:3,type:PS.type,list:cfg.list,seed:Math.floor(Math.random()*4294967296)};
+    if(PS.type==='golf')return {...b,topic:PS.topic,target:PS.target,teams:shuffle(Object.keys(TEAMS)).slice(0,5),hide:cfg.hide,bust:PS.bust||cfg.bust,seq:[0,1,1,0,0,1,1,0,0,1]};
+    const f=Math.random()<.5?0:1,o=1-f,d=POOLS.find(t=>t.k===PS.pool);return {...b,pool:d.k,arg:PS.arg||(d.args?rnd(d.args()):null),nrule:cfg.nrule,hide:cfg.hideD,seq:[f,o,o,f,f,o,o,f,f,o]}}
   const base={v:3,type:cfg.type,list:cfg.list,seed:Math.floor(Math.random()*4294967296)};
   if(cfg.type==='golf'){
     const t=rnd(TOPICS.filter(t=>cfg.topic==='rand'?t.lv===cfg.tier:t.k===cfg.topic));
@@ -849,7 +1078,7 @@ function golfRound(){
     matchMedia('(prefers-reduced-motion: reduce)').matches?0:70);
 }
 function golfAccept(p,f){
-  const who=cur();logPick(p,f);G.picks[who].push({p,pos:f.pos,tag:G.teams[G.round],v:p?G.topic.val(p):0,fresh:true,protest:!!f.protest,rand:!!f.rand});
+  const who=cur();logPick(p,f);G.picks[who].push({p,pos:f.pos,tag:G.teams[G.round],v:p?G.topic.val(p,G.teams[G.round]):0,fresh:true,protest:!!f.protest,rand:!!f.rand});
   if(p)G.used.add(p.id);golfRender();
   if(++G.k<2)promptPick();else golfRoundEnd();
 }
@@ -861,7 +1090,7 @@ function cpuGolf(){
       const g=G;return setTimeout(()=>{if(G===g)golfAccept(rnd(pool),{})},1000)}
     return golfAccept(rnd(pool),{})}
   const nz=t.sd*[0,0,1.6,.8,.3,0][G.lvl];
-  const sc=p=>{let s=Math.abs(t.val(p)+(Math.random()*2-1)*nz-ideal);if(G.lvl>=3&&G.bust&&gTotal(1)+t.val(p)>G.target)s+=1e6;return s};
+  const sc=p=>{let s=Math.abs(t.val(p,team)+(Math.random()*2-1)*nz-ideal);if(G.lvl>=3&&G.bust&&gTotal(1)+t.val(p,team)>G.target)s+=1e6;return s};
   golfAccept(pool.map(p=>[sc(p),p]).sort((a,b)=>a[0]-b[0])[0][1],{});
 }
 function golfRoundEnd(){
@@ -877,7 +1106,7 @@ function golfRoundEnd(){
 function godLineup(){
   const t=G.topic,sc=t.dec?10:1,tgt=Math.round(G.target*sc),ban=G.teams.map(()=>new Set());let out=null;
   for(let tryN=0;tryN<10;tryN++){
-    const opts=G.teams.map((tm,i)=>{const seen=new Set(),o=[];for(const p of POOL[tm]){if((t.ok&&!t.ok(p))||ban[i].has(p.id))continue;const v=Math.round(t.val(p)*sc),k=v*32+p.ps;if(!seen.has(k)){seen.add(k);o.push({v,ps:p.ps,p})}}return o});
+    const opts=G.teams.map((tm,i)=>{const seen=new Set(),o=[];for(const p of POOL[tm]){if((t.ok&&!t.ok(p))||ban[i].has(p.id))continue;const v=Math.round(t.val(p,tm)*sc),k=v*32+p.ps;if(!seen.has(k)){seen.add(k);o.push({v,ps:p.ps,p})}}return o});
     const size=opts.reduce((a,o)=>a+o.reduce((m,x)=>Math.max(m,x.v),0),0)+1,L=[{0:new Int16Array(size).fill(-1)}];L[0][0][0]=0;
     for(let k=0;k<4;k++){const nx={};
       for(const ms in L[k]){const m=+ms,A=L[k][ms],sums=[];for(let q=0;q<size;q++)if(A[q]>=0)sums.push(q);
@@ -909,7 +1138,7 @@ function golfFinish(){
   for(let r=0;r<5;r++)h+=`<tr><td style="background:${TEAMS[G.teams[r]][1]};color:#fff;font-family:Anton,sans-serif">${G.teams[r]}</td><td>${cell(G.picks[0][r])}</td><td>${cell(G.picks[1][r])}</td></tr>`;
   $('rTblH').textContent='スコアカード';$('rTable').innerHTML=h+'</tbody></table>';
   const g=godLineup();$('rExH').textContent='いちばん近づけた5人';
-  $('rEx').innerHTML=g?`<p style="margin:0 0 8px">合計 <b>${esc(t.fmt(g.tot))}</b>、誤差 ${t.dec?r1(g.df).toFixed(1):g.df}</p><table><tbody>${g.ps.map((p,i)=>`<tr><td><b>${G.teams[i]}</b></td><td><b>${PN[g.pos[i]]}</b> ${lk(p)}</td><td class="r">${esc(t.fmt(t.val(p)))}</td></tr>`).join('')}</tbody></table>`:'<p>計算できる組み合わせがありませんでした。</p>';
+  $('rEx').innerHTML=g?`<p style="margin:0 0 8px">合計 <b>${esc(t.fmt(g.tot))}</b>、誤差 ${t.dec?r1(g.df).toFixed(1):g.df}</p><table><tbody>${g.ps.map((p,i)=>`<tr><td><b>${G.teams[i]}</b></td><td><b>${PN[g.pos[i]]}</b> ${lk(p)}</td><td class="r">${esc(t.fmt(t.val(p,G.teams[i])))}</td></tr>`).join('')}</tbody></table>`:'<p>計算できる組み合わせがありませんでした。</p>';
   G.share=`NBA OTAKU FIVE ゴルフ\n${t.name}の合計（目標${t.fmt(G.target)}）\n`+[0,1].map(i=>`${G.names[i]}：${t.fmt(gTotal(i))}${bust[i]?' バースト':`（誤差${dtx(i)}）`}\n  ${byPos(i).map(([n,x])=>n+' '+(x.p?x.p.ja:'—')).join('／')}`).join('\n')+`\n→ ${w<0?'引き分け':G.names[w]+'の勝ち'}`;
   $('copyMsg').innerHTML='';show('result');
 }
@@ -1121,7 +1350,7 @@ function syncStudy(){
   $('scatSeg').innerHTML=['すべて',...SCATS,...(cfg.oshi?['推し']:[])].map(c=>`<button data-v="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');
   $('genCard').classList.toggle('hide',!S.all);
   $('genBox').innerHTML=SCATS.filter(c=>S.cats[c]).map(c=>{const [a,b]=S.cats[c];return `<div class="gen"><span>${c}</span><div class="t"><i style="width:${a/b*100}%"></i></div><span>${Math.round(a/b*100)}%（${a}/${b}）</span></div>`}).join('')}
-$('tabSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;readSetup();cfg.tab=b.dataset.v;readSetup();syncSetup();if($('setup').classList.contains('hide')){if(N.code&&G&&G.net){netMsg('');return}if(W)W=null;if(Q)Q=null;D=null;G=null;show('setup')}});
+$('tabSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;readSetup();cfg.tab=b.dataset.v;readSetup();syncSetup();if($('setup').classList.contains('hide')){if(N.code&&G&&G.net){netMsg('');return}if(W)W=null;if(Q)Q=null;D=null;M=null;G=null;show('setup')}});
 $('slvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.lv=+b.dataset.v;saveS();syncStudy()}});
 $('scatSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cat=b.dataset.v;saveS();syncStudy()}});
 $('dayBtn').addEventListener('click',()=>{
@@ -1146,7 +1375,7 @@ function netUI(){
   const on=cfg.mode==='online',inRoom=!!N.code,host=N.seat===0,both=N.seats.every(s=>s&&s.on)&&N.up,b=$('startBtn');
   $('onBox').classList.toggle('hide',!on);$('onOut').classList.toggle('hide',inRoom);$('onIn').classList.toggle('hide',!inRoom);
   $('n1').disabled=on&&inRoom;
-  $('rules').classList.toggle('hide',on&&(!inRoom||!host));$('typeHint').classList.toggle('hide',on&&(!inRoom||!host));$('typeSegBox').classList.toggle('hide',on&&(!inRoom||!host));
+  $('rules').classList.toggle('hide',on&&(!inRoom||!host));$('typeHint').classList.toggle('hide',on&&(!inRoom||!host));$('typeSegBox').classList.toggle('hide',!!PS||on&&(!inRoom||!host));$('tierCard').classList.toggle('hide',!!PS);$('psBox').classList.toggle('hide',!PS||on&&(!inRoom||!host));
   $('roomCode').textContent=N.code;$('inviteBtn').classList.toggle('hide',!!N.seats[1]);
   $('seatList').innerHTML=[0,1].map(i=>{const s=N.seats[i];return `<li><span class="chip" style="background:var(--p${i+1})"></span><span>${s?esc(s.name)+(i===N.seat?'（あなた）':''):'フレンドを待っています…'}</span><span>${s?(i===N.seat?N.up:s.on)?'接続中':'切断中':''}</span></li>`}).join('');
   b.classList.toggle('hide',on&&!inRoom);b.disabled=on&&(!host||!both);
