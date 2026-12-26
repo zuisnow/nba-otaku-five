@@ -733,6 +733,11 @@ const PODD=[72,21,5.5,1.1,.3,.07,.02,.01];
 const PK=load('otaku5draw',{n:0,day:'',c:{},all:0});let EMSG='';
 /* k=ゲーム n=枚数。1日の上限はなし */
 function earn(k,n){if(!(n>0))return;PK.n+=n;delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚`;syncPack()}
+/* 弱いCPUには3勝ごとに1枚。k=ゲーム */
+const WK=load('otaku5weak',{});
+function weak(k){WK[k]=(WK[k]||0)+1;const r=3-WK[k];if(r<=0){WK[k]=0;earn(k,1)}else EMSG=`あと${r}勝でカード1枚`;store('otaku5weak',WK)}
+/* 対戦のカード。sp=1台で2人のときの条件を満たしたか */
+function vsEarn(g,w,sp){if(g.net){if(w===g.net.seat)earn('vs',1)}else if(g.cpu){if(w===0)g.lvl>=3?earn('vs',1):weak('vs')}else if(sp)earn('vs',1)}
 const eMsg=()=>{const m=EMSG;EMSG='';return m?`<div class="msg info">${m}</div>`:''};
 const dayPack=()=>{};
 function syncPack(){document.querySelectorAll('[data-pack]').forEach(b=>{b.textContent=`カードを引く（${PK.n}）`;b.classList.toggle('hide',!PK.n)})}
@@ -1093,8 +1098,8 @@ GAME.dobon=()=>{openM('dobon','ドボンゲーム',{again:GAME.dobon});mB(`<div 
   M.on=(a,v)=>{if(a==='go'){let d,q;for(let i=0;i<300;i++){d=rnd(DB);q=shuffle(NEW(FAME[Math.min(3,cfg.lvl+1)],cfg.lvl<3)).slice(0,8);const s=q.map(d[1]).sort((x,y)=>y-x);if(s[0]>s[1])break}M.d=d;M.q=q;M.two=+v;M.out=[];M.turn=0;M.t1=q.slice().sort((x,y)=>d[1](y)-d[1](x))[0];dbP()}if(a==='x'&&!M.busy)dbX(M.q[+v])}};
 const dbN=i=>M.two?`プレイヤー${i+1}`:i?'CPU':'あなた';
 function dbP(){const end=M.lose!==undefined&&M.lose!==null;mB(`<div class="card"><div class="qq">${M.d[0]}</div>${end?'':`<p style="margin-top:0"><b>${dbN(M.turn)}の番</b></p>`}<div class="g8">${M.q.map((p,i)=>{const o=M.out.includes(p);return `<button data-a="x" data-v="${i}" ${o||end?'disabled':''} class="${o||end?(p===M.t1?'ng':'op'):''}">${esc(p.ja)}<small>${o||end?M.d[2](p):''}</small></button>`}).join('')}</div>${end?mEnd(`${dbN(M.lose)}がドボン`,`1位は ${lk(M.t1)}（${M.d[2](M.t1)}）`):''}</div>`)}
-function dbX(p){M.out.push(p);if(!M.turn||M.two)collect(p);if(p===M.t1){M.lose=M.turn;if(M.lose&&!M.two&&cfg.lvl>=2)earn('dobon',1);return dbP()}
-  if(M.out.length===7){M.turn=1-M.turn;M.lose=M.turn;if(M.lose&&!M.two&&cfg.lvl>=2)earn('dobon',1);M.out.push(M.t1);return dbP()}
+function dbX(p){M.out.push(p);if(!M.turn||M.two)collect(p);if(p===M.t1){M.lose=M.turn;if(M.lose&&!M.two)cfg.lvl>=2?earn('dobon',1):weak('dobon');return dbP()}
+  if(M.out.length===7){M.turn=1-M.turn;M.lose=M.turn;if(M.two)earn('dobon',1);else if(M.lose)cfg.lvl>=2?earn('dobon',1):weak('dobon');M.out.push(M.t1);return dbP()}
   M.turn=1-M.turn;dbP();if(!M.two&&M.turn){M.busy=1;later(()=>{M.busy=0;const l=M.q.filter(x=>!M.out.includes(x)),nz=[0,.9,.6,.4,.22,.08][cfg.lvl],mx=Math.max(...l.map(M.d[1]))||1;dbX(l.map(x=>[(M.d[1](x)-Math.min(...l.map(M.d[1])))/((mx-Math.min(...l.map(M.d[1])))||1)+(Math.random()*2-1)*nz,x]).sort((a,b)=>a[0]-b[0])[0][1])},900)}}
 
 /* ---------- TOP10を当てろ ---------- */
@@ -1348,7 +1353,7 @@ function golfFinish(){
   const t=G.topic,d=[gDiff(0),gDiff(1)],bust=[0,1].map(i=>G.bust&&gTotal(i)>G.target);
   let w;if(bust[0]&&!bust[1])w=1;else if(bust[1]&&!bust[0])w=0;else if(d[0]===d[1])w=-1;else w=d[0]<d[1]?0:1;
   const dtx=i=>t.dec?d[i].toFixed(1):d[i];
-  addRec('golf',w);if(G.cpu?w===0&&G.lvl>=3:G.net&&w===G.net.seat)earn('vs',1);$('rE').innerHTML=eMsg();
+  addRec('golf',w);vsEarn(G,w,d[0]===0||d[1]===0);$('rE').innerHTML=eMsg();
   $('rOt').innerHTML='';$('rTopic').textContent=`ゴルフ（${LV[t.lv]}）　${t.name}の合計　目標 ${t.fmt(G.target)}${G.bust?'（バーストあり）':''}`;
   $('rWin').textContent=w<0?'引き分け':`${G.names[w]}の勝ち`;
   $('rSub').textContent=d[0]===0||d[1]===0?'ホールインワン（誤差0）':'';
@@ -1468,7 +1473,7 @@ function draftFinish(){
   if(G.loser>=0){w=1-G.loser;why=`${G.names[G.loser]}が「ン」で終わる選手を指名して即負け`}
   else if(W[0]!==W[1]){w=W[0]>W[1]?0:1;why='シーズン成績の差'}
   else{ot=overtime([team(0),team(1)],[st[0].R,st[1].R],rng);w=ot.w;why=`${W[0]}勝で並び、${ot.n>1?ot.n+'度目の':''}延長 ${ot.s[w]}-${ot.s[1-w]}`}
-  const g=G,rec=()=>{addRec('draft',w);if(g.cpu?w===0&&g.lvl>=3:g.net&&w===g.net.seat)earn('vs',1);const m=eMsg();if(G===g)$('rE').innerHTML=m};
+  const g=G,rec=()=>{addRec('draft',w);vsEarn(g,w,W[w]>=73);const m=eMsg();if(G===g)$('rE').innerHTML=m};
   $('rE').innerHTML='';$('rOt').innerHTML='';if(!ot)rec();
   $('rTopic').textContent=`ドラフト　${G.poolName}`;
   $('rWin').textContent=`${G.names[w]}の勝ち`;$('rSub').textContent=why;
@@ -1580,7 +1585,7 @@ $('qAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('qNext').addEventListener('click',()=>{if(!Q||!Q.done&&!Q.over)return;if(Q.over)return backStudy();Q.i++;nextQ()});
 function quizEnd(){
   const n=Q.marks.length,ok=Q.marks.filter(Boolean).length;if(!n)return backStudy();
-  Q.over=true;if(Q.kind==='day'&&ok>=8)earn('study',1);$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
+  Q.over=true;if(Q.kind==='day'&&ok>=8||Q.kind==='rev'&&n>=10&&ok===n)earn('study',1);$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
   $('qEx').innerHTML=`<div class="win">${ok} / ${n}問 正解</div>${Q.first?`<p>${S.streak}日連続</p>`:''}${eMsg()}`;
   if(PK.n)$('qEx').insertAdjacentHTML('beforeend','<button class="btn wide" data-pack></button>');syncPack();
   $('qEx').classList.remove('hide');$('qNext').classList.remove('hide');$('qNext').textContent='戻る';window.scrollTo(0,0)}
