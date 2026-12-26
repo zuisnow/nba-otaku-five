@@ -892,11 +892,20 @@ function soloSpin(){
   rouletteTo($('rl'),M.teams[M.r],soloPick)}
 const soloC=()=>POOL[M.teams[M.r]].filter(p=>(!M.t.ok||M.t.ok(p))&&!M.ps.some(q=>q.p===p)&&p.ps&~M.used);
 function soloPick(){
-  const c=soloC().sort(famous),h=q=>c.filter(p=>!q||p.nj.includes(q)||p.ne.includes(q)||p.nk.includes(q)).slice(0,40).map(p=>`<button data-a="p" data-v="${p.id}">${esc(p.ja)} <small>${PI.filter(i=>p.ps&~M.used&1<<i).map(i=>PN[i]).join('/')}</small></button>`).join('')||'<span class="hint">いない</span>';
+  const c=soloC().sort(famous),tm=M.teams[M.r];
   if(!c.length){$('mP').innerHTML='<p>置ける選手がいない</p><button class="btn main" data-a="skip">次へ</button>';return}
-  $('mP').innerHTML=`<input type="text" id="mq" autocomplete="off" placeholder="名前で絞り込む" aria-label="名前で絞り込む"><div class="chips" id="mC">${h('')}</div><div class="acts">${M.re&&!M.day?'<button class="btn sub" data-a="re">引き直す</button>':''}${M.x.bust&&M.x.topic==='hi'&&M.ps.length>1?'<button class="btn" data-a="stop">ここで止める</button>':''}</div>`;
-  $('mq').addEventListener('input',()=>$('mC').innerHTML=h(norm($('mq').value)))}
-function soloOn(a,v){
+  const free=PI.filter(i=>!(M.used&1<<i)).map(i=>PN[i]).join('・'),lim=okTx(M.t).replace(/（.*/,'');
+  $('mP').innerHTML=`<div class="qq">${tname(tm)}でプレーした選手は？</div><p class="hint">空き：${free}${lim?`<br>${lim}`:''}</p><input type="text" id="mq" autocomplete="off" placeholder="選手名" aria-label="選手名"><ul class="sug" id="msug"></ul><div id="mE" aria-live="polite"></div><div class="chips gap" id="mC"></div><div class="acts">${M.re&&!M.day?'<button class="btn sub" data-a="re">引き直す</button>':''}${M.hl?'':'<button class="btn sub" data-a="hl">候補を見る（1回だけ）</button>'}<button class="btn sub" data-a="pass">パス</button>${M.x.bust&&M.x.topic==='hi'&&M.ps.length>1?'<button class="btn" data-a="stop">ここで止める</button>':''}</div>`;
+  const bad=t=>{$('mE').innerHTML=`<div class="msg bad">${t}</div>`;try{$('mq').focus()}catch(e){}};
+  $('mq').addEventListener('input',()=>$('mE').innerHTML='');
+  sugg('mq','msug',p=>{if(M.ps.some(q=>q.p===p))return bad(`${esc(p.ja)}はもう使った`);
+    if(!p.tm.includes(tm))return bad(`${esc(p.ja)}は${tname(tm)}でプレーしていない`);
+    if(M.t.ok&&!M.t.ok(p))return bad(`${esc(p.ja)}は対象外。${esc(okTx(M.t)||'この項目の記録がない')}`);
+    if(!(p.ps&~M.used))return bad(`${esc(p.ja)}は${posNames(p.ps)}。空いているのは${free}`);
+    soloOn('p',p.id)})}
+function soloOn(a,v,b){
+  if(a==='hl'){M.hl=1;b.remove();$('mC').innerHTML=soloC().sort(famous).slice(0,40).map(p=>`<button data-a="p" data-v="${p.id}">${esc(p.ja)} <small>${PI.filter(i=>p.ps&~M.used&1<<i).map(i=>PN[i]).join('/')}</small></button>`).join('');return}
+  if(a==='pass'){M.miss=1;return soloNext()}
   if(a==='re'){M.re=0;M.teams[M.r]=M.teams[5];return soloSpin()}
   if(a==='skip'){M.miss=1;return soloNext()}if(a==='stop')return soloEnd();
   if(a==='p'){const p=P[+v],s=PI.filter(i=>p.ps&~M.used&1<<i);if(s.length>1){M.p=p;$('mP').innerHTML=`<b>${esc(p.ja)}</b>をどこに置く？<div class="acts">${s.map(i=>`<button class="btn" data-a="pos" data-v="${i}">${PN[i]}</button>`).join('')}<button class="btn sub" data-a="back">選び直す</button></div>`;return}return soloPut(p,s[0])}
@@ -1067,7 +1076,7 @@ function blindP(){const p=M.q[M.i],done=M.i>4,b=M.b;let rt=null;if(done&&b[1])rt
 /* ---------- 5秒以内スタメン ---------- */
 const LBJ=BYKEY.get('jamesle01'),LM=new Set(matesOf(LBJ));
 GAME.five=()=>{openM('five','5秒以内スタメン',{again:GAME.five});const o=[['CHI','ブルズ'],['LAL','レイカーズ'],['BOS','セルティックス'],...(cfg.oshi&&!['CHI','LAL','BOS'].includes(cfg.oshi)?[[cfg.oshi,'推し球団（'+cfg.oshi+'）']]:[]),['RND','おまかせの球団'],['LBJ','レブロンのチームメイト'],['m:Bryant','コービーのチームメイト'],['m:Jordan','ジョーダンのチームメイト'],['m:Curry','カリーのチームメイト'],['m:ONeal','シャックのチームメイト']];
-  M.w='CHI';M.sec=5;M.ty=0;const pr=()=>mB(`<div class="card"><h2>ルーレットの球団と…</h2><div class="chips pr">${o.map(x=>`<button data-a="w" data-v="${x[0]}" aria-pressed="${M.w===x[0]}">${x[1]}</button>`).join('')}</div><h2>制限時間</h2><div class="chips pr">${[[5,'5秒'],[10,'10秒'],[20,'20秒']].map(x=>`<button data-a="s" data-v="${x[0]}" aria-pressed="${M.sec===x[0]}">${x[1]}</button>`).join('')}</div><h2>答え方</h2><div class="chips pr"><button data-a="t" data-v="0" aria-pressed="${!M.ty}">4人から選ぶ</button><button data-a="t" data-v="1" aria-pressed="${!!M.ty}">名前を入力</button></div><button class="btn main wide gap" data-a="go">始める</button></div>`);pr();
+  M.w='CHI';M.sec=10;M.ty=1;const pr=()=>mB(`<div class="card"><h2>ルーレットの球団と…</h2><div class="chips pr">${o.map(x=>`<button data-a="w" data-v="${x[0]}" aria-pressed="${M.w===x[0]}">${x[1]}</button>`).join('')}</div><h2>制限時間</h2><div class="chips pr">${[[5,'5秒'],[10,'10秒'],[20,'20秒']].map(x=>`<button data-a="s" data-v="${x[0]}" aria-pressed="${M.sec===x[0]}">${x[1]}</button>`).join('')}</div><h2>答え方</h2><div class="chips pr"><button data-a="t" data-v="1" aria-pressed="${!!M.ty}">名前を入力</button><button data-a="t" data-v="0" aria-pressed="${!M.ty}">4人から選ぶ</button></div><button class="btn main wide gap" data-a="go">始める</button></div>`);pr();
   M.on=(a,v,b)=>{if(a==='w'){M.w=v;pr()}if(a==='s'){M.sec=+v;pr()}if(a==='t'){M.ty=+v;pr()}if(a==='go'){M.r=0;M.ps=[];if(M.w==='RND')M.w=rnd(Object.keys(TEAMS));{const k=M.w.slice(2);M.B=M.w==='LBJ'?p=>LM.has(p):M.w[1]===':'?p=>msOf(k).has(p.key):p=>p.tm.includes(M.w);M.star=M.w==='LBJ'?LBJ:M.w[1]===':'?BYKEY.get(MSTAR[k][0]):null}M.ts=shuffle(Object.keys(TEAMS).filter(t=>t!==M.w&&POOL[t].filter(p=>M.B(p)&&p.hasJa&&p.g>=100).length>=2)).slice(0,5);fiveQ()}if(a==='p')fiveA(P[+v]);if(a==='nx'){M.r++;M.r>4?fiveEnd():fiveQ()}}};
 function fiveQ(){const t=M.ts[M.r],who=M.star?M.star.ja+'と一緒にプレーした':tname(M.w)+'にもいた';M.live=false;
   mB(`<div class="qtop" style="margin:0"><b>${M.r+1} / 5</b></div><div class="rl" id="rl"></div><div class="tb"><i id="tb"></i></div><div class="card" id="mP"><div class="qq">${who}選手は？</div></div>`);
@@ -1110,8 +1119,9 @@ function tpP(msg){const end=M.x>=3||M.hit.size===10,n=M.hit.size;if(end&&!M.fin)
   if(!end)sugg('mq','msug',p=>{if(M.l.includes(p)){M.hit.add(p);collect(p);tpP(`<div class="msg good">${esc(p.ja)}、${M.l.indexOf(p)+1}位</div>`)}else{M.x++;const inn=M.src.includes(p),r=1+M.src.reduce((c,q)=>c+(M.d[1](q)>M.d[1](p)?1:0),0);tpP(`<div class="msg bad">${esc(p.ja)}は${inn&&M.d[1](p)?`${comma(r)}位（${M.d[2](p)}）`:'圏外'}</div>`)}})}
 
 /* ---------- setup ---------- */
-const cfg={tab:'home',oshi:'',op:'',bday:null,kvs:false,al:1,pkt:'',tier:1,type:'golf',mode:'cpu',lvl:1,topic:'rand',hide:false,bust:false,list:true,pool:'rand',nrule:true,hideD:true,n1:'プレイヤー1',n2:'プレイヤー2'};
-try{Object.assign(cfg,JSON.parse(localStorage.getItem('otaku5cfg4')||'{}'))}catch(e){}cfg.tab='home';if(cfg.mode==='online')cfg.mode='cpu';
+const cfg={tab:'home',oshi:'',op:'',bday:null,kvs:false,al:1,pkt:'',tier:1,type:'golf',mode:'cpu',lvl:1,topic:'rand',hide:false,bust:false,list:false,pool:'rand',nrule:true,hideD:true,n1:'プレイヤー1',n2:'プレイヤー2'};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('otaku5cfg4')||'{}'))}catch(e){}if(!cfg.inp){cfg.list=false;cfg.inp=1}   /* 以前の設定が残っていても一度だけ入力式にそろえる */
+cfg.tab='home';if(cfg.mode==='online')cfg.mode='cpu';
 $('dbInfo').textContent=`BAA・NBAでプレーした全${comma(P.length)}人。${SNAME}の現役は${P.filter(p=>p.cur).length}人。カタカナ名があるのは${REF.length}人で、ほかは英語名。`;
 
 $('pos').innerHTML=[[320,178,'PG'],[150,135,'SG'],[490,135,'SF'],[230,70,'PF'],[410,70,'C']].map(([x,y,l],i)=>`<circle cx="${x}" cy="${y-6}" r="22" fill="${i%2?'#2a63c9':'#d2452c'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y}" fill="#fff">${l}</text>`).join('');
