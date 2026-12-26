@@ -729,12 +729,10 @@ const backTo=t=>{cfg.tab=t;syncSetup();show('setup')};
 /* ================= カードパック ================= */
 
 /* ---- カードを引く ----  出る割合（％）。スターはほとんど出ない */
-const PODD=[72,21,5.5,1.1,.3,.07,.02,.01],CAPG=3,CAPD=10;
+const PODD=[72,21,5.5,1.1,.3,.07,.02,.01];
 const PK=load('otaku5draw',{n:0,day:'',c:{},all:0});let EMSG='';
-/* k=ゲーム n=枚数。同じゲームは1日3枚、全体で1日10枚まで */
-function earn(k,n){if(!(n>0))return;if(PK.day!==dkey()){PK.day=dkey();PK.c={};PK.all=0}
-  const g=Math.max(0,Math.min(n,CAPG-(PK.c[k]||0),CAPD-PK.all));PK.c[k]=(PK.c[k]||0)+g;PK.all+=g;PK.n+=g;store('otaku5draw',PK);
-  EMSG=g?`カード ＋${g}枚`:PK.all>=CAPD?'今日のカードはここまで（1日10枚）':'このゲームのカードは今日はここまで（1日3枚）';syncPack()}
+/* k=ゲーム n=枚数。1日の上限はなし */
+function earn(k,n){if(!(n>0))return;PK.n+=n;delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚`;syncPack()}
 const eMsg=()=>{const m=EMSG;EMSG='';return m?`<div class="msg info">${m}</div>`:''};
 const dayPack=()=>{};
 function syncPack(){document.querySelectorAll('[data-pack]').forEach(b=>{b.textContent=`カードを引く（${PK.n}）`;b.classList.toggle('hide',!PK.n)})}
@@ -1582,7 +1580,7 @@ $('qAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('qNext').addEventListener('click',()=>{if(!Q||!Q.done&&!Q.over)return;if(Q.over)return backStudy();Q.i++;nextQ()});
 function quizEnd(){
   const n=Q.marks.length,ok=Q.marks.filter(Boolean).length;if(!n)return backStudy();
-  Q.over=true;if(Q.first&&ok>=8)earn('study',1);$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
+  Q.over=true;if(Q.kind==='day'&&ok>=8)earn('study',1);$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
   $('qEx').innerHTML=`<div class="win">${ok} / ${n}問 正解</div>${Q.first?`<p>${S.streak}日連続</p>`:''}${eMsg()}`;
   if(PK.n)$('qEx').insertAdjacentHTML('beforeend','<button class="btn wide" data-pack></button>');syncPack();
   $('qEx').classList.remove('hide');$('qNext').classList.remove('hide');$('qNext').textContent='戻る';window.scrollTo(0,0)}
@@ -1596,7 +1594,7 @@ function syncStudy(){
   $('scatSeg').innerHTML=['すべて',...SCATS,...(cfg.oshi?['推し']:[])].map(c=>`<button data-v="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');}
 
 $('scatSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cat=b.dataset.v;saveS();syncStudy()}});
-/* 10問で1セット。途中でやめたら続きから。その日最初に解き終えたセットで連続記録とカードがつく */
+/* 10問で1セット。途中でやめたら続きから。連続記録は1日1回、カードは8問以上正解するたびにつく */
 $('dayBtn').addEventListener('click',()=>{const d=S.day;
   if(!d||d.done||d.key!==dkey()||d.cat!==S.cat){const had=new Set(),qs=shuffle([1,1,1,1,1,0,0,0,0,0]).map(t=>makeQ(S.cat,had,t)).filter(Boolean);S.day={key:dkey(),cat:S.cat,qs,i:0,marks:[],done:false};saveS()}
   if(S.day.qs.length)openQuiz({kind:'day',qs:S.day.qs})});
