@@ -1,6 +1,6 @@
 // NBA OTAKU FIVE service worker
 // 本体と選手データは「ネット優先、だめならキャッシュ」。電波がなくても遊べて、つながれば常に最新になる。
-const VERSION = 'otaku5-202612262230';
+const VERSION = 'otaku5-202612262240';
 const CORE = ['./', 'players.json', 'study.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 

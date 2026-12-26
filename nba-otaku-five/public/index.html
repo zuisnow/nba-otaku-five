@@ -851,7 +851,7 @@ function syncHome(){
   syncPack();const _b=DU.best?`最高 ${DU.best}連勝`:'';
   const p=BYKEY.get(cfg.op),t=p&&(TEAMS[p.last]||['','#222','#777']),sd=STUDY.shindan&&`<button class="btn" id="shGo">推し診断${p?'をやり直す':''}</button>`;
   if(!p)$('dexTab').querySelector('.card').before($('oshiCard'));   // 推しがまだいない人には上に出す
-  $('oshiCard').innerHTML=p?`<h2>推し選手</h2><div class="osh" style="color:${onC(t[1])};--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b><br>${p.last}・${PN[p.pp]}・${p.cm}cm<br><span style="font-size:14px">${esc((STUDY.shindan&&(STUDY.shindan.p.find(x=>x[0]===p.key)||[])[2])||STUDY.notes[p.en]||line(p))}</span><div class="acts"><button class="btn" data-card="${p.id}">経歴</button><a class="btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.en+' highlights')}">動画を見る</a></div></div><div class="acts"><button class="btn" id="hnO">話を読む</button>${sd||''}</div>`
+  $('oshiCard').innerHTML=p?`<h2>推し選手</h2><div class="osh" style="color:${onC(t[1])};--team:${t[1]};--team2:${t[2]}"><b>${esc(p.ja)}</b><br>${p.last}・${PN[p.pp]}・${p.cm}cm<br><span style="font-size:14px">${esc((STUDY.shindan&&(STUDY.shindan.p.find(x=>x[0]===p.key)||[])[2])||STUDY.notes[p.en]||line(p))}</span><div class="acts"><button class="btn" data-card="${p.id}">経歴</button><a class="btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.en+' highlights')}">動画を見る</a></div></div><div class="acts"><button class="btn" id="hnO">小ネタを読む</button>${sd||''}</div>`
    :`<h2>推し選手</h2>${sd||''}`;
   if($('shGo'))$('shGo').onclick=shinGo;if($('hnO'))$('hnO').onclick=hanaGo;
   const n=new Date();$('tdH').textContent=`今日（${n.getMonth()+1}月${n.getDate()}日）生まれ`;$('tdL').innerHTML=bdList(n.getMonth()+1,n.getDate());
@@ -1823,11 +1823,11 @@ function hNew(){const mx=(n=>n>6?1:n>3?2:3)(hDue().length);const D=hDist(),me=HD
 const hDue=()=>{const d=hDay();return Object.keys(HK.k).filter(k=>HM.has(k)&&HK.k[k][1]<=d).sort((a,b)=>HK.k[a][1]-HK.k[b][1]).map(k=>HM.get(k))};
 const hKnown=()=>Object.keys(HK.k).filter(k=>HM.has(k)&&HK.k[k][0]>=4).length,hRead=()=>Object.keys(HK.k).filter(k=>HM.has(k)).length;
 const hOf=p=>HS.filter(h=>h.ps.includes(p)),hDone=()=>HK.d===dkey();
-function hPaint(){const n=Math.min(6,hDue().length),nx=hNew().length;$('hnB').innerHTML=`今日の話<small>${hDone()?n?`復習 ${n}問`:'読んだ':n?`復習 ${n}問と、新しい話 ${nx}つ`:nx?`新しい話 ${nx}つ`:'すべて読んだ'}</small>`}
+function hPaint(){const n=Math.min(6,hDue().length),nx=hNew().length;$('hnB').innerHTML=`小ネタ<small>${hDone()?n?`復習 ${n}問`:'読んだ':n?`復習 ${n}問と、新しいネタ ${nx}つ`:nx?`新しいネタ ${nx}つ`:'すべて読んだ'}</small>`}
 /* q=復習 → r=読む → c=読んだばかりの話を聞く */
-function hanaGo(){MF='home';openM('hana','今日の話',{again:hanaGo});M.on=hOn;const du=hDue().slice(0,6),nw=hNew();
+function hanaGo(){MF='home';openM('hana','小ネタ',{again:hanaGo});M.on=hOn;const du=hDue().slice(0,6),nw=hNew();
   M.s=[...du.map(h=>['q',h]),...nw.map(h=>['r',h]),...nw.map(h=>['c',h])];M.i=0;M.nw=nw;M.miss=[];M.ok=0;M.n=0;M.s.length?hShow():hList()}
-const hHead=()=>`<p class="hint" style="margin:0 0 6px">${M.s[M.i][0]==='r'?'新しい話':M.s[M.i][0]==='q'?'前に読んだ話':'いま読んだ話'}　${M.i+1} / ${M.s.length}</p>`;
+const hHead=()=>`<p class="hint" style="margin:0 0 6px">${M.s[M.i][0]==='r'?'新しいネタ':M.s[M.i][0]==='q'?'前に読んだネタ':'いま読んだネタ'}　${M.i+1} / ${M.s.length}</p>`;
 const hBody=h=>h.tri?`<div class="qq">${esc(h.q)}</div>${h.fig?figSvg(h.fig):''}<p><b>${esc(h.a)}</b></p><p style="margin:0">${esc(h.x)}</p>`:`${h.ps.length?`<p style="margin:0 0 4px">${h.ps.map(lk).join('、')}</p>`:''}<div class="qq" style="margin-bottom:8px">${esc(h.t)}</div><p style="margin:0;font-size:17px;line-height:1.8">${esc(h.x)}</p>`;
 function hShow(){const [k,h]=M.s[M.i];window.scrollTo(0,0);
   if(k==='r'){$('mB').innerHTML=`<div class="card">${hHead()}${hBody(h)}<button class="btn main wide gap" data-a="nx">次へ</button></div>`;return}
@@ -1843,17 +1843,17 @@ function hAns(v){if(M.done)return;const [k,h]=M.s[M.i],a=M.a,ok=v===a.a;M.done=t
   if(ok&&a.p)collect(a.p);if(M.s.slice(M.i+1).every(x=>M.miss.includes(x[1]))&&!M.s.slice(M.i+1).some(x=>x[0]==='r'))hFin();hSave();
   $('hE').innerHTML=`<div class="exh gap" style="color:${ok?'var(--ok)':'var(--warn)'}">${ok?'正解':'不正解'}</div>${ok?'':`<p>正解は<b>${esc(a.a)}</b></p>`}${k==='q'||!ok?`<p>${esc(h.x)}</p>`:''}<button class="btn main wide" data-a="nx">${M.i+1<M.s.length?'次へ':'終わる'}</button>`;
   $('hE').lastChild.focus({preventScroll:true});$('hE').scrollIntoView({block:'nearest'})}
-/* 読んだ話を全部聞かれたところで、その日の分は終わり */
+/* 読んだネタを全部聞かれたところで、その日の分は終わり */
 function hFin(){if(M.fin)return;M.fin=1;if(!hDone()){HK.d=dkey();if(S.last!==dkey()){S.streak=S.last===dkey(-1)?S.streak+1:1;S.last=dkey();saveS()}}if(M.nw.length&&!M.miss.length)M.card=1}
 function hEnd(){if(M.card){M.card=0;earn('hana',1)}const p=BYKEY.get(cfg.op),l=p?hOf(p):[],n=l.filter(h=>HK.k[h.id]).length,du=hDue().length;
-  $('mB').innerHTML=`<div class="card"><div class="win">今日はここまで</div>${eMsg()}<ul class="lst"><li><div>連続</div><span>${S.streak}日</span></li><li><div>読んだ話</div><span>${hRead()} / ${HS.length}</span></li><li><div>覚えた話</div><span>${hKnown()}</span></li>${p?`<li><div>${esc(p.ja)}の話</div><span>${n} / ${l.length}</span></li>`:''}</ul>
-   ${p?'':'<p class="gap" style="margin-bottom:0">推しを決めると、その選手に近い話から読める。</p>'}
-   <div class="acts">${du||hNew().length?`<button class="btn main" data-a="again">${du?'続ける':'もっと読む'}</button>`:''}<button class="btn" data-a="ls">読んだ話</button>${p?'':'<button class="btn" data-a="sh">推し診断</button>'}<button class="btn sub" data-a="quit">戻る</button></div></div>`;window.scrollTo(0,0)}
+  $('mB').innerHTML=`<div class="card"><div class="win">今日はここまで</div>${eMsg()}<ul class="lst"><li><div>連続</div><span>${S.streak}日</span></li><li><div>読んだネタ</div><span>${hRead()} / ${HS.length}</span></li><li><div>覚えたネタ</div><span>${hKnown()}</span></li>${p?`<li><div>${esc(p.ja)}のネタ</div><span>${n} / ${l.length}</span></li>`:''}</ul>
+   ${p?'':'<p class="gap" style="margin-bottom:0">推しを決めると、その選手に近いネタから読める。</p>'}
+   <div class="acts">${du||hNew().length?`<button class="btn main" data-a="again">${du?'続ける':'もっと読む'}</button>`:''}<button class="btn" data-a="ls">読んだネタ</button>${p?'':'<button class="btn" data-a="sh">推し診断</button>'}<button class="btn sub" data-a="quit">戻る</button></div></div>`;window.scrollTo(0,0)}
 function hList(){const l=Object.keys(HK.k).reverse().map(k=>HM.get(k)).filter(Boolean),g=[['選手',l.filter(h=>!h.tri)],['ルールと見かた',l.filter(h=>h.tri)]];
   $('mB').innerHTML=g.map(([n,x])=>x.length?`<div class="card dl"><h2>${n} <span class="num">${x.length}</span></h2>${x.map(h=>`<details><summary>${esc(h.t)}</summary><p>${h.tri?`<b>${esc(h.a)}</b><br>`:''}${esc(h.x)}</p>${h.ps.length?`<p>${h.ps.map(lk).join('、')}</p>`:''}</details>`).join('')}</div>`:'').join('')+'<button class="btn wide" data-a="quit">戻る</button>';window.scrollTo(0,0)}
 function hOn(a,v){if(a==='an')hAns(v);else if(a==='pass')hAns('');else if(a==='ls')hList();else if(a==='sh')shinGo();else if(a==='nx'){if(M.s[M.i][0]!=='r'&&!M.done)return;if(M.s[M.i][0]==='r'){const h=M.s[M.i][1];if(!HK.k[h.id]){HK.k[h.id]=[0,hDay()+1];hSave()}}M.i++;M.i<M.s.length?hShow():hEnd()}}
-/* 選手紹介に出す、その選手の読んだ話 */
-const hCard=p=>{const l=hOf(p).filter(h=>!h.rel),r=l.filter(h=>HK.k[h.id]);return r.length?`<h2>読んだ話 ${r.length} / ${l.length}</h2>${r.map(h=>`<p><b>${esc(h.t)}</b><br>${esc(h.x)}</p>`).join('')}`:''};
+/* 選手紹介に出す、その選手の読んだネタ */
+const hCard=p=>{const l=hOf(p).filter(h=>!h.rel),r=l.filter(h=>HK.k[h.id]);return r.length?`<h2>読んだネタ ${r.length} / ${l.length}</h2>${r.map(h=>`<p><b>${esc(h.t)}</b><br>${esc(h.x)}</p>`).join('')}`:''};
 $('hnB').onclick=hanaGo;
 paintOshi();syncSetup();
 
