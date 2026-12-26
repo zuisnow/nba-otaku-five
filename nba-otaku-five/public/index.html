@@ -741,11 +741,13 @@ const PK=load('otaku5draw',{n:0,day:'',c:{},all:0});let EMSG='';
 /* k=ゲーム n=枚数。1日の上限はなし */
 let PT=0;   // もらったら結果を見せてから自動でカードの画面へ
 function earn(k,n,g){if(!(n>0))return;PK.n+=n;if(g)(PK.g=PK.g||[]).push(g);delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`;syncPack();clearTimeout(PT);PT=setTimeout(openPack,1000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
-/* 弱いCPUには3勝ごとに1枚。k=ゲーム */
+/* CPUに勝ったとき。強さごとに [何勝ごと, 枚数, 1枚に保証するランク]。すぐ終わるドボンは少なめ */
+const CPW={vs:[0,[3,1,0],[2,1,0],[1,1,0],[1,2,1],[1,3,2]],dobon:[0,[3,1,0],[2,1,0],[1,1,0],[1,1,1],[1,2,1]]};
 const WK=load('otaku5weak',{});
-function weak(k){WK[k]=(WK[k]||0)+1;const r=3-WK[k];if(r<=0){WK[k]=0;earn(k,1)}else EMSG=`あと${r}勝でカード1枚`;store('otaku5weak',WK)}
+const cpTx=(k,v)=>{const [w,n,g]=CPW[k][v];return `${w>1?`${w}勝ごとに`:'勝つと'}カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`};
+function cpWin(k,v){const [w,n,g]=CPW[k][v],i=k+v;if(w>1){WK[i]=(WK[i]||0)+1;const r=w-WK[i];if(r>0)EMSG=`あと${r}勝でカード${n}枚`;else{WK[i]=0;earn(k,n,g)}store('otaku5weak',WK)}else earn(k,n,g)}
 /* 対戦のカード。sp=1台で2人のときの条件を満たしたか */
-function vsEarn(g,w,sp){if(g.net){if(w===g.net.seat)earn('vs',1)}else if(g.cpu){if(w===0)g.lvl>=3?earn('vs',1):weak('vs')}else if(sp)earn('vs',1)}
+function vsEarn(g,w,sp){if(g.net){if(w===g.net.seat)earn('vs',1)}else if(g.cpu){if(w===0)cpWin('vs',g.lvl)}else if(sp)earn('vs',1)}
 const eMsg=()=>{const m=EMSG;EMSG='';return m?`<div class="msg info">${m}</div>`:''};
 const dayPack=()=>{};
 function syncPack(){document.querySelectorAll('[data-pack]').forEach(b=>{b.textContent=`カードをめくる（${PK.n}）`;b.classList.toggle('hide',!PK.n)})}
@@ -1158,12 +1160,12 @@ function lkEnd(t,w){const n=M.c.length-2,m=M.pth.length-2,one=w&&!M.ms;if(w&&n<=
 
 /* ---------- ドボンゲーム ---------- */
 const DB=[['ダンクの数（1996年から）',p=>p.dk,p=>comma(p.dk)+'本'],['身長',p=>p.cm,p=>p.cm+'cm'],['体重',p=>p.kg,p=>p.kg+'kg'],['通算得点',p=>p.pts,p=>comma(p.pts)+'点'],['3Pの成功数',p=>p.tpm,p=>comma(p.tpm)+'本'],['通算ファウル',p=>p.pf,p=>comma(p.pf)+'回'],['在籍した球団の数',p=>p.tm.length,p=>p.tm.length+'球団'],['オールスターの回数',p=>p.as,p=>p.as+'回'],['外したフリースロー',p=>p.mft,p=>comma(p.mft)+'本'],['通算アシスト',p=>p.ast,p=>comma(p.ast)+'本'],['通算リバウンド',p=>p.reb,p=>comma(p.reb)+'本'],['出場試合',p=>p.g,p=>comma(p.g)+'試合'],['平均得点',p=>p.ppg,p=>p.ppg.toFixed(1)+'点'],['自己最高の平均得点',p=>p.hi,p=>p.hi.toFixed(1)+'点'],['優勝回数',p=>p.rg,p=>p.rg+'回'],['トリプルダブル',p=>p.td,p=>p.td+'回'],['年齢（生まれが早いほど上）',p=>-p.bd.replace(/-/g,''),born]];
-GAME.dobon=()=>{openM('dobon','ドボンゲーム',{again:GAME.dobon});mB(`<div class="card"><p style="margin-top:0">1位を選んだら負け</p><div class="acts"><button class="btn main" data-a="go" data-v="0">CPUと</button><button class="btn" data-a="go" data-v="1">2人で交代</button></div></div>`);
-  M.on=(a,v)=>{if(a==='go'){let d,q;for(let i=0;i<300;i++){d=rnd(DB);q=shuffle(NEW(FAME[Math.min(3,cfg.lvl+1)],cfg.lvl<3)).slice(0,8);const s=q.map(d[1]).sort((x,y)=>y-x);if(s[0]>s[1])break}M.d=d;M.q=q;M.two=+v;M.out=[];M.turn=0;M.t1=q.slice().sort((x,y)=>d[1](y)-d[1](x))[0];dbP()}if(a==='x'&&!M.busy)dbX(M.q[+v])}};
+GAME.dobon=()=>{openM('dobon','ドボンゲーム',{again:GAME.dobon});mB(`<div class="card"><p style="margin-top:0">1位を選んだら負け</p><h2>CPUの強さ</h2><div class="seg lv">${LV.slice(1).map((n,i)=>`<button data-a="lv" data-v="${i+1}" aria-pressed="${i+1===cfg.lvl}">${n}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">${cpTx('dobon',cfg.lvl)}</p><div class="acts"><button class="btn main" data-a="go" data-v="0">CPUと</button><button class="btn" data-a="go" data-v="1">2人で交代</button></div></div>`);
+  M.on=(a,v)=>{if(a==='lv'){cfg.lvl=+v;return GAME.dobon()}if(a==='go'){let d,q;for(let i=0;i<300;i++){d=rnd(DB);q=shuffle(NEW(FAME[Math.min(3,cfg.lvl+1)],cfg.lvl<3)).slice(0,8);const s=q.map(d[1]).sort((x,y)=>y-x);if(s[0]>s[1])break}M.d=d;M.q=q;M.two=+v;M.out=[];M.turn=0;M.t1=q.slice().sort((x,y)=>d[1](y)-d[1](x))[0];dbP()}if(a==='x'&&!M.busy)dbX(M.q[+v])}};
 const dbN=i=>M.two?`プレイヤー${i+1}`:i?'CPU':'あなた';
 function dbP(){const end=M.lose!==undefined&&M.lose!==null;mB(`<div class="card"><div class="qq">${M.d[0]}</div>${end?'':`<p style="margin-top:0"><b>${dbN(M.turn)}の番</b></p>`}<div class="g8">${M.q.map((p,i)=>{const o=M.out.includes(p);return `<button data-a="x" data-v="${i}" ${o||end?'disabled':''} class="${o||end?(p===M.t1?'ng':'op'):''}">${esc(p.ja)}<small>${o||end?M.d[2](p):''}</small></button>`}).join('')}</div>${end?mEnd(`${dbN(M.lose)}がドボン`,`1位は ${lk(M.t1)}（${M.d[2](M.t1)}）`):''}</div>`)}
-function dbX(p){M.out.push(p);if(!M.turn||M.two)collect(p);if(p===M.t1){M.lose=M.turn;if(M.lose&&!M.two)cfg.lvl>=2?earn('dobon',1):weak('dobon');return dbP()}
-  if(M.out.length===7){M.turn=1-M.turn;M.lose=M.turn;if(M.two)earn('dobon',1);else if(M.lose)cfg.lvl>=2?earn('dobon',1):weak('dobon');M.out.push(M.t1);return dbP()}
+function dbX(p){M.out.push(p);if(!M.turn||M.two)collect(p);if(p===M.t1){M.lose=M.turn;if(M.lose&&!M.two)cpWin('dobon',cfg.lvl);return dbP()}
+  if(M.out.length===7){M.turn=1-M.turn;M.lose=M.turn;if(M.two)earn('dobon',1);else if(M.lose)cpWin('dobon',cfg.lvl);M.out.push(M.t1);return dbP()}
   M.turn=1-M.turn;dbP();if(!M.two&&M.turn){M.busy=1;later(()=>{M.busy=0;const l=M.q.filter(x=>!M.out.includes(x)),nz=[0,.9,.6,.4,.22,.08][cfg.lvl],mx=Math.max(...l.map(M.d[1]))||1;dbX(l.map(x=>[(M.d[1](x)-Math.min(...l.map(M.d[1])))/((mx-Math.min(...l.map(M.d[1])))||1)+(Math.random()*2-1)*nz,x]).sort((a,b)=>a[0]-b[0])[0][1])},900)}}
 
 /* ---------- TOP10を当てろ ---------- */
@@ -1330,7 +1332,7 @@ function syncSetup(){
   for(const b of $('modeSeg').children)b.setAttribute('aria-pressed',b.dataset.v===cfg.mode);
   $('typeHint').textContent=golf?'5人の合計を目標に近づけたら勝ち':'交互に指名。82試合やって勝った数で勝負';
   $('lvlSeg').innerHTML=lvBtns(cfg.lvl);$('tierSeg').innerHTML=lvBtns(cfg.tier);
-  const rc=REC[cfg.type+cfg.lvl];$('recTx').textContent=rc?`${rc[0]}勝${rc[1]}敗${rc[2]?rc[2]+'分':''}`:'';
+  const rc=REC[cfg.type+cfg.lvl];$('recTx').textContent=cpTx('vs',cfg.lvl)+(rc?`　${rc[0]}勝${rc[1]}敗${rc[2]?rc[2]+'分':''}`:'');
   for(const [a,b] of [['golfBox',golf],['golfOpt',golf],['draftBox',!golf],['draftOpt',!golf]])$(a).classList.toggle('hide',!b);
   $('lvlBox').classList.toggle('hide',cfg.mode!=='cpu');$('n2box').classList.toggle('hide',cfg.mode!=='pvp');$('n1lab').textContent=cfg.mode==='pvp'?'プレイヤー1':'あなたの名前';
   const T=TOPICS.filter(t=>t.lv===cfg.tier),L=POOLS.filter(t=>t.lv===cfg.tier),op=(l,v)=>`<option value="rand">おまかせ</option>`+l.map(t=>`<option value="${t.k}">${esc(t.name)}</option>`).join('');
