@@ -176,7 +176,7 @@ p:empty,small:empty{display:none!important}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .rl{min-width:0;font-size:12px}.duo .rl b{font-size:42px}.qg{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:12px 0;min-height:46px;cursor:pointer}.qg::after{content:"＋"}.qg[aria-expanded=true]::after{content:"−"}
 .cg button>span{display:block;font-size:11.5px;font-weight:700;line-height:1.3;margin-top:4px;color:var(--ink)}
 .start{display:grid;gap:10px;align-content:end;min-height:calc(100svh - 130px)}#modeTab{min-height:calc(100svh - 240px)}.start>[data-go]{border:2px solid var(--line);border-radius:14px;min-height:62px;background:var(--panel);color:var(--ink);font:inherit;font-size:19px;font-weight:900;cursor:pointer}.start>[data-go]:focus-visible{outline:3px solid var(--p2);outline-offset:2px}.logo{align-self:center;text-align:center;font:400 72px/1.06 var(--nf);margin:20px 0 34px}
-.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}#rOt:not(:empty){margin-top:14px}.ots{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:12px;align-items:center;margin:4px 0 10px;font-size:14px}.ots span:last-child{text-align:right}.ots b{font:400 44px/1.1 var(--nf)}.ots i{font-style:normal}.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#kM button{font-size:14px}#pkPt details{border-top:0}
+.kh{font-size:15px!important;margin:18px 0 8px!important}#kFree{margin-bottom:4px;background:var(--panel)}#ttl{cursor:pointer}.stk{margin:0 0 14px;text-align:center;font-weight:700}.stk b{font-size:52px;line-height:1.1;font-weight:400;margin-right:6px}#rOt:not(:empty){margin-top:14px}.ots{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:12px;align-items:center;margin:4px 0 10px;font-size:14px}.ots span:last-child{text-align:right}.ots b{font:400 44px/1.1 var(--nf)}.ots i{font-style:normal}.otd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}#kM button{font-size:14px}#pkPt details{border-top:0}
 .dr{position:relative;background:radial-gradient(circle at 50% 26%,#4a3a30,#14100e 62%);color:#fff;padding:26px 20px calc(26px + env(safe-area-inset-bottom))}.dr .x{color:#fff;z-index:2}.drc{width:min(64vw,260px);margin:0 auto}.drc .bk{width:100%;aspect-ratio:100/140;border:0;cursor:pointer;color:#e6bf8c;background:repeating-linear-gradient(45deg,#1d1714 0 12px,#2a211c 12px 24px);clip-path:polygon(9% 0,100% 0,100% 93.5%,91% 100%,0 100%,0 6.5%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 38px/1.05 var(--nf)}.drc .bk small{font:700 13px/1 "Zen Kaku Gothic New",sans-serif;color:#fff}.drc.op{animation:flp .45s}@keyframes flp{from{transform:perspective(700px) rotateY(90deg)}}.rare .drc.op{animation:flp .45s,glo 1.6s .45s infinite alternate}@keyframes glo{from{filter:drop-shadow(0 0 4px #ffd97a)}to{filter:drop-shadow(0 0 26px #ffd97a)}}@media(prefers-reduced-motion:reduce){.drc.op,.rare .drc.op{animation:none}}
 .drt{text-align:center;margin:12px 0 0;font-weight:900;color:#ffc72c}.drn{display:block;text-align:center;font-size:23px;font-weight:900}.dr ul{margin:12px 0 0;padding:0;list-style:none}.dr li{border-top:1px solid #ffffff2e;padding:7px 0;font-size:14.5px;line-height:1.5}.dr .btn:not(.main){color:#fff;border-color:#ffffffa0;background:none}
 .drc .no{aspect-ratio:100/140;display:flex;align-items:center;justify-content:center;background:#ffffff14;border-radius:10px;color:#e8dfd4}.dr .acts{justify-content:center}.dr label.btn{display:inline-flex;align-items:center;cursor:pointer}.vs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}.vs button{border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink);padding:5px;cursor:pointer;font-family:inherit;min-height:44px}.dr .vs button{border-color:#ffffff40;color:#fff}.dr .vs button[aria-pressed=true]{border-color:#ffc72c}.vs small{display:block;font-size:10.5px;margin-top:2px}.drs{text-align:center;margin:2px 0 0;font-size:14px;color:#e8dfd4}.askb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lst li span b.y{color:var(--ok)}
@@ -249,12 +249,9 @@ p:empty,small:empty{display:none!important}
   <div id="kikTab" class="hide"><button class="btn wide" id="kFree"></button><div id="kgBox"><div id="kG"></div></div><div id="kD"></div></div>
   <div id="whoTab" class="hide"><div class="card"><div class="seg lv" id="wlvSeg"></div><button class="btn main wide gap" id="whoFree">始める</button><p class="hint" id="whoRec" style="margin:10px 0 0"></p></div></div>
 
-  <div id="studyTab" class="hide"><div class="card">
-    <div class="stat3"><div><b id="stStreak">0</b><span class="hint">日連続</span></div><div><b id="stOk">0</b><span class="hint">正解</span></div><div><b id="stRate">–</b><span class="hint">正解率</span></div></div>
-    <button class="btn main wide" id="dayBtn"></button>
-    <div class="acts"><button class="btn" id="endBtn">どんどん解く</button><button class="btn" id="revBtn"></button></div></div>
-    <div class="card"><h2>難しさ</h2><div class="seg lv" id="slvSeg"></div><h2 class="gap">ジャンル</h2><div class="seg" id="scatSeg"></div></div>
-    <div class="card" id="genCard"><h2>正解率</h2><div id="genBox"></div></div>
+  <div id="studyTab" class="hide"><div class="card"><p class="stk"><b class="num" id="stStreak">0</b>日連続</p>
+    <button class="btn main wide" id="dayBtn">クイズ</button><button class="btn wide gap" id="revBtn"></button></div>
+    <div class="card"><h2>ジャンル</h2><div class="seg" id="scatSeg"></div></div>
   </div>
 
   <div id="dexTab" class="hide"><button class="btn main wide" data-pack style="margin-bottom:12px"></button>
@@ -1513,7 +1510,7 @@ function cmp(q,val,fmt,gap,ex,low,ok){return ()=>{
   for(let k=0;k<60;k++){const c=pick(F,4).sort((a,b)=>low?val(a)-val(b):val(b)-val(a));if(c.length<4||Math.abs(val(c[0])-val(c[1]))<g)continue;
     return mk('データ',q,c[0].ja,c.slice(1).map(p=>p.ja),ex,c.map(p=>[p.ja,fmt(p)]),c[0])}return null}}
 /* 推しチームを選んでいるときは、その球団の選手だけで出題できる */
-function pool(){if(S.cat==='推し'&&cfg.oshi&&Q&&Q.kind==='end'){const l=P.filter(p=>p.tm.includes(cfg.oshi)&&(p.hasJa||p.g>=300)),n=[20,40,70,120,9999][S.lv-1];return l.sort((a,b)=>b.as*200+b.g-a.as*200-a.g).slice(0,n)}return FAME[S.lv]}
+function pool(){if(S.cat==='推し'&&cfg.oshi){const l=P.filter(p=>p.tm.includes(cfg.oshi)&&(p.hasJa||p.g>=300)),n=[20,40,70,120,9999][S.lv-1];return l.sort((a,b)=>b.as*200+b.g-a.as*200-a.g).slice(0,n)}return FAME[S.lv]}
 const GENS=[
  ['選手',()=>{const p=rnd(pool().filter(p=>p.cur));return mk('選手',`${p.ja}が今シーズン所属している球団は？`,tname(p.cur),pick(Object.keys(TEAMS).filter(t=>t!==p.cur&&(S.lv<4||p.tm.includes(t)||Math.random()<.4)),3).map(tname),
    p.tm.length>1?`NBAでの在籍は${p.tm.map(tname).join('→')}。`:`デビューからずっと${tname(p.cur)}でプレーしている。`,null,p)}],
@@ -1554,7 +1551,9 @@ const GENS=[
 const qid=q=>q.q+'|'+q.ch[q.a];
 function fromTrivia(cat,had){
   if(cat==='推し')return null;
-  const lv={1:[1],2:[1,2],3:[2],4:[2,3],5:[3]}[S.lv],c=shuffle(STUDY.trivia.filter(t=>lv.includes(t.lv)&&(cat==='すべて'||t.cat===cat))).map(t=>[S.seen[t.q]||0,t]).sort((a,b)=>a[0]-b[0]);
+  const lv={1:[1],2:[1,2],3:[2],4:[2,3],5:[3]}[S.lv],mid=lv.reduce((a,b)=>a+b)/lv.length,l=shuffle(STUDY.trivia.filter(t=>cat==='すべて'||t.cat===cat));
+  /* レベルに合う問題から出し、足りなければ近いレベルで補う */
+  const c=l.map(t=>[(lv.includes(t.lv)?0:1000*Math.abs(t.lv-mid))+(S.seen[t.q]||0),t]).sort((a,b)=>a[0]-b[0]);
   for(const [,t] of c){const q=mk(t.cat,t.q,t.ch[0],t.ch.slice(1),t.ex);if(q&&t.fig)q.fig=t.fig;if(q&&!had.has(t.q))return q}return null}
 function fromData(cat,had){const g=GENS.filter(g=>cat==='すべて'||cat==='推し'&&/選手|データ/.test(g[0])||g[0]===cat);if(!g.length)return null;
   for(let k=0;k<40;k++){let q=null;try{q=rnd(g)[1]()}catch(e){}if(q&&!had.has(qid(q)))return q}return null}
@@ -1572,7 +1571,7 @@ $('qAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   const q=Q.qs[Q.i],i=+b.dataset.i,ok=i===q.a;Q.done=true;Q.marks.push(ok);S.all++;if(ok)S.ok++;const c=S.cats[q.cat]=S.cats[q.cat]||[0,0];c[1]++;if(ok){c[0]++;if(q.k)collect(BYKEY.get(q.k))}
   S.seen[q.q]=(S.seen[q.q]||0)+1;const ks=Object.keys(S.seen);if(ks.length>600)for(const k of ks.slice(0,200))delete S.seen[k];
   S.wrong=S.wrong.filter(w=>qid(w)!==qid(q));if(!ok){S.wrong.push(q);S.wrong=S.wrong.slice(-100)}
-  if(Q.kind==='day'){S.day.i=Q.i+1;S.day.marks=Q.marks;if(S.day.i>=Q.qs.length&&!S.day.done){S.day.done=true;S.streak=S.last===dkey(-1)?S.streak+1:S.last===dkey()?S.streak:1;S.last=dkey()}}
+  if(Q.kind==='day'){S.day.i=Q.i+1;S.day.marks=Q.marks;if(S.day.i>=Q.qs.length&&!S.day.done){S.day.done=true;const o=Q.marks.filter(Boolean).length/Q.qs.length;Q.first=S.last!==dkey();S.lv=Math.max(1,Math.min(5,S.lv+(o>=.8?1:o<=.4?-1:0)));S.streak=S.last===dkey(-1)?S.streak+1:S.last===dkey()?S.streak:1;S.last=dkey()}}
   saveS();
   [...$('qAns').children].forEach((x,k)=>{x.disabled=true;if(k===q.a){x.classList.add('ok');x.lastChild.textContent='○'}else if(k===i){x.classList.add('ng');x.lastChild.textContent='×'}});
   $('qEx').innerHTML=`<div class="exh" style="color:${ok?'var(--ok)':'var(--warn)'}">${ok?'正解':'不正解'}</div>${ok?'':`<p>正解は<b>${esc(q.ch[q.a])}</b></p>`}${q.ex?`<p>${esc(q.ex)}</p>`:''}${q.rows?`<table>${q.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="r">${esc(r[1])}</td></tr>`).join('')}</table>`:''}${q.note?`<p style="margin:12px 0 0">${esc(q.note)}</p>`:''}${q.k&&BYKEY.has(q.k)?`<p style="margin:10px 0 0">${lk(BYKEY.get(q.k))}の経歴</p>`:''}`;
@@ -1581,28 +1580,24 @@ $('qAns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('qNext').addEventListener('click',()=>{if(!Q||!Q.done&&!Q.over)return;if(Q.over)return backStudy();Q.i++;nextQ()});
 function quizEnd(){
   const n=Q.marks.length,ok=Q.marks.filter(Boolean).length;if(!n)return backStudy();
-  Q.over=true;$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
-  $('qEx').innerHTML=`<div class="win">${ok} / ${n}問 正解</div>${Q.kind==='day'?`<p>今日の10問 ${S.streak}日連続</p>`:''}${eMsg()}`;
+  Q.over=true;if(Q.first&&ok>=8)earn('study',1);$('qCard').classList.add('hide');$('qNo').textContent='結果';paintMarks();
+  $('qEx').innerHTML=`<div class="win">${ok} / ${n}問 正解</div>${Q.first?`<p>${S.streak}日連続</p>`:''}${eMsg()}`;
   if(PK.n)$('qEx').insertAdjacentHTML('beforeend','<button class="btn wide" data-pack></button>');syncPack();
   $('qEx').classList.remove('hide');$('qNext').classList.remove('hide');$('qNext').textContent='戻る';window.scrollTo(0,0)}
 function backStudy(){Q=null;backTo('study')}
 $('qQuit').addEventListener('click',()=>{if(Q&&!Q.over&&Q.kind!=='day'&&Q.marks.length)return quizEnd();backStudy()});
 function syncStudy(){
-  const live=S.last===dkey()||S.last===dkey(-1),d=S.day&&S.day.key===dkey()?S.day:null,w=S.wrong.length;
-  $('stStreak').textContent=live?S.streak:0;$('stOk').textContent=S.ok;$('stRate').textContent=S.all?Math.round(S.ok/S.all*100)+'%':'–';
-  $('dayBtn').textContent=d&&d.done?`今日の10問（${d.marks.filter(Boolean).length}問正解）`:d&&d.i?`今日の10問の続き`:'今日の10問';$('dayBtn').disabled=!!(d&&d.done);
+  const live=S.last===dkey()||S.last===dkey(-1),w=S.wrong.length;
+  $('stStreak').textContent=live?S.streak:0;
   $('revBtn').textContent=w?`復習（${w}問）`:'復習なし';$('revBtn').disabled=!w;
-  $('slvSeg').innerHTML=lvBtns(S.lv);if(S.cat==='推し'&&!cfg.oshi)S.cat='すべて';
-  $('scatSeg').innerHTML=['すべて',...SCATS,...(cfg.oshi?['推し']:[])].map(c=>`<button data-v="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');
-  $('genCard').classList.toggle('hide',!S.all);
-  $('genBox').innerHTML=SCATS.filter(c=>S.cats[c]).map(c=>{const [a,b]=S.cats[c];return `<div class="gen"><span>${c}</span><div class="t"><i style="width:${a/b*100}%"></i></div><span>${Math.round(a/b*100)}%（${a}/${b}）</span></div>`}).join('')}
+  if(S.cat==='推し'&&!cfg.oshi)S.cat='すべて';
+  $('scatSeg').innerHTML=['すべて',...SCATS,...(cfg.oshi?['推し']:[])].map(c=>`<button data-v="${c}" aria-pressed="${c===S.cat}">${c}</button>`).join('');}
 
-$('slvSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.lv=+b.dataset.v;saveS();syncStudy()}});
 $('scatSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.cat=b.dataset.v;saveS();syncStudy()}});
-$('dayBtn').addEventListener('click',()=>{
-  if(!S.day||S.day.key!==dkey()){const had=new Set(),qs=shuffle([1,1,1,1,1,0,0,0,0,0]).map(t=>makeQ('すべて',had,t)).filter(Boolean);S.day={key:dkey(),qs,i:0,marks:[],done:false};saveS()}
-  if(S.day.done)return syncStudy();openQuiz({kind:'day',qs:S.day.qs})});
-$('endBtn').addEventListener('click',()=>openQuiz({kind:'end',qs:[]}));
+/* 10問で1セット。途中でやめたら続きから。その日最初に解き終えたセットで連続記録とカードがつく */
+$('dayBtn').addEventListener('click',()=>{const d=S.day;
+  if(!d||d.done||d.key!==dkey()||d.cat!==S.cat){const had=new Set(),qs=shuffle([1,1,1,1,1,0,0,0,0,0]).map(t=>makeQ(S.cat,had,t)).filter(Boolean);S.day={key:dkey(),cat:S.cat,qs,i:0,marks:[],done:false};saveS()}
+  if(S.day.qs.length)openQuiz({kind:'day',qs:S.day.qs})});
 $('revBtn').addEventListener('click',()=>{if(S.wrong.length)openQuiz({kind:'rev',qs:pick(S.wrong,10)})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('studyTab').classList.contains('hide'))syncStudy()}); // 日付が変わったときのため
 paintOshi();syncSetup();
