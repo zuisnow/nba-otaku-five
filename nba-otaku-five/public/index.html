@@ -1264,14 +1264,16 @@ function renderLineups(valFn,rounds){
 }
 
 /* ================= GOLF ================= */
+/* 使える選手に条件があるお題の説明 */
+const okTx=t=>t.k==='dk'?'1996-97以降にデビューした選手だけ（それより前はダンクの記録がない）':/現役/.test(t.name)?'現役選手だけ':/^今(季|年)/.test(t.name)?'今季3試合以上の選手だけ':/フリースロー|3P成功率/.test(t.name)?'通算100本以上打った選手だけ':'';
 function startGolf(sp,net){
   const topic=TOPICS.find(t=>t.k===sp.topic),target=sp.target;
   G=Object.assign(baseState(sp,net),{type:'golf',topic,target,teams:sp.teams,round:0,hide:!!sp.hide,bust:!!sp.bust,seq:[0,1],accept:golfAccept});
-  G.askText=()=>`${TEAMS[G.teams[G.round]][0]}でプレーした選手`;
+  G.askText=()=>`${TEAMS[G.teams[G.round]][0]}でプレーした選手${okTx(topic)?'、'+okTx(topic).replace(/（.*|だけ$/g,''):''}`;
   G.base=()=>POOL[G.teams[G.round]].filter(p=>!topic.ok||topic.ok(p));
   G.listCands=()=>G.base().filter(p=>!G.used.has(p.id)&&fits(p));
   G.check=p=>{const team=G.teams[G.round];
-    if(topic.ok&&!topic.ok(p)){foul(`${esc(p.ja)}はこのお題では使えない`,null);return}
+    if(topic.ok&&!topic.ok(p)){foul(`${esc(p.ja)}は対象外。${esc(okTx(topic)||'この項目の記録がない')}`,null);return}
     if(!p.tm.includes(team)){G.fouls[cur()]++;foul(`ファウル。${esc(p.ja)}は${esc(TEAMS[team][0])}でのプレー経験なし。`,()=>place(p,{protest:true}));return}
     place(p,{})};
   G.giveUp=()=>{const c=G.listCands();golfAccept(c.length?rnd(c):null,{rand:true})};
