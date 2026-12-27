@@ -37,7 +37,7 @@ jobs:
           sed -i "s/^const VERSION = '.*';/const VERSION = 'otaku5-$(date -u +%Y%m%d%H%M)';/" public/sw.js
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add public/players.json public/sw.js
+          git add public/players.json public/attr.json public/sw.js
           git commit -m "NBA OTAKU FIVE: 選手データ自動更新 $(date -u +%Y-%m-%d)"
           git push
 
