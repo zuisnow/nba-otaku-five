@@ -1,6 +1,6 @@
 // NBA OTAKU FIVE service worker
 // 本体と選手データは「ネット優先、だめならキャッシュ」。電波がなくても遊べて、つながれば常に最新になる。
-const VERSION = 'otaku5-202612272330';
+const VERSION = 'otaku5-202612272345';
 const CORE = ['./', 'players.json', 'study.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
@@ -15,6 +15,14 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url), own = u.origin === location.origin;
   if (r.method !== 'GET' || (own && u.pathname.startsWith('/api/'))) return;   // 対戦の通信には触らない
   if (!own && !/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return;
+  if (own && u.pathname.includes('/music/')) {   // 曲は一度読んだら端末に残す
+    e.respondWith((async () => {
+      const c = await caches.open('music-otaku5-1'), hit = await c.match(r.url);
+      if (hit) return hit;
+      const res = await fetch(r); if (res.status === 200) await c.put(r.url, res.clone()); return res;
+    })());
+    return;
+  }
   const fresh = own && (r.mode === 'navigate' || /\/(players|study)\.json$/.test(u.pathname));
   const key = own && r.mode === 'navigate' ? new URL('./', self.registration.scope).href : r;   // 招待リンク ?room= 付きでも同じページ
   e.respondWith((async () => {
