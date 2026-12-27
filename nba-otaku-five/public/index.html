@@ -1985,7 +1985,7 @@ function hList(){MF='dex';openM('hana','小ネタ',{again:hList});$('mQuit').tex
 const hCard=p=>hOf(p).length?`<h2>小ネタ</h2>${hOf(p).map(h=>`<p style="margin-bottom:12px">${hTx(h)}</p>`).join('')}`:'';
 try{localStorage.removeItem('otaku5hana')}catch(e){}
 /* ---------- コインとストア（コインはゲームの中だけのもの） ---------- */
-const CO=load('otaku5coin',{n:300}),coShow=()=>{$('coN').textContent=comma(CO.n)},coSave=()=>{store('otaku5coin',CO);coShow()},coAdd=n=>{CO.n+=n;coSave();return n};
+const CO=load('otaku5coin',{n:0}),coShow=()=>{$('coN').textContent=comma(CO.n)},coSave=()=>{store('otaku5coin',CO);coShow()},coAdd=n=>{CO.n+=n;coSave();return n};
 coShow();
 const coOf=(n,g)=>20*n+30*(g||0);   // カードの枚数と保証ランクに合わせて増える
 /* w=ランクごとの割合（％） g=10回のとき最後の1枚に保証するランク */
@@ -2122,7 +2122,7 @@ setInterval(()=>{if(!N.ws||N.ws.readyState!==1)return;if(Date.now()-N.pong>50000
 const wake=()=>{if(document.visibilityState!=='visible'||!N.code)return;const w=N.ws;
   if(!w||w.readyState>1){N.tries=0;netOpen(N.code);return}
   const t=N.pong;if(w.readyState===1){try{w.send('ping')}catch(e){}setTimeout(()=>{if(N.ws===w&&N.pong===t){N.tries=0;netOpen(N.code)}},4000)}};
-document.addEventListener('visibilitychange',wake);{const f=()=>{if(!document.hidden&&PK.n&&!document.querySelector('dialog[open]')){clearTimeout(PT);PT=setTimeout(openPack,800)}};document.addEventListener('visibilitychange',f);addEventListener('pageshow',f);if(!CO.gf){$('pk').innerHTML=`<div class="dr gft"><p class="drt">プレゼント</p><p class="coin"><i></i><b>5,000</b><span>コイン</span></p><div class="acts"><button class="btn main" id="gfB">受け取る</button></div></div>`;$('gfB').onclick=()=>{if(CO.gf)return;CO.gf=1;coAdd(5000);aPlay(sfxT(0,5));$('pk').close();svPush();f()};if(!$('pk').open)$('pk').showModal()}else f()}addEventListener('online',wake);
+document.addEventListener('visibilitychange',wake);{const f=()=>{if(!document.hidden&&PK.n&&!document.querySelector('dialog[open]')){clearTimeout(PT);PT=setTimeout(openPack,800)}};document.addEventListener('visibilitychange',f);addEventListener('pageshow',f);if(CO.gf){CO.n=Math.max(0,CO.n-5000);delete CO.gf;coSave()}if(!CO.g2){$('pk').innerHTML=`<div class="dr gft"><p class="drt">プレゼント</p><p class="coin"><i></i><b>5,000</b><span>コイン</span></p><div class="acts"><button class="btn main" id="gfB">受け取る</button></div></div>`;$('gfB').onclick=()=>{if(CO.g2)return;CO.g2=1;coAdd(5000);aPlay(sfxT(0,5));$('pk').close();svPush();f()};if(!$('pk').open)$('pk').showModal()}else f()}addEventListener('online',wake);
 { // 招待リンクから来た／途中で閉じた部屋に戻る
   const q=new URLSearchParams(location.search).get('room'),saved=ls.get('otaku5room');
   if(q!==null){try{history.replaceState(null,'',location.pathname)}catch(e){}cfg.tab='play';cfg.mode='online';$('codeIn').value=q.slice(0,5).toUpperCase();syncSetup();
