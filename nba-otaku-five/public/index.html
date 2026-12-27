@@ -1921,7 +1921,7 @@ function lgInfo(){const e=lmNow(),A=lgRows(0),B=lgRows(1),C=lgRows(2),v=(R,x)=>{
 /* 限定戦：シリーズの選手5人と。初めて勝ったときだけ限定カードがもらえる */
 const evM=()=>{const e=lmNow();return {ev:e,n:`限定戦　${e.s.n}`,foe:evFoe(e.s)}};
 function evFoe(s){let b=null,bs=1e9;const go=(i,l,z)=>{if(z>=bs)return;if(i===5){bs=z;b=l.slice();return}for(const c of s.l)if(c.p.ps>>i&1&&!l.some(o=>o.c===c))go(i+1,[...l,{c,t:c.bt}],z+ovr(c,c.bt));{const c=CN.filter(c=>c.bt===5&&c.p.pp===i&&!s.l.some(o=>o.p===c.p)).sort((a,b)=>b.sc-a.sc)[0];go(i+1,[...l,{c,t:5}],z+120)}};go(0,[],0);return b}
-function evWin(m){const s=m.ev.s,l=s.l.filter(c=>c.bt<7),f=l.filter(c=>!has(c)),r=grant(rnd(f.length?f:l));r.tag='限定戦';const a=[r,...lmBonus(s)];EMSG=`限定カード ＋1枚<br>コイン ＋${coAdd(300)}`;setTimeout(()=>{if(!$('pk').open)reveal(a)},1400)}
+function evWin(m){const s=m.ev.s,l=s.l.filter(c=>c.bt<7),f=l.filter(c=>!has(c)),r=grant(rnd(f.length?f:l));r.tag='限定戦';const a=[r,...lmBonus(s)];EMSG=`限定カード ＋1枚<br>コイン ＋${coAdd(300)}`;const w=()=>$('pk').open?setTimeout(w,500):reveal(a);setTimeout(w,1400)}
 /* 図鑑 */
 function lmDex(){const e=lmNow(),L=LIM.filter(s=>s!==e.s&&lmN(s));$('dexE').innerHTML=`<h2>期間限定　${own().filter(c=>c.lim).length} / ${LIM.reduce((a,s)=>a+s.l.length,0)}</h2><p class="lmt"><b>${e.s.n}</b><span>${e.end}　${e.left}</span></p>${lmG(e.s)}${L.map(s=>`<details class="gap"><summary>${s.n}　${lmN(s)} / ${s.l.length}</summary>${lmG(s)}</details>`).join('')}`}
 const ST={t:''};
@@ -2030,7 +2030,7 @@ setInterval(()=>{if(!N.ws||N.ws.readyState!==1)return;if(Date.now()-N.pong>50000
 const wake=()=>{if(document.visibilityState!=='visible'||!N.code)return;const w=N.ws;
   if(!w||w.readyState>1){N.tries=0;netOpen(N.code);return}
   const t=N.pong;if(w.readyState===1){try{w.send('ping')}catch(e){}setTimeout(()=>{if(N.ws===w&&N.pong===t){N.tries=0;netOpen(N.code)}},4000)}};
-document.addEventListener('visibilitychange',wake);addEventListener('online',wake);
+document.addEventListener('visibilitychange',wake);{const f=()=>{if(!document.hidden&&PK.n&&!document.querySelector('dialog[open]')){clearTimeout(PT);PT=setTimeout(openPack,800)}};document.addEventListener('visibilitychange',f);addEventListener('pageshow',f);f()}addEventListener('online',wake);
 { // 招待リンクから来た／途中で閉じた部屋に戻る
   const q=new URLSearchParams(location.search).get('room'),saved=ls.get('otaku5room');
   if(q!==null){try{history.replaceState(null,'',location.pathname)}catch(e){}cfg.tab='play';cfg.mode='online';$('codeIn').value=q.slice(0,5).toUpperCase();syncSetup();
