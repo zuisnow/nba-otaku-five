@@ -817,23 +817,52 @@ function setBonus(){const o=[];for(let go=1;go;){go=0;for(const t in TEAMS){cons
   if(o.length)store('otaku5set',SETS);return o}
 /* もらった枚数ぶんを一度に引く。引いた時点で図鑑に入るので、途中で閉じてもなくならない */
 function openPack(){clearTimeout(PT);if(!PK.n)return;const n=Math.min(PK.n,12),l=[];const G=(PK.g||[]).splice(0,n);PK.n-=n;store('otaku5draw',PK);const gs=shuffle([...G,...Array(n-G.length).fill(0)]);for(const g of gs)l.push(grant(pickCard(g)));reveal([...l,...setBonus()])}
-/* ---- 期間限定の場面と音。音は端末の中で合成する ---- */
-let AX=null;const SND=load('otaku5snd',{on:1});
+/* ---- 確定演出の音楽。楽器の音は端末の中で合成する。カードが出るのは 3.1 秒の頭 ---- */
+let AX=null;const SND=load('otaku5snd',{on:1}),HZ=m=>440*Math.pow(2,(m-69)/12),GO=3.1;
 function aCtx(){if(!SND.on)return null;try{AX=AX||new (window.AudioContext||window.webkitAudioContext)();if(AX.state==='suspended')AX.resume();return AX}catch(e){return null}}
-/* 音を並べて master を返す。止めるときは master を切る */
-function aPlay(f){const c=aCtx();if(!c)return null;const m=c.createGain(),z=c.currentTime+.04;m.gain.value=.55;m.connect(c.destination);
-  const tone=(t,f0,d,v=.3,ty='sine',f1)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,z+t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,z+t+d);g.gain.setValueAtTime(.0001,z+t);g.gain.exponentialRampToValueAtTime(v,z+t+.012);g.gain.exponentialRampToValueAtTime(.0001,z+t+d);o.connect(g);g.connect(m);o.start(z+t);o.stop(z+t+d+.05)},
-   noise=(t,d,v,fr,q=1,ty='bandpass',f1)=>{const n=c.createBufferSource(),b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),a=b.getChannelData(0),w=c.createBiquadFilter(),g=c.createGain();for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;n.buffer=b;w.type=ty;w.Q.value=q;w.frequency.setValueAtTime(fr,z+t);if(f1)w.frequency.exponentialRampToValueAtTime(f1,z+t+d);g.gain.setValueAtTime(v,z+t);g.gain.exponentialRampToValueAtTime(.0001,z+t+d);n.connect(w);w.connect(g);g.connect(m);n.start(z+t)};
-  try{f(tone,noise)}catch(e){}return m}
-const aCut=m=>{if(m&&AX)try{m.gain.setTargetAtTime(0,AX.currentTime,.08)}catch(e){}};
-/* 鈴ひとふり：高い金属音を何本か重ねる */
-const bell=(T,N,t,v)=>{[3150,4210,5330,6480,7900].forEach((f,i)=>T(t+i*.004,f*(1+(Math.random()-.5)*.02),.2-.02*i,v*.09,'triangle'));N(t,.11,v*.3,8200,1.4)};
-const SFX={xmas:(T,N)=>{for(let i=0;i<13;i++){const t=i*.36;bell(T,N,t,i%2?.7:1);bell(T,N,t+.12,.35)}[[784,0],[988,.36],[1175,.72],[1568,1.08]].forEach(([f,t])=>T(3.05+t*.45,f,1.3,.16,'sine'))},
- ny:(T,N)=>{[0,.75,1.5,2.0,2.3,2.55,2.75,2.9].forEach((t,i)=>{T(t,120,.5,.8,'sine',46);N(t,.07,.35,300,.8)});T(3.1,110,1.2,.9,'sine',40);[880,1174,1318,1760].forEach((f,i)=>T(3.1+i*.12,f,1.4,.14,'triangle'))},
- val:(T,N)=>{[0,.85,1.6,2.25,2.8].forEach(t=>{T(t,78,.17,.9,'sine',44);T(t+.2,66,.2,.65,'sine',38)});[659,784,988,1318,1568].forEach((f,i)=>T(3.1+i*.1,f,1.5,.13,'sine'))},
- star:(T,N)=>{for(let i=0;i<24;i++)N(i*.13,.09,.2+i*.012,190,.7);N(1.2,2.2,.13,1100,.5);[[523,0],[523,.16],[523,.32],[784,.48]].forEach(([f,t])=>{T(3.0+t,f,t>.4?1.2:.15,.16,'sawtooth');T(3.0+t,f*1.26,t>.4?1.2:.15,.1,'sawtooth')})},
- hal:(T,N)=>{N(0,3.2,.22,320,3,'bandpass',900);[[220,0],[208,.7],[196,1.4],[185,2.1]].forEach(([f,t])=>{T(t,f,.9,.16,'sawtooth');T(t,f*1.414,.9,.08,'sawtooth')});for(let i=0;i<9;i++)T(.5+i*.3,2500+Math.random()*1600,.06,.05,'square');T(3.1,110,1.4,.3,'sawtooth',55);T(3.1,622,1.3,.12,'triangle')},
- wk:(T,N)=>{[0,.62,1.16,1.62,2.0].forEach(t=>{T(t,150,.13,.9,'sine',62);N(t,.05,.3,700,.8)});N(2.3,.85,.12,500,1,'bandpass',2600);N(3.1,.36,.55,3400,.9);T(3.12,90,.6,.8,'sine',40);[392,523,659,784].forEach((f,i)=>T(3.2+i*.09,f,1,.12,'triangle'))}};
+function aBuild(c,z,f){const m=c.createGain(),k=c.createDynamicsCompressor(),dl=c.createDelay(1),fb=c.createGain(),wt=c.createGain();m.gain.value=.5;m.connect(k);k.connect(c.destination);dl.delayTime.value=.19;fb.gain.value=.3;wt.gain.value=.22;m.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wt);wt.connect(k);
+  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),na=nb.getChannelData(0);for(let i=0;i<na.length;i++)na[i]=Math.random()*2-1;
+  const env=(g,t,d,v,a)=>{g.gain.setValueAtTime(.0001,z+t);g.gain.exponentialRampToValueAtTime(v,z+t+a);g.gain.exponentialRampToValueAtTime(.0001,z+t+d)},
+   T=(t,f0,d,v=.3,ty='sine',f1)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,z+t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,z+t+d);env(g,t,d,v,.012);o.connect(g);g.connect(m);o.start(z+t);o.stop(z+t+d+.05)},
+   N=(t,d,v,fr,q=1,ty='bandpass',f1)=>{const n=c.createBufferSource(),w=c.createBiquadFilter(),g=c.createGain();n.buffer=nb;n.loop=true;w.type=ty;w.Q.value=q;w.frequency.setValueAtTime(fr,z+t);if(f1)w.frequency.exponentialRampToValueAtTime(f1,z+t+d);env(g,t,d,v,.004);n.connect(w);w.connect(g);g.connect(m);n.start(z+t,Math.random());n.stop(z+t+d+.05)},
+   /* のばす音 */
+   S=(t,f0,d,v,ty='sawtooth',cut=2600,a=.03,vib=0)=>{const o=c.createOscillator(),w=c.createBiquadFilter(),g=c.createGain();o.type=ty;o.frequency.value=f0;w.type='lowpass';w.frequency.value=cut;g.gain.setValueAtTime(0,z+t);g.gain.linearRampToValueAtTime(v,z+t+a);g.gain.setValueAtTime(v,z+t+Math.max(a,d-.05));g.gain.linearRampToValueAtTime(0,z+t+d+.05);if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.4;lg.gain.value=f0*vib;l.connect(lg);lg.connect(o.frequency);l.start(z+t+.15);l.stop(z+t+d+.1)}o.connect(w);w.connect(g);g.connect(m);o.start(z+t);o.stop(z+t+d+.1)};
+  const K={T,N,S,box:(t,n,v=.2)=>{T(t,HZ(n),1.1,v);T(t,HZ(n)*2,.5,v*.35);T(t,HZ(n)*4.02,.22,v*.28)},koto:(t,n,v=.24)=>{T(t,HZ(n),1.1,v,'triangle');T(t,HZ(n)*2.003,.5,v*.4,'sawtooth');N(t,.025,v*.5,3200,1)},
+   org:(t,n,d,v=.07)=>{[[.5,.7],[1,1],[2,.8],[3,.35],[4,.4],[6,.16]].forEach(([x,y])=>S(t,HZ(n)*x,d,v*y,'sine',9000,.02))},brs:(t,n,d,v=.1)=>{S(t,HZ(n),d,v,'sawtooth',2400,.03,.004);S(t,HZ(n)*1.004,d,v*.7,'sawtooth',1700,.04)},
+   kick:(t,v=.8)=>T(t,150,.24,v,'sine',44),taiko:(t,v=.9)=>{T(t,118,.6,v,'sine',46);N(t,.06,v*.35,260,.8)},sn:(t,v=.35)=>{N(t,.17,v,1900,.7);T(t,200,.09,v*.6,'triangle',130)},hat:(t,v=.1)=>N(t,.05,v,9000,1,'highpass'),clap:(t,v=.4)=>{N(t,.03,v,1400,1.2);N(t+.02,.14,v,1500,1)},
+   sub:(t,n,d,v=.45)=>T(t,HZ(n)*1.02,d,v,'sine',HZ(n)),bell:(t,v=1)=>{[3150,4210,5330,6480].forEach((f,i)=>T(t+i*.004,f*(1+(Math.random()-.5)*.02),.17-.02*i,v*.05,'triangle'));N(t,.1,v*.16,8200,1.4)}};
+  f(T,N,K);return m}
+function aPlay(f){const c=aCtx();if(!c)return null;try{return aBuild(c,c.currentTime+.05,f)}catch(e){return null}}
+const aCut=m=>{if(m&&AX)try{m.gain.setTargetAtTime(0,AX.currentTime,.1)}catch(e){}};
+const SFX={
+ /* ジングルベル（1857年）のサビ。4小節目の頭でカードが出る */
+ xmas:(T,N,K)=>{const b=GO/12,E=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4]],F=[[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5]],M=[...E,...F,[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],...E,...F,[79,1],[79,1],[77,1],[74,1],[72,4]];
+  let t=0;M.forEach(([n,d])=>{K.box(t,n,.24);K.box(t,n+12,.07);if(t>=GO-.01)K.box(t,n-(n===72||n===79?3:4),.09);t+=d*b});
+  const C=[48,52,55],Fc=[53,57,60],G=[43,47,50],D=[50,54,57];[C,C,C,C,Fc,C,D,G,C,C,C,C,Fc,C,G,C].forEach((c,i)=>{for(let q=0;q<4;q++){const x=(i*4+q)*b;K.bell(x,q%2?.75:1);K.bell(x+b/2,.35);if(q%2===0)T(x,HZ(c[q?2:0]-(i>2?12:0)),.3,.26,'triangle');else c.forEach(n=>T(x,HZ(n+12),.16,.06,'triangle'))}});[72,76,79,84].forEach((n,i)=>K.box(GO+i*.05,n+12,.14))},
+ /* 箏と太鼓と笛。正月らしい都節の音階 */
+ ny:(T,N,K)=>{[0,.78,1.55,2.07,2.33,2.58,2.75,2.9].forEach((t,i)=>K.taiko(t,.5+i*.05));[[0,62],[.2,69],[.4,74],[.6,75],[.8,74],[1.1,70],[1.3,69],[1.6,67],[1.8,69],[2,74]].forEach(([t,n])=>K.koto(t,n));[62,63,67,69,70,74,75,79,81,82].forEach((n,i)=>K.koto(2.5+i*.058,n,.17));
+  K.taiko(GO,1);N(GO,1.6,.12,6500,.6,'highpass');[62,69,74,81,86].forEach((n,i)=>K.koto(GO+i*.03,n,.24));const b=.42;[[81,3],[82,1],[81,2],[79,1],[75,1],[74,4],[70,2],[69,1],[70,1],[74,2],[75,1],[79,1],[81,6]].reduce((t,[n,d])=>{K.S(t,HZ(n),d*b,.1,'triangle',2600,.07,.012);K.S(t,HZ(n)*2,d*b,.02,'sine',6000,.07,.012);return t+d*b},GO+.1);
+  [[50,57,62,69],[50,57,62,69],[51,58,63,70],[50,57,62,67],[43,55,62,67],[51,58,63,67],[50,57,62,69]].forEach((c,i)=>{for(let q=0;q<4;q++)K.koto(GO+.1+(i*4+q)*b,c[[0,2,1,3][q]],.13);K.taiko(GO+.1+i*4*b,.5);K.taiko(GO+.1+(i*4+3)*b,.28)})},
+ /* 心臓の音からはじまるオルゴールのワルツ */
+ val:(T,N,K)=>{[0,.85,1.6,2.25,2.75].forEach(t=>{T(t,78,.17,.7,'sine',44);T(t+.2,66,.2,.5,'sine',38)});[[65,69,72,77],[62,69,72,77],[58,65,74,77],[60,67,74,76]].forEach((c,i)=>c.concat(c[3]+12).forEach((n,j)=>K.box(i*.775+j*.13,n,.13)));
+  const b=.31,A=[[53,57,60],[50,57,62],[46,53,62],[48,55,58]];[...A,...A,[53,57,60]].forEach((c,i)=>{const t=GO+i*3*b;T(t,HZ(c[0]),1,.3,'triangle');for(const q of [1,2])c.slice(1).forEach(n=>T(t+q*b,HZ(n+12),.3,.07));[c[0],c[1],c[2]].forEach(n=>K.S(t,HZ(n+12),3*b,.022,'sawtooth',900,.2))});
+  [[81,2],[84,1],[82,1],[81,1],[77,1],[79,2],[82,1],[81,1.5],[79,1.5],[77,2],[81,1],[86,2],[84,1],[82,1],[81,1],[79,1],[76,1],[79,1],[77,5]].reduce((t,[n,d])=>{K.box(t,n,.24);K.box(t,n-8,.05);return t+d*b},GO)},
+ /* ドラムロールからブラスのファンファーレ */
+ star:(T,N,K)=>{const b=GO/8;for(let i=0;i<30;i++)K.sn(i*.1,.05+i*.006);N(0,3.1,.1,700,.5,'bandpass',2200);const fan=(t,l,o=0)=>l.forEach(([x,n,d])=>{K.brs(t+x*b,n+o,d*b*.92,.1);K.brs(t+x*b,n+o-5,d*b*.92,.05)});
+  fan(0,[[0,67,.6],[.67,67,.6],[1.33,67,.6],[2,72,2],[4,67,.6],[4.67,72,.6],[5.33,74,.6],[6,76,2]]);[60,64,67,72,79].forEach(n=>K.brs(GO,n,4*b*.95,.07));N(GO,1.8,.3,7000,.5,'highpass');
+  fan(GO,[[4,77,.6],[4.67,76,.6],[5.33,74,.6],[6,76,1],[7,72,1],[8,74,3],[11,67,1],[12,72,.6],[12.67,74,.6],[13.33,76,.6],[14,79,2],[16,77,.6],[16.67,79,.6],[17.33,81,.6],[18,79,1],[19,74,1],[20,72,1],[20.67,72,.4],[21.33,72,.4],[22,84,3]]);
+  const R=[48,48,53,53,55,55,48,48,53,55,48,48];for(let i=0;i<24;i++){const t=GO+i*b;K.kick(t,.7);if(i%2){K.sn(t,.3);K.clap(t,.2)}K.hat(t+b/2,.12);K.sub(t,R[i>>1]-12,b*.9,.3)}},
+ /* バッハ「トッカータとフーガ ニ短調」の出だし */
+ hal:(T,N,K)=>{const o=K.org;N(0,3,.05,500,2,'bandpass',900);o(0,81,.1);o(.1,79,.1);o(.2,81,1);[[79,.1],[77,.1],[76,.1],[74,.1],[73,.38],[74,.75]].reduce((t,[n,d])=>{o(t,n,d);return t+d},1.38);
+  const z=GO;N(z,2.4,.3,120,.7,'lowpass');K.taiko(z,1);o(z,69,.1,.09);o(z+.1,67,.1,.09);o(z+.2,69,1,.09);S4(o,z+1.45,[[64,.2],[65,.2],[61,.2],[62,.85]]);o(z+3.2,57,.1,.1);o(z+3.3,55,.1,.1);o(z+3.4,57,.9,.1);S4(o,z+4.6,[[55,.1],[53,.1],[52,.1],[50,.1],[49,.35],[50,.8]]);
+  o(z+6.4,38,3.6,.13);[49,52,55,58,61,64].forEach((n,i)=>o(z+6.9+i*.22,n,2.2-i*.22,.055));[38,50,54,57,62,66].forEach(n=>o(z+9.4,n,2.6,.06))},
+ /* ドリブルからそのままビートに入る。シリーズごとに調とリフがちがう */
+ wk:(s=>(T,N,K)=>{[0,.62,1.16,1.62,2].forEach(t=>{T(t,150,.13,.9,'sine',62);N(t,.05,.3,700,.8)});N(2.3,.8,.14,500,1,'bandpass',3200);N(GO,.36,.5,3400,.9);
+  const b=.35,w=s.i-5,r=45+(w*5+120)%12-(((w*5+120)%12)>6?12:0),RF=[[[0,0],[.75,3],[1.5,7],[2.5,5],[3,3]],[[0,12],[.5,10],[1,7],[2,10],[2.75,7],[3.25,5]],[[0,7],[1,7],[1.5,8],[2,7],[3,3],[3.5,2]],[[0,0],[.5,0],[1.5,3],[2,5],[2.5,6],[3,7]]][w%4],P=[[0,0,-4,-2],[0,-4,-7,-5],[0,3,-4,-5]][w%3];
+  for(let i=0;i<8;i++){const t=GO+i*4*b,q=r+P[i%4];[0,1.5,2.5].forEach(x=>{K.kick(t+x*b,.85);K.sub(t+x*b,q-12,b*1.2,.5)});K.sn(t+2*b,.4);K.clap(t+2*b,.35);for(let h=0;h<8;h++)K.hat(t+h*b/2,h%2?.07:.13);if(i%4===3)[3.25,3.5,3.75].forEach(x=>K.hat(t+x*b,.12));RF.forEach(([x,n])=>{K.brs(t+x*b,r+24+n,b*.42,.085)});[0,3,7].forEach(n=>K.S(t,HZ(q+12+n),4*b,.02,'sawtooth',900,.1))}})};
+const S4=(o,t,l)=>l.reduce((x,[n,d])=>{o(x,n,d,.09);return x+d},t);
+const sndOf=s=>s.th==='wk'?SFX.wk(s):SFX[s.th];
+/* ---- 期間限定の場面 ---- */
 /* ふつうの高階級：昇格のたびに音が上がり、最後に落ちる */
 const sfxT=(n,t)=>(T,N)=>{for(let i=0;i<n;i++){const f=294*Math.pow(1.335,i);T(i*.62,f,.5,.22,'triangle',f*1.5);N(i*.62,.3,.12,900,1,'bandpass',4200)}const z=n*.62+.25;T(z,130,.9,.9,'sine',38);N(z,.7,.4,2600,.6,'lowpass',300);(t>8?[523,659,784,1046,1318,1568]:[523,659,784,1046]).forEach((f,i)=>T(z+.06+i*.08,f,1.3,.12,'triangle'))};
 /* トナカイ（右向き・足は2こま）とそり */
@@ -859,7 +888,7 @@ function cutIn(o,left,done){const t=hitT(o),lim=o.c.lim,S=[];for(let i=5;i<t;i++
   const end=k=>{tm.forEach(clearTimeout);aCut(au);e.remove();done(k)},go=()=>{z=1;e.style.setProperty('--c',CUC[t]);e.classList.add('on');e.querySelector('.cst').innerHTML=`${lim?`<p class="cl1">${lim.n}　期間限定</p>`:''}<div class="ccd">${cardH(o.c,o.max?10:o.t)}</div><p class="cl2">${GEM[o.max?10:o.t]}</p><p class="cl3">${esc(o.c.p.ja)}</p>`;
     if(!low)e.insertAdjacentHTML('beforeend',`<div class="cpt">${Array.from({length:t>8?34:22},()=>{const a=R()*6.283,d=40+R()*70;return `<i style="--x:${(Math.cos(a)*d).toFixed(0)}vmin;--y:${(Math.sin(a)*d).toFixed(0)}vmin;--s:${(3+R()*7).toFixed(0)}px;--l:${(R()*.25).toFixed(2)}s"></i>`}).join('')}</div>`);
     e.querySelector('.cnx').textContent=left?`次へ（あと${left}枚）`:'次へ';if(left)e.insertAdjacentHTML('beforeend','<button class="btn csk">演出を飛ばす</button>');try{navigator.vibrate&&navigator.vibrate(t>8?[60,40,160]:80)}catch(x){}};
-  e.onclick=x=>{x.stopPropagation();const mu=x.target.closest('.cmu');if(mu){SND.on=SND.on?0:1;store('otaku5snd',SND);mu.textContent=SND.on?'音を消す':'音を出す';if(!SND.on)aCut(au);return}if(x.target.closest('.csk'))return end(1);if(!z){tm.forEach(clearTimeout);aCut(au);au=aPlay(sfxT(0,t));return go()}end(0)};$('pk').append(e);$('pk').addEventListener('close',()=>{if(e.isConnected){tm.forEach(clearTimeout);aCut(au);e.remove()}},{once:true});au=aPlay(low?sfxT(0,t):lim?SFX[lim.th]:sfxT(st.length,t));
+  e.onclick=x=>{x.stopPropagation();const mu=x.target.closest('.cmu');if(mu){SND.on=SND.on?0:1;store('otaku5snd',SND);mu.textContent=SND.on?'音を消す':'音を出す';if(!SND.on)aCut(au);return}if(x.target.closest('.csk'))return end(1);if(!z){tm.forEach(clearTimeout);aCut(au);au=aPlay(sfxT(0,t));return go()}end(0)};$('pk').append(e);$('pk').addEventListener('close',()=>{if(e.isConnected){tm.forEach(clearTimeout);aCut(au);e.remove()}},{once:true});au=aPlay(low?sfxT(0,t):lim?sndOf(lim):sfxT(st.length,t));
   if(low)return go();if(lim){tm.push(setTimeout(go,3100));return}
   /* 色が階級ぶん昇格していく。上の階級ほど長い */
   st.forEach((x,i)=>tm.push(setTimeout(()=>{e.style.setProperty('--c',x===4?'#ffffff':CUC[x]);e.style.setProperty('--p',1+i*.12);e.classList.remove('up');void e.offsetWidth;e.classList.add('up')},i*620)));tm.push(setTimeout(go,st.length*620+250))}
