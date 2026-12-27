@@ -11,11 +11,13 @@ const newCode = () => [...crypto.getRandomValues(new Uint8Array(5))].map(b => AB
 const sameOrigin = (req, url) => { const o = req.headers.get("Origin"); try { return !!o && new URL(o).host === url.host; } catch { return false; } };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     if (url.pathname === "/api/health") return json({ ok: true, app: "otaku5" });
+    if (url.pathname.startsWith("/api/music") && req.method === "GET") return musicGet(req, url, env, ctx);
     if (!sameOrigin(req, url)) return json({ error: "forbidden" }, 403);
+    if (url.pathname.startsWith("/api/music")) return musicPut(req, url, env);
 
     if (url.pathname === "/api/rooms" && req.method === "POST") {
       for (let i = 0; i < 5; i++) {
@@ -49,6 +51,61 @@ async function vault(req, env) {
     return json(r, r.conflict ? 409 : 200);
   }
   return json({ error: "bad op" }, 400);
+}
+
+/* ---------- みんなに配る曲 ----------
+   聴くのは誰でも。足す・消す・並べるのは管理者の合言葉を知っている人だけ（ここにあるのは合言葉のハッシュ） */
+const ADMIN = "c9ceaf299ede0a4b1ffe7a3449504a87fee3ab70350cf3463fbc5072e8d6c8b5";
+const SONG = /^[a-z0-9]{12}$/, SONG_MAX = 40 * 1024 * 1024, SONGS = 60, PART = 1024 * 1024;
+const TYPES = ["audio/mpeg", "audio/wav"];
+const list = env => env.MUSIC.getByName("list"), song = (env, id) => env.MUSIC.getByName("song-" + id);
+async function musicGet(req, url, env, ctx) {
+  if (url.pathname === "/api/music") return json(await list(env).all());
+  const id = url.pathname.slice(11);
+  if (!SONG.test(id)) return json({ error: "not found" }, 404);
+  const key = new Request(url.origin + "/api/music/" + id), hit = await caches.default.match(key);
+  if (hit) return hit;
+  const s = song(env, id), m = await s.meta();
+  if (!m) return json({ error: "not found" }, 404);
+  let i = 0;
+  const body = new ReadableStream({ async pull(c) { if (i >= m.parts) return c.close(); c.enqueue(new Uint8Array(await s.part(i++))); } });
+  const res = new Response(body.pipeThrough(new FixedLengthStream(m.size)), { headers: { "content-type": m.type, "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
+  ctx.waitUntil(caches.default.put(key, res.clone()).catch(() => {}));
+  return res;
+}
+async function musicPut(req, url, env) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode((req.headers.get("x-key") || "").slice(0, 64))));
+  if ([...h].map(b => b.toString(16).padStart(2, "0")).join("") !== ADMIN) return json({ error: "forbidden" }, 403);
+  const path = url.pathname.slice(10), L = list(env);
+  if (path === "/check" && req.method === "POST") return json({ ok: true });
+  if (path === "/order" && req.method === "PUT") {
+    let o; try { o = await req.json(); } catch { return json({ error: "bad" }, 400); }
+    if (!Array.isArray(o) || o.length > 200 || !o.every(k => typeof k === "string" && /^[a-z0-9:]{1,20}$/.test(k))) return json({ error: "bad" }, 400);
+    await L.order(o); return json({ ok: true });
+  }
+  if (path === "" && req.method === "POST") {
+    const type = req.headers.get("content-type"), name = [...(url.searchParams.get("n") || "").replace(/[\u0000-\u001f]/g, "").trim()].slice(0, 60).join("") || "曲";
+    if (!TYPES.includes(type) || !req.body) return json({ error: "bad type" }, 400);
+    if ((await L.all()).l.length >= SONGS) return json({ error: "full" }, 409);
+    const id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => "abcdefghijklmnopqrstuvwxyz012345"[b % 32]).join(""), s = song(env, id);
+    let size = 0, parts = 0, buf = new Uint8Array(PART), n = 0;
+    try {
+      for await (let c of req.body) {
+        size += c.length; if (size > SONG_MAX) throw 413;
+        while (c.length) { const k = Math.min(PART - n, c.length); buf.set(c.subarray(0, k), n); n += k; c = c.subarray(k); if (n === PART) { await s.put(parts++, buf.slice()); n = 0; } }
+      }
+      if (n) await s.put(parts++, buf.slice(0, n));
+      if (size < 1000) throw 400;
+      await s.done({ size, parts, type });
+      if (!await L.add({ id, n: name, size })) throw 409;
+    } catch (e) { await s.wipe(); return json({ error: "failed" }, typeof e === "number" ? e : 500); }
+    return json({ id, n: name });
+  }
+  if (req.method === "DELETE" && SONG.test(path.slice(1))) {
+    const id = path.slice(1); await L.drop(id); await song(env, id).wipe();
+    await caches.default.delete(new Request(url.origin + "/api/music/" + id)); return json({ ok: true });
+  }
+  return json({ error: "not found" }, 404);
 }
 
 const validStart = s => s && s.v === 3 && typeof s === "object" && (s.type === "golf" || s.type === "draft")
@@ -169,4 +226,17 @@ export class Vault extends DurableObject {
   }
   async wipe() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
   async alarm() { await this.wipe(); }
+}
+
+/* "list"＝曲名と並び順、"song-…"＝1曲ぶんの中身（1MBずつ） */
+export class Music extends DurableObject {
+  async all() { return (await this.ctx.storage.get("all")) || { l: [], od: [] }; }
+  async add(x) { const a = await this.all(); if (a.l.length >= SONGS) return false; a.l.push(x); await this.ctx.storage.put("all", a); return true; }
+  async drop(id) { const a = await this.all(); a.l = a.l.filter(x => x.id !== id); a.od = a.od.filter(k => k !== "s:" + id); await this.ctx.storage.put("all", a); }
+  async order(od) { const a = await this.all(); a.od = od; await this.ctx.storage.put("all", a); }
+  async put(i, b) { await this.ctx.storage.put("p" + i, b); }
+  async done(m) { await this.ctx.storage.put("m", m); }
+  async meta() { return (await this.ctx.storage.get("m")) || null; }
+  async part(i) { return this.ctx.storage.get("p" + i); }
+  async wipe() { await this.ctx.storage.deleteAll(); }
 }
