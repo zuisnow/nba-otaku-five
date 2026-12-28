@@ -681,7 +681,7 @@ const CARD=load('otaku5cards',{});for(const k in CARD)if(!CB.has(k))delete CARD[
 const has=c=>c.id in CARD,own=()=>Object.keys(CARD).map(k=>CB.get(k)),DEX={get size(){return Object.keys(CARD).filter(k=>k[1]!==':').length}};
 const tierOf=c=>Math.min(10,c.bt+(CARD[c.id]||1)-1),ovr=(c,t)=>Math.round(GR[t][0]+(GR[t][1]-GR[t][0])*c.bf);
 const collect=()=>{};                                  // カードはゲームのクリアだけで増える
-function grant(c){const o=has(c),a=o?tierOf(c):-1;if(o&&a>=10){coAdd(50);return {c,max:1,own:o,from:10,t:10}}CARD[c.id]=(CARD[c.id]||0)+1;store('otaku5cards',CARD);return {c,own:o,from:a,t:tierOf(c)}}
+function grant(c){const o=has(c),a=o?tierOf(c):-1;if(o&&a>=10){coAdd(300);return {c,max:1,own:o,from:10,t:10}}CARD[c.id]=(CARD[c.id]||0)+1;store('otaku5cards',CARD);return {c,own:o,from:a,t:tierOf(c)}}
 /* ---- カードの絵柄 ---- */
 const EN2=p=>{const w=p.en.normalize('NFKD').replace(/[^A-Za-z0-9 .'-]/g,'').replace(/ (Jr\.|Sr\.|II|III|IV)$/,'').split(' ');return [w.slice(0,-1).join(' ').toUpperCase(),w[w.length-1].toUpperCase()]};
 const hx=h=>{const v=h.length<5?h.slice(1).replace(/./g,'$&$&'):h.slice(1);return [0,2,4].map(i=>parseInt(v.substr(i,2),16))},mixc=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join(''),lumc=h=>{const [r,g,b]=hx(h);return (r*299+g*587+b*114)/1000};
@@ -782,13 +782,13 @@ const PODD=[72,21,5.5,1.1,.3,.07,.02,.01];
 const PK=load('otaku5draw',{n:0,day:'',c:{},all:0});let EMSG='';
 /* k=ゲーム n=枚数。1日の上限はなし */
 let PT=0;   // もらったら結果を見せてから自動でカードの画面へ
-function earn(k,n,g){if(!(n>0))return;PK.n+=n;if(g)(PK.g=PK.g||[]).push(g);delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}<br>コイン ＋${coAdd(coOf(n,g))}`;syncPack();clearTimeout(PT);PT=setTimeout(openPack,1000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+function earn(k,n,g,x){if(!(n>0))return;PK.n+=n;if(g)(PK.g=PK.g||[]).push(g);delete PK.c;delete PK.all;delete PK.day;store('otaku5draw',PK);EMSG=`カード ＋${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}<br>コイン ＋${comma(coAdd(coOf(n,g)+(x||0)))}`;syncPack();clearTimeout(PT);PT=setTimeout(openPack,1000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* CPUに勝ったとき。強さごとに [何勝ごと, 枚数, 1枚に保証するランク]。すぐ終わるドボンは少なめ */
 const CPW={vs:[0,[3,1,0],[2,1,0],[1,1,0],[1,2,1],[1,3,2]],dobon:[0,[3,1,0],[2,1,0],[1,1,0],[1,1,1],[1,2,1]]};
 const WK=load('otaku5weak',{});
 const LVW=[0,[1,0],[1,0],[1,0],[2,1],[3,2]],lvTx=(v,x)=>{const [n,g]=LVW[v];return `正解でカード${n}枚${g?`、1枚は${GEM[g]}以上`:''}。${x}なら＋1枚`},lvEarn=(k,v,fast)=>earn(k,LVW[v][0]+(fast?1:0),LVW[v][1]);
-const cpTx=(k,v)=>{const [w,n,g]=CPW[k][v];return `${w>1?`${w}勝ごとに`:'勝つと'}カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`};
-function cpWin(k,v){const [w,n,g]=CPW[k][v],i=k+v;if(w>1){WK[i]=(WK[i]||0)+1;const r=w-WK[i];if(r>0)EMSG=`コイン ＋${coAdd(10)}<br>あと${r}勝でカード${n}枚`;else{WK[i]=0;earn(k,n,g)}store('otaku5weak',WK)}else earn(k,n,g)}
+const cpTx=(k,v)=>{const [w,n,g]=CPW[k][v];return `${w>1?`${w}勝ごとに`:'勝つと'}カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}と${comma(coOf(n,g)+CPB[v])}コイン${w>1?`。それ以外の勝ちは${50+CPB[v]}コイン`:''}`};
+function cpWin(k,v){const [w,n,g]=CPW[k][v],i=k+v;if(w>1){WK[i]=(WK[i]||0)+1;const r=w-WK[i];if(r>0)EMSG=`コイン ＋${coAdd(50+CPB[v])}<br>あと${r}勝でカード${n}枚`;else{WK[i]=0;earn(k,n,g,CPB[v])}store('otaku5weak',WK)}else earn(k,n,g,CPB[v])}
 /* 対戦のカード。sp=1台で2人のときの条件を満たしたか */
 function vsEarn(g,w,sp){if(g.net){if(w===g.net.seat)earn('vs',1)}else if(g.cpu){if(w===0)cpWin('vs',g.lvl)}else if(sp)earn('vs',1)}
 const eMsg=()=>{const m=EMSG;EMSG='';return m?`<div class="msg info">${m}</div>`:''};
@@ -891,7 +891,7 @@ function cutIn(o,left,done){const t=hitT(o),lim=o.c.lim,S=[];for(let i=5;i<t;i++
   /* 色が階級ぶん昇格していく。上の階級ほど長い */
   st.forEach((x,i)=>tm.push(setTimeout(()=>{e.style.setProperty('--c',x===4?'#ffffff':CUC[x]);e.style.setProperty('--p',1+i*.12);e.classList.remove('up');void e.offsetWidth;e.classList.add('up')},i*620)));tm.push(setTimeout(go,st.length*620+250))}
 function reveal(l,ag){const op=new Set(),n=l.length,cols=n===1?1:n===2||n===4?2:3;let cur=-1;
-  const info=()=>{if(cur<0)return '';const o=l[cur],c=o.c,p=c.p;return `<p class="drt">${o.tag?o.tag+'　':''}${o.max?'最高ランク　コイン ＋50':o.own?`${GEM[o.from]} → ${GEM[o.t]}`:'NEW'}</p><b class="drn">${esc(p.ja)}</b><p class="drs">${c.lim?`${c.lim.n}　${c.lb}<br>`:''}${c.t?tname(c.t)+'　':''}${GEM[o.t]}</p><ul>${bio(c).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${c.lim&&ATR?`<p class="abc">${Object.entries(atOf(c,o.t).up).map(([k,v])=>`<span>${AKN[k]} ＋${v}</span>`).join('')}</p>`:''}<div class="acts"><button class="btn" data-card="${p.id}" data-keep>選手紹介</button></div>`};
+  const info=()=>{if(cur<0)return '';const o=l[cur],c=o.c,p=c.p;return `<p class="drt">${o.tag?o.tag+'　':''}${o.max?'最高ランク　コイン ＋300':o.own?`${GEM[o.from]} → ${GEM[o.t]}`:'NEW'}</p><b class="drn">${esc(p.ja)}</b><p class="drs">${c.lim?`${c.lim.n}　${c.lb}<br>`:''}${c.t?tname(c.t)+'　':''}${GEM[o.t]}</p><ul>${bio(c).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${c.lim&&ATR?`<p class="abc">${Object.entries(atOf(c,o.t).up).map(([k,v])=>`<span>${AKN[k]} ＋${v}</span>`).join('')}</p>`:''}<div class="acts"><button class="btn" data-card="${p.id}" data-keep>選手紹介</button></div>`};
   const foot=()=>{const z=op.size===n;$('rvF').innerHTML=(z?`<button class="btn main" id="pkc">${PK.n?`次のカード（${PK.n}）`:'閉じる'}</button>${ag&&!PK.n&&ag.ok()?`<button class="btn" id="pkg">${ag.t}</button>`:''}`:n>1?'<button class="btn" id="rvA">全部めくる</button>':'');if($('pkc'))$('pkc').onclick=()=>PK.n?openPack():$('pk').close();if($('pkg'))$('pkg').onclick=ag.go;if($('rvA'))$('rvA').onclick=()=>{const h=[];l.forEach((o,i)=>{if(!op.has(i))isHit(o)?h.push(i):flip(i)});h.sort((a,b)=>hitT(l[a])-hitT(l[b]));const nx=k=>{const i=h.shift();if(i===undefined)return;if(k){flip(i);return nx(1)}cutIn(l[i],h.length,s=>{flip(i);nx(s)})};nx(0)}};
   const flip=i=>{const b=$('rvG').children[i],o=l[i];cur=i;if(!op.has(i)){op.add(i);fx('flip');b.innerHTML=cardH(o.c,o.t)+`<span>${o.own?'<b>UP</b> ':'<b>NEW</b> '}${esc(o.c.p.ja)}</span>`;b.className='rv op'+(o.c.lim?' hot lim':o.c.bt>=3?' hot':'');b.setAttribute('aria-label',o.c.p.ja)}
     [...$('rvG').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i));$('rvI').innerHTML=info();foot()};
@@ -1365,7 +1365,7 @@ const PRZ=[[485,6,6],[470,5,5],[450,4,4],[430,3,3],[415,3,2],[390,2,2],[370,2,1]
 const fSum=m=>myFoe(m).reduce((a,o)=>a+ovr(o.c,o.t),0);
 /* 今日の試合は毎日あるので控えめ */
 const gift=m=>{const [,n,g]=PRZ.find(x=>fSum(m)>=x[0]);return m.day?[Math.min(2,n),Math.max(0,g-2)]:[n,g]};
-const gTx=m=>{if(m.ev)return '限定カード1枚と300コイン';const [n,g]=gift(m);return `カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}`};
+const gTx=m=>{if(m.ev)return '限定カード1枚と1,000コイン';const [n,g]=gift(m);return `カード${n}枚${g?n>1?`、1枚は${GEM[g]}以上`:`（${GEM[g]}以上）`:''}と${comma(coOf(n,g))}コイン`};
 /* 相手の5人を合計wに合わせる */
 function fitO(l,w,mx){const o=l.map(c=>({c,t:c.bt})),s=()=>o.reduce((a,x)=>a+ovr(x.c,x.t),0);for(let k=0;s()<w&&k<60;k++){const x=o.filter(x=>x.t<(mx===undefined?10:mx)).sort((a,b)=>ovr(a.c,a.t)-ovr(b.c,b.t))[0];if(!x)break;x.t++}return o}
 function pickO(w,x,seed){const R=mulberry(seed),same=x&&x.same?Object.keys(TEAMS)[Math.floor(R()*30)]:'',l=[];
@@ -1666,7 +1666,7 @@ const SGO=Object.fromEntries(SGC.filter(x=>x.s==='o').map(x=>[x.k,[...x.b,x.tm==
 const mySg=()=>{const x=TKB['t'+cfg.oshi];if(x&&!TK.c[x.k]){TK.c[x.k]=1;tkSave()}return x||null},tkN=()=>TAC.filter(x=>TK.c[x.k]).length,tMx=s=>{const x=mySg();return TMX[s]-(x&&x.s===s?1:0)};
 /* 試合に持っていく札。選んでいなければ手に入れた順 */
 const tkDeck=s=>{const o=tkOwn(s).map(x=>x.k),l=(TK[s]||[]).filter(k=>o.includes(k));return (TK[s]?l:o).slice(0,tMx(s))};
-function tkGet(){const x=rnd(TAC),a=tkL(x.k),nw=!TK.c[x.k];if(a>=5){tkSave();return {x,max:coAdd(30)}}TK.c[x.k]=(TK.c[x.k]||0)+1;if(nw&&TK[x.s]&&TK[x.s].length<tMx(x.s))TK[x.s].push(x.k);tkSave();return {x,nw,up:tkL(x.k)>a&&!nw}}
+function tkGet(){const x=rnd(TAC),a=tkL(x.k),nw=!TK.c[x.k];if(a>=5){tkSave();return {x,max:coAdd(100)}}TK.c[x.k]=(TK.c[x.k]||0)+1;if(nw&&TK[x.s]&&TK[x.s].length<tMx(x.s))TK[x.s].push(x.k);tkSave();return {x,nw,up:tkL(x.k)>a&&!nw}}
 function tkSvg(x){const O=[],P=(a,b)=>`${a},${b}`,q=x.d.split(' ').map(z=>[z[0],z.slice(1).split(',').map(Number)]);
   const ln=(a,b,c,d,s)=>{const L=Math.hypot(c-a,d-b)||1,ux=(c-a)/L,uy=(d-b)/L,x0=a+ux*.62,y0=b+uy*.62,h=.55;return `<path d="M${P(x0,y0)}L${P(c,d)}" ${s}/><path d="M${P(c-ux*h-uy*h*.6,d-uy*h+ux*h*.6)}L${P(c,d)}L${P(c-ux*h+uy*h*.6,d-uy*h-ux*h*.6)}"/>`};
   for(const [k,v] of q){if(k==='o')O.push(`<circle cx="${v[0]}" cy="${v[1]}" r=".58" fill="#ffd75e" stroke="none"/><text x="${v[0]}" y="${v[1]+.3}" font-size=".86" text-anchor="middle" fill="#14213a" stroke="none" font-weight="800">${v[2]||''}</text>`);if(k==='x')O.push(`<path d="M${v[0]-.4} ${v[1]-.4}l.8 .8m0-.8l-.8 .8" stroke="#ff7d6b" stroke-width=".24"/>`);if(k==='m')O.push(ln(...v,''));if(k==='p')O.push(ln(...v,'stroke-dasharray=".38 .3"'));
@@ -1675,7 +1675,7 @@ function tkSvg(x){const O=[],P=(a,b)=>`${a},${b}`,q=x.d.split(' ').map(z=>[z[0],
   return `<svg viewBox="-7.6 -1.7 15.2 11.2" aria-hidden="true"><g fill="none" stroke="#ffffff50" stroke-width=".08"><path d="M-7.5-1.57H7.5M-6.7-1.57V2.75A7.24 7.24 0 0 0 6.7 2.75V-1.57M-2.44-1.57V4.2H2.44V-1.57"/><path d="M-1.83 4.2A1.83 1.83 0 0 0 1.83 4.2"/><circle r=".28" stroke="#ff9a4d" stroke-width=".14"/></g><g fill="none" stroke="#fff" stroke-width=".15" stroke-linecap="round" stroke-linejoin="round">${O.join('')}</g></svg>`}
 const tkCard=(k,x='')=>{const c=TKB[k],l=tkL(k);const tc=c.tm&&TEAMS[c.tm];return `<span class="tk ${c.s} ${tc?'sg':''}" ${tc?`style="--t1:${tc[1]};--t2:${tc[2]}"`:''}>${tkSvg(c)}<b>${c.n}</b><i>${l?'Lv'+l:''}</i>${x}</span>`};
 /* もらった札を見せる */
-const tkWon=l=>`<div class="tkw">${l.map(o=>`<div>${tkCard(o.x.k)}<em>${o.max?'コイン ＋30':o.nw?'NEW':o.up?`Lv${tkL(o.x.k)}に上がった`:'＋1枚'}</em></div>`).join('')}</div>`;
+const tkWon=l=>`<div class="tkw">${l.map(o=>`<div>${tkCard(o.x.k)}<em>${o.max?'コイン ＋100':o.nw?'NEW':o.up?`Lv${tkL(o.x.k)}に上がった`:'＋1枚'}</em></div>`).join('')}</div>`;
 function tkInfo(k){const c=TKB[k],l=tkL(k),n=TK.c[k]||0;$('pk').innerHTML=`<div class="dr opt2"><button class="x" id="pkx" aria-label="閉じる">×</button><div class="tkb">${tkCard(k)}</div>${c.tm?`<h2 style="margin:0 0 6px">${c.n}</h2>`:''}<p>${c.t}</p><p>${c.u}</p>${c.tm&&c.s==='o'?`<p class="hint">動き　${[TKB[c.b[0]]?TKB[c.b[0]].n:c.n,TKB[c.b[1]].n].join(' → ')}</p>`:''}${c.r?`<p class="hint">役割　${c.r.join('、')}</p>`:''}<p class="hint">${n?`Lv${l}${l<5?`　あと${TLV[l+1]-n}${c.tm?'勝':'枚'}でLv${l+1}`:''}。${c.s!=='d'?'レベルが上がるほど読まれにくく、決まりやすい':'レベルが上がるほど全員の反応が早くなる'}`:c.tm?`${esc(TEAMS[c.tm][0])}を推し球団にすると使える`:'まだ持っていない'}</p></div>`;$('pkx').onclick=()=>$('pk').close();if(!$('pk').open)$('pk').showModal()}
 function tkTop(){const sec=(s,n)=>{const d=tkDeck(s);return `<div class="card"><h2>${n}　${d.length} / ${tMx(s)}</h2><div class="tkg">${TAC.filter(x=>x.s===s).map(x=>{const h=TK.c[x.k],on=d.includes(x.k);return `<div class="${h?'':'no'}"><button data-a="ti" data-v="${x.k}" aria-label="${x.n}の説明">${tkCard(x.k)}</button><button class="btn sm" data-a="td" data-v="${x.k}" aria-pressed="${on}" ${!h||!on&&d.length>=tMx(s)?'disabled':''}>${on?'持っていく':h?'外している':'未入手'}</button></div>`}).join('')}</div></div>`};
   const sg=mySg();mB(`<div class="card"><h2>推しチームの戦術</h2>${sg?`<div class="tkg"><div><button data-a="ti" data-v="${sg.k}" aria-label="${sg.n}の説明">${tkCard(sg.k)}</button></div></div><p class="hint">${esc(TEAMS[sg.tm][0])}。いつでも余分に1枚使えて、試合に勝つたびに育つ。この球団の選手がコートに多いほど強い</p>`:'<p class="hint">画面の右上で推し球団を選ぶと、その球団の戦術が使えるようになる</p>'}<details class="gap"><summary>30球団の戦術を見る</summary><div class="tkg gap">${SGC.map(x=>`<div><button data-a="ti" data-v="${x.k}" aria-label="${x.n}の説明">${tkCard(x.k)}</button><small>${esc(TEAMS[x.tm][0])}</small></div>`).join('')}</div></details></div><div class="card"><h2>速攻</h2><p class="hint" style="margin:0 0 10px">試合中いつでもオン・オフできる</p><div class="tkg"><div><button data-a="ti" data-v="fb" aria-label="速攻の説明">${tkCard('fb')}</button></div></div></div>${sec('o','攻撃')}${sec('d','守備')}<p class="hint">試合に勝つと1枚もらえる。ストアの戦術ガチャでも出る</p><p class="hint">試合中のIQなどの数字は、アシスト、ミスの少なさ、攻守の貢献、経験年数といった実際の記録から計算した目安</p><button class="btn wide" data-a="tp">戻る</button>`)}
@@ -2436,7 +2436,7 @@ try{localStorage.removeItem('otaku5hana')}catch(e){}
 /* ---------- コインとストア（コインはゲームの中だけのもの） ---------- */
 const CO=load('otaku5coin',{n:0}),coShow=()=>{$('coN').textContent=comma(CO.n)},coSave=()=>{store('otaku5coin',CO);coShow()},coAdd=n=>{CO.n+=n;coSave();setTimeout(()=>fx('coin'),250);return n};
 coShow();
-const coOf=(n,g)=>20*n+30*(g||0);   // カードの枚数と保証ランクに合わせて増える
+const coOf=(n,g)=>100*n+100*(g||0),CPB=[0,0,50,100,250,500];   // カードの枚数と保証ランクに合わせて増える
 /* w=ランクごとの割合（％） g=10回のとき最後の1枚に保証するランク */
 const GC=[{k:'n',n:'ノーマルガチャ',c:100,w:PODD,g:2},{k:'t',n:'球団ガチャ',c:200,w:PODD,g:2,team:1},{k:'p',n:'プレミアムガチャ',c:400,w:[0,0,76,17,5,1.4,.4,.2],g:4}];
 /* ---------- 期間限定：ガチャ・そろえた報酬・限定戦 ---------- */
@@ -2449,8 +2449,8 @@ function lgRows(mode){const s=lmSel().s,o=[];for(let t=10;t>=5;t--){const l=s.l.
   if(mode<2)for(let t=7;t>=(mode?LGC.g:2);t--)o.push({t,w:LGC.nw[t],l:CN.filter(c=>c.bt===t)});const z=o.reduce((a,x)=>a+x.w,0);o.forEach(x=>x.p=x.w/z*100);return o}
 function lgDraw(mode){const o=lgRows(mode);let r=Math.random()*100;const x=o.find(x=>(r-=x.p)<0)||o[o.length-1],j=x.lim?x.l:x.l.filter(c=>c.p.hasJa);return rnd(j.length&&Math.random()<.85?j:x.l)}
 /* そろえた枚数の報酬。同じシリーズがまた来ても、続きから数える */
-const LMS=[[3,'1,000コイン'],[4,'',8],[6,'',9],[7,'',10]],lmN=s=>s.l.filter(has).length;
-function lmBonus(s){const o=[];let k=CO.ms[s.k]||0;while(k<LMS.length&&lmN(s)>=LMS[k][0]){const [n,,t]=LMS[k];if(t){const r=grant(s.l.find(c=>c.bt===t));r.tag=`${s.n} ${n}枚達成`;o.push(r)}else coAdd(1000);k++;CO.ms[s.k]=k;coSave()}return o}
+const LMS=[[3,'3,000コイン'],[4,'',8],[6,'',9],[7,'',10]],lmN=s=>s.l.filter(has).length;
+function lmBonus(s){const o=[];let k=CO.ms[s.k]||0;while(k<LMS.length&&lmN(s)>=LMS[k][0]){const [n,,t]=LMS[k];if(t){const r=grant(s.l.find(c=>c.bt===t));r.tag=`${s.n} ${n}枚達成`;o.push(r)}else coAdd(3000);k++;CO.ms[s.k]=k;coSave()}return o}
 function lgGo(n){if(LGP!==LGC.c)return stTop();const c=LGC.c*n;if(CO.n<c)return;CO.n-=c;const s=lmSel().s,l=[];for(let i=0;i<n;i++){const q=lgDraw(CO.pt>=LGC.pity-1?2:n===10&&i===9?1:0);CO.pt=q.lim?0:CO.pt+1;l.push(grant(q))}coSave();
   const all=[...shuffle(l),...lmBonus(s),...setBonus()];stTop();reveal(all,{t:`もう${n}回（${comma(c)}）`,ok:()=>CO.n>=c,go:()=>lgGo(n)})}
 const lmG=(s,sh)=>`<div class="cg lmg">${s.l.map(c=>`<button data-cv="${c.n}" class="${has(c)||sh?'':'un'}" aria-label="${esc(c.p.ja)} ${GEM[has(c)?tierOf(c):c.bt]}${has(c)?'':' 未所持'}">${cardH(c,has(c)?tierOf(c):c.bt)}<span>${esc(c.p.ja.split('・').pop())}${sh&&has(c)?'<br>所持':''}</span></button>`).join('')}</div>`;
@@ -2462,7 +2462,7 @@ function lgInfo(){const e=lmSel(),A=lgRows(0),B=lgRows(1),C=lgRows(2),v=(R,x)=>{
 /* 限定戦：シリーズの選手5人と。初めて勝ったときだけ限定カードがもらえる */
 const evM=e=>{e=e||lmNow();return {ev:e,n:`限定戦　${e.s.n}`,foe:evFoe(e.s)}};
 function evFoe(s){let b=null,bs=1e9;const go=(i,l,z)=>{if(z>=bs)return;if(i===5){bs=z;b=l.slice();return}for(const c of s.l)if(c.p.ps>>i&1&&!l.some(o=>o.c===c))go(i+1,[...l,{c,t:c.bt}],z+ovr(c,c.bt));{const c=CN.filter(c=>c.bt===5&&c.p.pp===i&&!s.l.some(o=>o.p===c.p)).sort((a,b)=>b.sc-a.sc)[0];go(i+1,[...l,{c,t:5}],z+120)}};go(0,[],0);return b}
-function evWin(m){const s=m.ev.s,l=s.l.filter(c=>c.bt<7),f=l.filter(c=>!has(c)),r=grant(rnd(f.length?f:l));r.tag='限定戦';const a=[r,...lmBonus(s)];EMSG=`限定カード ＋1枚<br>コイン ＋${coAdd(300)}`;const w=()=>$('pk').open?setTimeout(w,500):reveal(a);setTimeout(w,1400)}
+function evWin(m){const s=m.ev.s,l=s.l.filter(c=>c.bt<7),f=l.filter(c=>!has(c)),r=grant(rnd(f.length?f:l));r.tag='限定戦';const a=[r,...lmBonus(s)];EMSG=`限定カード ＋1枚<br>コイン ＋${comma(coAdd(1000))}`;const w=()=>$('pk').open?setTimeout(w,500):reveal(a);setTimeout(w,1400)}
 /* 図鑑 */
 function lmDex(){const N=lmList(),L=LIM.filter(s=>!N.some(e=>e.s===s)&&lmN(s));$('dexE').innerHTML=`<h2>期間限定　${own().filter(c=>c.lim).length} / ${LIM.reduce((a,s)=>a+s.l.length,0)}</h2>${N.map(e=>`<p class="lmt"><b>${e.s.n}</b><span>${e.early?'先行公開　':''}${e.end}　${e.left}</span></p>${lmG(e.s)}`).join('')}${L.map(s=>`<details class="gap"><summary>${s.n}　${lmN(s)} / ${s.l.length}</summary>${lmG(s)}</details>`).join('')}`}
 const ST={t:''};
