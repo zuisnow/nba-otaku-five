@@ -2438,12 +2438,12 @@ const CO=load('otaku5coin',{n:0}),coShow=()=>{$('coN').textContent=comma(CO.n)},
 coShow();
 const coOf=(n,g)=>100*n+100*(g||0),CPB=[0,0,50,100,250,500];   // カードの枚数と保証ランクに合わせて増える
 /* w=ランクごとの割合（％） g=10回のとき最後の1枚に保証するランク */
-const GC=[{k:'n',n:'ノーマルガチャ',c:100,w:PODD,g:2},{k:'t',n:'球団ガチャ',c:200,w:PODD,g:2,team:1},{k:'p',n:'プレミアムガチャ',c:400,w:[0,0,76,17,5,1.4,.4,.2],g:4}];
+const GC=[{k:'n',n:'ノーマルガチャ',c:100,w:PODD,g:2},{k:'t',n:'球団ガチャ',c:200,w:PODD,g:2,team:1},{k:'p',n:'プレミアムガチャ',c:200,w:[0,0,76,17,5,1.4,.4,.2],g:4}];
 /* ---------- 期間限定：ガチャ・そろえた報酬・限定戦 ---------- */
 CO.pt=CO.pt||0;CO.ms=CO.ms||{};
 /* 値下げ [終わる時刻（日本時間）, 値段, 表示]。過ぎると自動で元の値段にもどる */
 const SALE=[Date.parse('2026-12-29T00:00:00+09:00'),200,'12/28まで'],saleOn=()=>NOWF()<SALE[0];let LGP=0;
-const LGC={n:'期間限定ガチャ',b:400,get c(){return saleOn()?SALE[1]:this.b},g:3,pity:40,lw:{5:1.1,6:.8,7:.55,8:.33,9:.17,10:.05},nw:{2:74,3:17,4:5,5:.7,6:.2,7:.1}};
+const LGC={n:'期間限定ガチャ',b:200,get c(){return saleOn()?SALE[1]:this.b},g:3,pity:40,lw:{5:1.1,6:.8,7:.55,8:.33,9:.17,10:.05},nw:{2:74,3:17,4:5,5:.7,6:.2,7:.1}};
 /* mode 0=ふつう 1=10回目（エメラルド以上） 2=限定が確定。表示も抽選もこの表から */
 function lgRows(mode){const s=lmSel().s,o=[];for(let t=10;t>=5;t--){const l=s.l.filter(c=>c.bt===t);if(l.length)o.push({t,lim:1,w:LGC.lw[t],l})}
   if(mode<2)for(let t=7;t>=(mode?LGC.g:2);t--)o.push({t,w:LGC.nw[t],l:CN.filter(c=>c.bt===t)});const z=o.reduce((a,x)=>a+x.w,0);o.forEach(x=>x.p=x.w/z*100);return o}
