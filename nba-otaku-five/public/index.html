@@ -913,14 +913,16 @@ const DQ=[['平均アシストが多いのは？',p=>p.apg,p=>p.apg.toFixed(1)+'
  ['オールスターに多く選ばれたのは？',p=>p.as,p=>p.as+'回',[4,2,1]],['先に生まれたのは？',p=>-p.bd.replace(/-/g,''),p=>born(p),[50000,20000,5000],p=>HASB(p)],['3Pを多く決めたのは？',p=>p.tpm,p=>comma(p.tpm)+'本',[600,300,100]],['多くの球団を渡り歩いたのは？',p=>p.tm.length,p=>p.tm.length+'球団',[3,2,1]],
  ['ドラフトで先に選ばれたのは？',p=>-p.pk,p=>p.pk+'位',[8,4,1],p=>p.pk>0&&p.yr>=1966],['フリースローが下手なのは？',p=>-p.ftp,p=>p.ftp.toFixed(1)+'%',[12,7,3],p=>p.ftp>0],['名前が長いのは？',p=>p.kana.length,p=>p.kana.length+'文字',[2,1,1],HASK],['長くプレーしたのは？',p=>p.ns,p=>p.ns+'シーズン',[5,3,1]]];
 const DU=load('otaku5duel',{best:0});let D=null;
+/* 正解1問のコイン（出てくる選手がむずかしくなるほど増える）と、10連勝ごとのカード [枚数, 保証ランク] */
+const duC=n=>n<=5?10:n<=12?20:40,duX=n=>n%10?null:[Math.min(3,n/10),n>=30?2:n>=20?1:0];
 function duelQ(){const t=D.n<5?0:D.n<12?1:2,F=FAME[t+1];
   for(let k=0;k<300;k++){const [q,v,f,g,ok]=rnd(DQ);if(q===D.lq&&k<200)continue;const [a,b]=shuffle(F).slice(0,2);if(ok&&!(ok(a)&&ok(b))||Math.abs(v(a)-v(b))<g[t]||D.seen.includes(a.id+'-'+b.id))continue;D.lq=q;D.seen.push(a.id+'-'+b.id);D.c={q,f,p:[a,b],w:v(a)>v(b)?0:1};break}
-  $('dNo').textContent=`${D.n}連勝中`;$('dQ').textContent=D.c.q;$('dEx').innerHTML='';$('dNext').classList.add('hide');
+  $('dNo').textContent=`${D.n}連勝中　次は${duC(D.n+1)}コイン`;$('dQ').textContent=D.c.q;$('dEx').innerHTML='';$('dNext').classList.add('hide');
   $('dA').innerHTML=D.c.p.map((p,i)=>{const t=TEAMS[p.last]||['','#444','#777'];return `<button data-i="${i}" style="background:${t[1]};color:${onC(t[1])};--t2:${t[2]}"><span class="ab">${p.last||"旧"}</span>${esc(p.ja)}<small>${PN[p.pp]}・${p.cur?'現役':p.to+'年まで'}</small><span class="vl"></span></button>`}).join('');D.done=false}
 $('dA').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||D.done)return;D.done=true;const i=+b.dataset.i,ok=i===D.c.w,w=D.c.p[D.c.w];
   [...$('dA').children].forEach((x,k)=>{x.disabled=true;x.lastChild.textContent=D.c.f(D.c.p[k]);if(k!==D.c.w)x.classList.add('lose')});
-  let got='';if(ok){D.n++;collect(w);if(D.n%10===0){earn('duel',1);got='　'+EMSG;EMSG=''}if(D.n>DU.best){DU.best=D.n;store('otaku5duel',DU)}}
-  $('dEx').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?'正解':`${D.n}連勝でストップ`}${got}</div><p style="margin:10px 0 0">${esc(w.ja)}：${STUDY.notes[w.en]?esc(STUDY.notes[w.en]):line(w)}</p><p style="margin:8px 0 0">経歴：${D.c.p.map(lk).join('、')}</p>`;
+  let got='';if(ok){D.n++;collect(w);const c=duC(D.n),x=duX(D.n);D.cn=(D.cn||0)+c+(x?coOf(x[0],x[1]):0);if(x){earn('duel',x[0],x[1],c);got='<br>'+EMSG;EMSG=''}else got=`　コイン ＋${coAdd(c)}`;if(D.n>DU.best){DU.best=D.n;store('otaku5duel',DU)}}
+  $('dEx').innerHTML=`<div class="msg ${ok?'good':'bad'}">${ok?'正解':`${D.n}連勝でストップ${D.cn?`　ここまで${comma(D.cn)}コイン`:''}`}${got}</div><p style="margin:10px 0 0">${esc(w.ja)}：${STUDY.notes[w.en]?esc(STUDY.notes[w.en]):line(w)}</p><p style="margin:8px 0 0">経歴：${D.c.p.map(lk).join('、')}</p>`;
   $('dNo').textContent=`${D.n}連勝${ok?'中':''}`;D.lost=!ok;$('dNext').textContent=ok?'次へ':'もう一度';$('dNext').classList.remove('hide');$('dNext').focus({preventScroll:true})});
 const duelGo=()=>{D={n:0,seen:[]};show('duel');duelQ()};
 $('dNext').onclick=()=>D.lost?duelGo():duelQ();$('dQuit').onclick=()=>{D=null;backTo('solo')};
